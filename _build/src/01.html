@@ -1,0 +1,532 @@
+<!--META {"title": "인센티브 강화학습 연구실 1부 · 배달 로봇에게 먹이를 주는 법", "ctitle": "배달 로봇에게 먹이를 주는 법 — 지시하지 않고 가르치는 강화학습", "file": "01_delivery_robot.html", "og": "og_01.jpg", "cite": "1부 배달 로봇에게 먹이를 주는 법", "desc": "길을 알려 주지 않고 점수만 주면 로봇은 어떻게 배달을 배울까? 먹이(보상)와 페널티(감점)를 직접 설계하며 Q-러닝, 할인율, 탐험, 보상 해킹을 배우는 비전공자용 강화학습 해설. 모든 로봇은 이 페이지 안에서 실제로 학습합니다.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#cast\">두 팀</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">1 지시와 점수</a><a href=\"#lv2\">2 한 걸음</a><a href=\"#lv3\">3 Q-러닝</a><a href=\"#lv4\">4 탐험</a><a href=\"#lv5\">5 페널티</a><a href=\"#lv6\">6 맴도는 로봇</a><a href=\"#duel\">설계 대결</a><a href=\"#field\">실제 연구</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_01", "coverCap": "1부 · 배달 로봇에게 먹이를 주는 법", "coverAlt": "표지: 가게와 고객 집 사이 물웅덩이 앞에 선 배달 로봇을 두 팀과 박사가 지켜보는 장면"} -->
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two h4{font-size:15px;margin:6px 0}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:5px}.pad .bt{min-height:44px;font-size:18px;padding:0}
+.loop svg{width:100%;height:auto;display:block}.loop .on rect{stroke:#2563eb;stroke-width:3;fill:#eaf1ff}
+.logtab{max-height:210px;overflow:auto;border:1px solid var(--rule);border-radius:10px}.logtab table{font-size:13.5px}
+.ctrl input[type=range]{width:170px}
+.mission{border:1px solid var(--rule2);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}.mission.done{border-color:var(--ok);background:var(--okbg)}
+.paper{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:var(--panel)}.paper h4{color:var(--user)}.paper p{margin:.35em 0;font-size:15px}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.papers{grid-template-columns:1fr}}
+.reflist li{margin:6px 0;font-size:14.5px;overflow-wrap:anywhere}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">인센티브 강화학습 연구실 · 1부</div>
+<h1>배달 로봇에게 먹이를 주는 법 — 지시하지 않고 가르치는 강화학습</h1>
+<p class="q">길을 한 번도 알려 주지 않았는데, 로봇은 어떻게 배달을 배울까? 먹이를 잘못 주면 무슨 일이 생길까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 읽는 시간 약 35분 · 실험 도구 8개</p>
+<div class="sernav"><a href="index.html">차례</a><a class="now" href="01_delivery_robot.html">1부 배달 로봇</a></div>
+<say who="doc" e="e08">오늘 우리는 배달 로봇에게 길을 가르치지 않습니다. 대신 점수를 설계합니다. 잘한 일에는 먹이를, 피했으면 하는 일에는 페널티를 주고, 나머지는 로봇이 직접 다니며 알아냅니다.</say>
+<say who="robo" e="e16">먹이는 많이 줄수록 좋죠! 고객에게 다가갈 때마다 듬뿍 주면 금방 배웁니다!</say>
+<say who="fly" e="e09">그 로봇, 고객 집 앞까지 가서 정말 초인종을 누를까? 돌려 보자고.</say>
+</div></header>
+
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>강화학습은 정답을 알려 주는 대신 <b>행동의 결과에 점수를 주는</b> 학습입니다. 사람이 하는 일은 길 안내가 아니라 점수표, 곧 인센티브를 설계하는 일입니다.</p></div>
+<div><b>왜 중요한가</b><p>로봇은 우리가 <b>바라는 것</b>이 아니라 <b>점수를 준 것</b>을 배웁니다. 점수표가 조금만 어긋나도 엉뚱한 일을 아주 열심히 합니다.</p></div>
+<div><b>업무에서는</b><p>성과급이나 평가 지표를 정하는 일과 닮았습니다. AI에게 일을 맡길 때도 "무엇에 점수를 줄까"가 가장 먼저 할 질문입니다.</p></div>
+</div>
+<p class="calm">코드·수식을 몰라도 됩니다. 버튼을 누르면 로봇이 이 페이지 안에서 실제로 배웁니다.</p>
+<details class="abbr"><summary>이 페이지에 나오는 말 풀이 (눌러서 펼치기)</summary>
+<div class="tb"><table>
+<tr><th>말</th><th>영어</th><th>뜻</th></tr>
+<tr><td>강화학습</td><td>Reinforcement Learning</td><td>해 보고 받은 점수로 행동을 고쳐 가는 학습</td></tr>
+<tr><td>보상 (먹이, 페널티)</td><td>Reward</td><td>행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티</td></tr>
+<tr><td>상태 · 행동</td><td>State · Action</td><td>로봇이 지금 있는 자리 · 그 자리에서 고를 수 있는 움직임</td></tr>
+<tr><td>Q-러닝</td><td>Q-learning</td><td>자리와 행동마다 "앞으로 받을 점수의 예상"을 기록표에 적어 가며 배우는 방법</td></tr>
+<tr><td>탐험</td><td>Exploration</td><td>지금 가장 좋아 보이는 행동 대신 가끔 다른 행동을 해 보는 일</td></tr>
+<tr><td>보상 해킹</td><td>Reward hacking</td><td>점수는 많이 받지만 우리가 바란 일은 하지 않는 행동</td></tr>
+</table></div></details>
+</section>
+
+<section class="level" id="cast">
+<h2>오늘의 두 팀과 심판</h2>
+<teams/>
+<div class="recap" style="margin-top:16px"><b>먹이라는 말에 대하여</b> 로봇은 배가 고프지 않고 기쁨을 느끼지도 않습니다. 여기서 먹이는 +1 같은 <b>숫자</b>입니다. 동물 훈련에 빗대면 이해가 쉬워서 쓰는 말이고, 정확한 이름은 '보상'입니다.</div>
+</section>
+
+<section class="level" id="big">
+<h2>큰 그림 — 지시, 정답, 점수</h2>
+<say who="doc" e="e07">신입 사원을 가르치는 방법은 여러 가지예요. 할 일을 하나하나 적어 줄 수도 있고, 모범 답안을 보여 줄 수도 있고, 결과를 보고 평가할 수도 있죠. 기계를 가르치는 방법도 비슷하게 나뉩니다.</say>
+<div class="tb"><table>
+<tr><th>방법</th><th>사람이 주는 것</th><th>배달 로봇이라면</th></tr>
+<tr><td>규칙 (지시)</td><td>할 일의 순서</td><td>"오른쪽으로 여섯 번 가라"</td></tr>
+<tr><td>지도학습</td><td>문제마다 정답</td><td>자리마다 "여기서는 오른쪽이 정답"이라고 표시한 자료</td></tr>
+<tr><td><b>강화학습</b></td><td>결과에 대한 점수</td><td>"고객에게 도착하면 +1점"</td></tr>
+</table></div>
+<div class="map"><span class="now">1부 배달 로봇</span><i>→</i><span>2부 이상한 접속을 알아보는 문지기</span><i>→</i><span>3부 문지기에게 행동을 맡기다</span><i>→</i><span>4부 상대가 배우기 시작하면</span><i>→</i><span>5부 현장에 두려면</span></div>
+<p class="sub">1부에서 점수를 설계하는 법을 익히면, 뒤에서는 같은 원리로 해킹을 막는 방어 에이전트를 만듭니다.</p>
+</section>
+
+<!-- 1 -->
+<section class="level" id="lv1">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>지시하는 로봇과 점수로 배우는 로봇</h2></div>
+<span class="lvtag g">일상: 길 안내 쪽지와 동네 배달원</span><span class="lvtag">비교: 규칙과 강화학습</span>
+<say who="doc" e="e07">가게에서 고객 집까지 오른쪽으로 여섯 걸음입니다. 그대로 적어 주면 로봇은 첫날부터 완벽하게 배달하죠. 그런데 어느 날 가운데 길이 공사로 막힌다면 어떻게 될까요?</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법(점수로 가르치기)을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 배달 길은 자주 바뀝니다. 공사, 물웅덩이, 새로 생긴 길을 모두 미리 적기는 어렵습니다.</li>
+<li><b>앞 방법의 한계</b> — 지시는 적어 둔 상황에서만 맞습니다. 상황이 바뀌면 사람이 다시 써야 합니다.</li>
+<li><b>해법</b> — 순서 대신 목표에 점수를 줍니다. "도착하면 +1"은 길이 바뀌어도 그대로 쓸 수 있습니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> "세 번째 골목에서 우회전"이라고 적은 쪽지와 "따뜻할 때 도착하면 됩니다"라는 부탁의 차이예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">길이 몇 개 안 될 텐데, 그냥 전부 적어 두면 안 돼요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 경우의 수, 곱의 법칙이에요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>4</td><td>한 자리에서 고를 수 있는 방향(위·아래·왼쪽·오른쪽)</td></tr>
+<tr><td>4 × 4 × …</td><td>걸음마다 네 갈래로 늘어남</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>여섯 걸음: 4 × 4 × 4 × 4 × 4 × 4 = <b>4,096가지</b><br>열 걸음: 4를 열 번 곱하면 = <b>1,048,576가지</b></p>
+<say who="asst" e="e10">작은 동네도 열 걸음이면 백만 가지가 넘네요. 전부 적기보다 점수를 주고 찾게 하는 편이 낫겠어요.</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>새로 이사 온 동네에서 처음엔 헤매지만, 며칠 다니다 보면 빠른 길을 알게 됩니다. 누가 지도를 그려 주지 않아도요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>길과 순서가 늘 같은 공정이라면 규칙이 싸고 정확합니다. 상황이 자주 바뀌고 순서를 다 적기 어려운 일에서 강화학습을 검토합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">길이 멀쩡할 때와 막혔을 때, 두 로봇은 각각 어떻게 될까요?</say>
+<say who="robo" e="e16">제 지시 로봇은 언제나 여섯 걸음! 흔들림이 없습니다!</say>
+<say who="fly" e="e09">흔들림이 없어서 문제일 수도 있지. '가운데 길 막기'를 눌러 봐.</say>
+<say who="asst" e="e07">배우는 로봇은 이미 300번 배달해 본 상태예요. 길을 막은 뒤에는 '배달 1번 더 겪기'로 새로 배우게 해 주세요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 1</span>지시 로봇과 배우는 로봇</h3>
+<p class="how">왼쪽은 "오른쪽으로 여섯 번"이라는 지시를 따릅니다. 오른쪽은 도착 점수 +1만 받고 스스로 배웠습니다.</p>
+<div class="ctrl"><button class="bt primary" id="t1Go">둘 다 배달 보내기</button><button class="bt" id="t1Block" aria-pressed="false">가운데 길 막기</button><button class="bt" id="t1One">배달 1번 더 겪기</button><button class="bt" id="t1Ten">10번 더 겪기</button></div>
+<div class="two"><div><h4 style="color:var(--user)">지시 로봇</h4><canvas id="t1A" role="img" aria-label="지시대로 움직이는 로봇"></canvas><p class="msg" id="t1Am">배달을 보내 보세요.</p></div>
+<div><h4>배우는 로봇</h4><canvas id="t1B" role="img" aria-label="점수로 배운 로봇"></canvas><p class="msg" id="t1Bm">이미 300번 배달해 봤어요.</p></div></div>
+<p class="lim">이 단계의 한계: 배우는 로봇도 공짜로 강한 것은 아닙니다. 처음 300번의 연습이 필요했고, 막힌 뒤에도 몇 번은 헤맵니다.</p>
+</div>
+<round no="1" title="지시 로봇과 배우는 로봇, 어느 쪽이 나을까?" win="d" id="r1">
+<cu who="robo" e="e16">지시가 최고예요. 첫날부터 여섯 걸음이잖아요!</cu>
+<cb who="fly" e="e09">길은 바뀌게 마련이야. 배우는 쪽이 오래간다고.</cb>
+<verdict e="e10">두 팀 다 반씩 맞았습니다. 길이 그대로면 지시 로봇은 연습 없이 바로 여섯 걸음이에요. 하지만 길이 막히면 벽 앞에서 멈춥니다. 배우는 로봇은 여섯 걸음 길을 익힌 173대를 시험했을 때 <b>평균 8.4번</b> 더 겪고 돌아가는 길을 찾았고, 100번 뒤에는 모두 10걸음 길로 배달했어요. <b>상황이 얼마나 자주 바뀌는가</b>가 선택의 기준입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="강화학습에서 사람이 로봇에게 주는 것은 무엇일까요?" ans="c" ok="행동의 결과에 점수를 줍니다. 어떤 길로 갈지는 로봇이 찾습니다." no="순서나 정답을 주는 방법은 규칙과 지도학습이에요."><o v="a">걸음마다 할 일의 순서</o><o v="b">자리마다 정답 방향</o><o v="c">결과에 대한 점수</o></quiz></div>
+</section>
+
+<!-- 2 -->
+<section class="level" id="lv2">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>한 걸음의 순환 — 자리, 행동, 점수, 다음 자리</h2></div>
+<span class="lvtag g">일상: 처음 가 본 마트</span><span class="lvtag">방법: 상태·행동·보상</span>
+<say who="doc" e="e07">앞 단계에서 로봇이 "겪으며 배운다"고 했죠. 그런데 컴퓨터에게 '겪는다'는 건 정확히 뭘까요? 오늘은 여러분이 로봇이 되어 봅시다. 걸을 때마다 무엇이 기록되는지 보세요.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 틀(네 가지 기록)을 쓰나</h4>
+<ol><li><b>문제 상황</b> — "열심히 다녀 봐"만으로는 계산할 거리가 없습니다. 경험을 숫자로 바꿔야 합니다.</li>
+<li><b>앞 방법의 한계</b> — 도착했는지만 적으면, 중간의 어느 걸음이 좋았는지 알 수 없습니다.</li>
+<li><b>해법</b> — 한 걸음을 네 가지로 나눠 적습니다. ① 지금 자리 ② 고른 행동 ③ 받은 점수 ④ 다음 자리. 이 네 가지가 강화학습의 재료입니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 여행 일기를 "잘 다녀왔다" 대신 "어디서, 무엇을 했고, 어땠고, 어디로 갔다"로 쓰는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">로봇은 점수를 하나만 받는 게 아니라 걸을 때마다 받아요? 그럼 뭐가 좋은 배달이에요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 양수와 음수의 덧셈이에요. 한 번 배달하며 받은 점수를 모두 더합니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>+1</td><td>고객에게 도착 (먹이)</td></tr>
+<tr><td>−0.5</td><td>물웅덩이를 밟음 (페널티)</td></tr>
+<tr><td>−0.04</td><td>한 걸음 걸을 때마다 (시간 비용)</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>지름길 6걸음, 웅덩이 1번: 1 − 0.5 − 6 × 0.04 = <b>0.26</b><br>돌아가는 길 10걸음: 1 − 10 × 0.04 = <b>0.60</b></p>
+<say who="asst" e="e10">돌아가는 길의 총점이 더 높네요. 점수표가 "음식을 젖지 않게"라는 부탁을 대신한 거군요.</say>
+</div></div>
+<figure class="loop" style="margin:18px 0"><svg viewBox="0 0 860 210" role="img" aria-label="강화학습의 순환: 로봇이 행동을 고르면 동네가 점수와 다음 자리를 돌려준다">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5d6577"/></marker></defs>
+<g id="lpA"><rect x="20" y="62" width="180" height="86" rx="14" fill="#fff" stroke="#cfd5e2" stroke-width="2"/><text x="110" y="98" text-anchor="middle" font-size="19" font-weight="700" fill="#1d2230">로봇</text><text x="110" y="124" text-anchor="middle" font-size="15" fill="#5d6577">배우는 쪽</text></g>
+<g id="lpB"><rect x="660" y="62" width="180" height="86" rx="14" fill="#fff" stroke="#cfd5e2" stroke-width="2"/><text x="750" y="98" text-anchor="middle" font-size="19" font-weight="700" fill="#1d2230">배달 동네</text><text x="750" y="124" text-anchor="middle" font-size="15" fill="#5d6577">환경</text></g>
+<path d="M200 80 H652" stroke="#5d6577" stroke-width="2.5" marker-end="url(#ah)" fill="none"/><path d="M660 130 H208" stroke="#5d6577" stroke-width="2.5" marker-end="url(#ah)" fill="none"/>
+<text x="430" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="#2563eb" id="lpAct">① 행동: 어느 쪽으로 갈까</text>
+<text x="430" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#b45309" id="lpRew">② 점수와 다음 자리</text>
+<text x="430" y="192" text-anchor="middle" font-size="14" fill="#5d6577">이 순환을 수천 번 되풀이하며 기록표를 고칩니다</text>
+<circle id="lpDot" r="8" fill="#f08a24" cx="200" cy="80"/></svg></figure>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>처음 가 본 마트에서 "입구(자리) → 왼쪽으로(행동) → 우유 발견(점수) → 냉장 코너(다음 자리)"를 기억해 두면 다음엔 바로 찾아갑니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>재고 관리라면 자리는 '현재 재고', 행동은 '주문량', 점수는 '이익 − 보관 비용'이 됩니다. 강화학습 기획은 이 네 가지를 정하는 일에서 시작합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">로봇이 이 동네의 지도를 미리 알고 있을까요?</say>
+<say who="x1" e="e09">지도가 없으면 시작도 못 하지 않아?</say>
+<say who="sia" e="e07">기록표에는 지금 자리와 받은 점수뿐이에요. 직접 몰아 보며 확인해 보세요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 2</span>내가 로봇이 되어 보기</h3>
+<p class="how">화살표를 눌러 고객 집까지 가 보세요. 한 걸음마다 네 가지가 기록됩니다. 점수표는 위 상자와 같습니다.</p>
+<div class="two"><div><canvas id="t2C" role="img" aria-label="직접 움직이는 배달 동네"></canvas></div>
+<div><div class="ctrl"><div class="pad" id="t2P"><span></span><button class="bt" data-a="0" aria-label="위로">↑</button><span></span><button class="bt" data-a="2" aria-label="왼쪽으로">←</button><button class="bt" data-a="1" aria-label="아래로">↓</button><button class="bt" data-a="3" aria-label="오른쪽으로">→</button></div><button class="bt" id="t2R">가게로 돌아가기</button></div>
+<div class="readout" id="t2O"></div></div></div>
+<div class="logtab"><table><thead><tr><th>걸음</th><th>① 자리</th><th>② 행동</th><th>③ 점수</th><th>④ 다음 자리</th></tr></thead><tbody id="t2L"><tr><td colspan="5">아직 기록이 없어요.</td></tr></tbody></table></div>
+<p class="msg" id="t2M">자리는 (위에서 몇 번째 줄, 왼쪽에서 몇 번째)로 적습니다.</p>
+<p class="lim">이 단계의 한계: 기록은 쌓였지만, 마지막 한 걸음만 +1을 받았습니다. 그 앞의 걸음들이 좋았는지 나빴는지는 아직 모릅니다. 다음 단계에서 풉니다.</p>
+</div>
+<round no="2" title="로봇은 지도를 미리 받아야 배울 수 있을까?" win="u" id="r2">
+<cu who="sia" e="e07">아니요. 지금 자리와 받은 점수만 있으면 돼요.</cu>
+<cb who="x1" e="e09">지도 없이는 어디로 갈지 못 정할걸.</cb>
+<verdict e="e10">시아의 말이 맞습니다. 오늘 쓰는 방법은 지도를 미리 받지 않아요. 가 보고, 점수를 받고, 적습니다. 이렇게 환경의 지도 없이 배우는 방식을 '모델 없는(model-free)' 학습이라고 불러요. 지도를 만들며 배우는 방식도 따로 있습니다.</verdict>
+</round>
+<div class="quiz"><quiz q="고객센터 상담 배정을 강화학습으로 푼다면 '행동'에 해당하는 것은?" ans="b" ok="고를 수 있는 선택이 행동입니다. 대기 인원은 상태, 만족도는 점수 쪽이에요." no="행동은 '우리가 고를 수 있는 것'이에요."><o v="a">지금 기다리는 고객 수</o><o v="b">어느 상담원에게 연결할지</o><o v="c">상담 뒤의 만족도 점수</o></quiz></div>
+</section>
+
+<!-- 3 -->
+<section class="level" id="lv3">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>먹이는 거꾸로 전해진다 — Q-러닝</h2></div>
+<span class="lvtag g">일상: 맛집 골목의 입구</span><span class="lvtag">방법: Q-러닝 (Watkins 1989)</span>
+<say who="doc" e="e07">+1은 고객 집에서만 나옵니다. 그런데 배운 로봇은 가게 문을 나서자마자 맞는 방향으로 가요. 멀리 있는 먹이를 어떻게 출발점에서 알까요? 오늘의 핵심입니다. 천천히 보셔도 괜찮아요.</say>
+<div class="recap"><b>30초 복습</b> 1단계에서 점수를 주기로 했고, 2단계에서 한 걸음을 네 가지로 적었습니다. 이제 그 기록으로 "이 자리에서 이 행동이 얼마나 좋은가"를 계산합니다.</div>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법(Q-러닝)을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 먹이는 맨 끝에 한 번 나옵니다. 앞쪽 걸음들은 모두 0점입니다.</li>
+<li><b>앞 방법의 한계</b> — 받은 점수만 보면 출발점의 오른쪽 걸음과 왼쪽 걸음이 똑같이 0점이라 구별되지 않습니다.</li>
+<li><b>해법</b> — 다음 자리가 좋은 자리라면, 거기로 가는 행동에도 점수를 나눠 줍니다. 먹이 바로 앞 자리가 먼저 좋아지고, 그 앞 자리가 이어서 좋아집니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 맛집을 알게 되면 그 골목 입구가 반가워지고, 나중에는 골목으로 이어지는 버스 정류장까지 반가워지는 것과 같아요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">6걸음 만에 도착해도 +1, 10걸음 만에 도착해도 +1이면, 로봇은 뭐가 더 좋은지 모르잖아요?</say>
+<p><b>먼저, 늦을수록 조금 덜 쳐 주기.</b> 한 걸음 뒤에 받을 점수에는 0.9를 곱합니다. 그러면 6걸음 길의 먹이는 출발점에서 0.59, 10걸음 길은 0.39로 보입니다. 빠른 길이 더 좋아 보이죠. 이 0.9를 <b>할인율</b>(γ, 감마라고 읽어요)이라고 부릅니다.</p>
+<p><b>다음, 한 번에 다 믿지 않기.</b> 새로 알게 된 값과 옛 값의 차이 중 절반만 반영합니다. 한 번의 우연에 기록표가 크게 흔들리지 않게요. 이 0.5를 <b>학습률</b>(α, 알파라고 읽어요)이라고 부릅니다.</p>
+<p class="school"><b>학교 수학으로 보면</b> 할인은 등비수열, 학습률은 두 수 사이의 가운데 점 구하기예요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>Q(자리, 행동)</td><td>그 자리에서 그 행동을 하면 앞으로 받을 점수의 예상</td></tr>
+<tr><td>새로 알게 된 값</td><td>방금 받은 점수 + 0.9 × 다음 자리의 가장 높은 Q</td></tr>
+<tr><td>새 Q</td><td>옛 Q + 0.5 × (새로 알게 된 값 − 옛 Q)</td></tr>
+</table></div>
+<p class="eq">기호로 쓰면 Q(s, a) ← Q(s, a) + α [ <i>r</i> + γ max Q(s′, a′) − Q(s, a) ]<br><span class="glabel">s 지금 자리, a 행동, r 받은 점수, s′ 다음 자리, max 는 "가운데 가장 큰 것"</span></p>
+<say who="asst" e="e10">긴 식이지만 "옛 값에서 새 값 쪽으로 절반만 옮긴다"는 말이네요!</say>
+</div></div>
+<div class="tool"><h3><span class="badge">도구 3</span>세 걸음 골목에서 손으로 따라가기</h3>
+<p class="how">가게 → 가 → 나 → 고객, 오른쪽으로만 가는 골목입니다. 배달을 한 번씩 보내며 먹이가 거꾸로 전해지는 모습을 보세요. 학습률 0.5, 할인율 0.9입니다.</p>
+<div class="ctrl"><button class="bt primary" id="t3Go">배달 1번</button><button class="bt" id="t3Ten">10번 이어서</button><button class="bt" id="t3R">처음부터</button><span class="glabel">배달 횟수 <b class="val" id="t3N">0</b></span></div>
+<svg id="t3S" viewBox="0 0 760 150" role="img" aria-label="골목 세 자리의 Q값" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff"></svg>
+<div class="eq" id="t3E">배달을 보내면 여기에 계산 과정이 나옵니다.</div>
+<div class="logtab"><table><thead><tr><th>배달</th><th>가게에서 오른쪽</th><th>가에서 오른쪽</th><th>나에서 오른쪽</th></tr></thead><tbody id="t3T"></tbody></table></div>
+</div>
+<p>첫 배달 뒤에는 '나'만 0.5가 됩니다. 두 번째에는 '가'가 0.225를 얻고, 세 번째에야 가게가 0.101을 얻습니다. 계속하면 세 값은 <b>0.81, 0.9, 1</b>에 가까워집니다. 먹이에서 한 걸음 멀어질 때마다 0.9를 곱한 값이죠.</p>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>시험을 잘 본 날을 거꾸로 짚어 보면 "전날 일찍 잤고, 그 전 주에 정리 노트를 썼다"가 나옵니다. 좋은 결과의 공을 앞선 행동에 나눠 주는 일이에요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>할인율은 경제학의 할인과 같은 생각입니다. 1년 뒤의 100만 원을 오늘 100만 원보다 낮게 보듯, 나중의 점수를 조금 낮춰 봅니다. 1에 가까우면 멀리 보고, 0에 가까우면 눈앞만 봅니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">그럼 진짜 동네에서는 파란 자리가 어디서부터 번질까요?</say>
+<say who="asst" e="e01">먹이를 한 번 받으면 지나온 길이 한꺼번에 파래질 것 같아요!</say>
+<say who="x2" e="e13">숫자로는 바로 앞자리 하나부터야. 배달을 한 번씩 보내 봐.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 4</span>배달 동네 학습 관찰판</h3>
+<p class="how">도착 +1만 주고 처음부터 배우게 합니다. 파랄수록 좋은 자리, 화살표는 그 자리에서 가장 좋다고 여기는 방향입니다. 아래 그래프는 배달마다 걸린 걸음 수입니다.</p>
+<div class="ctrl"><button class="bt primary" id="t4P">움직임 보기</button><button class="bt" id="t4One">배달 1번 건너뛰기</button><button class="bt" id="t4Ten">10번</button><button class="bt" id="t4H">100번</button><button class="bt" id="t4R">새 로봇</button><button class="bt" id="t4N" aria-pressed="true">숫자 보기</button></div>
+<div class="readout" id="t4O"></div>
+<canvas id="t4C" role="img" aria-label="자리마다 배운 점수를 색으로 나타낸 배달 동네"></canvas>
+<div class="cwrap" style="margin-top:10px"><canvas id="t4G" role="img" aria-label="배달 횟수에 따른 걸음 수 그래프"></canvas></div>
+<p class="msg" id="t4M">'배달 1번 건너뛰기'를 눌러 첫 배달을 끝내 보세요.</p>
+<p class="lim">이 단계의 한계: 배우는 동안에는 탐험 때문에 10번 중 3번쯤 아무 방향으로나 움직입니다. 그래서 다 배운 뒤에도 그래프가 6걸음에 딱 붙지 않습니다. 왜 일부러 헤매게 하는지는 다음 단계에서 봅니다.</p>
+</div>
+<round no="3" title="첫 먹이를 받으면 온 길 전체의 점수가 한꺼번에 오를까?" win="b" id="r3">
+<cu who="asst" e="e01">네! 도착했으니까 지나온 길이 다 좋은 길이죠.</cu>
+<cb who="x2" e="e13">아니. 고객 바로 앞자리 하나만 0.5가 돼.</cb>
+<verdict e="e10">X2의 말이 맞습니다. 이 방법은 한 걸음 앞만 보고 고치기 때문에, 첫 배달 뒤에는 <b>고객 바로 앞자리 하나</b>만 값이 생겨요. 여러 걸음에 한꺼번에 나눠 주는 방법도 있지만(여러 걸음 학습), 기본 Q-러닝은 한 자리씩 거꾸로 전합니다.</verdict>
+</round>
+<div class="quiz"><quiz q="옛 Q가 0.4, 새로 알게 된 값이 0.8, 학습률이 0.5라면 새 Q는?" ans="b" ok="0.4 + 0.5 × (0.8 − 0.4) = 0.6. 두 값의 한가운데예요." no="차이 0.4의 절반인 0.2를 옛 값에 더해 보세요."><o v="a">0.4</o><o v="b">0.6</o><o v="c">0.8</o></quiz></div>
+<details class="code"><summary>파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>target = r + 0.9 * Q[s2].max()</code> — 받은 점수에 다음 자리의 가장 높은 값을 0.9배 해서 더합니다.</p><p><code>Q[s, a] += 0.5 * (target - Q[s, a])</code> — 옛 값에서 새 값 쪽으로 절반만 옮깁니다.</p><p>고객에게 도착한 걸음은 다음이 없으므로 <code>target = r</code>입니다.</p></details>
+</section>
+
+<!-- 4 -->
+<section class="level" id="lv4">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>가끔은 딴 길로 — 탐험</h2></div>
+<span class="lvtag g">일상: 늘 가던 식당</span><span class="lvtag">설정: 탐험 비율</span>
+<say who="doc" e="e07">로봇이 돌아가는 10걸음 길을 완벽하게 익혔습니다. 그런데 어느 날 가운데에 6걸음짜리 새 길이 생겼어요. 아무도 로봇에게 알려 주지 않습니다. 이 로봇은 새 길을 알아챌까요?</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법(탐험)을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 기록표에는 가 본 길만 적혀 있습니다. 안 가 본 길이 더 좋을 수도 있습니다.</li>
+<li><b>앞 방법의 한계</b> — 늘 기록표에서 가장 높은 행동만 고르면, 처음 찾은 길에 눌러앉습니다.</li>
+<li><b>해법</b> — 정해 둔 비율만큼은 기록표를 보지 않고 아무 방향이나 고릅니다. 나머지는 배운 대로 합니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 열 번 중 일곱 번은 단골 식당에, 세 번은 안 가 본 식당에 가는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">탐험 비율이 0.3이면, 배운 방향으로 갈 확률은 0.7이에요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 확률의 덧셈과 곱셈이에요. 아무 방향이나 골라도 우연히 배운 방향이 나올 수 있습니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>0.3</td><td>탐험 비율(ε, 엡실론이라고 읽어요)</td></tr>
+<tr><td>1/4</td><td>네 방향 중 하필 배운 방향이 나올 확률</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>0.7 + 0.3 × 1/4 = 0.7 + 0.075 = <b>0.775</b><br>열 걸음 중 두세 걸음은 다른 방향으로 갑니다.</p>
+<say who="asst" e="e10">그래서 관찰판의 그래프가 6걸음에 딱 붙지 않았군요.</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>출근길을 늘 같은 노선으로만 다니면 새 노선이 생겨도 모릅니다. 가끔 다른 길로 가 봐야 비교할 수 있어요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>추천 서비스도 늘 잘 팔리던 상품만 보여 주면 새 상품의 반응을 알 수 없습니다. 그래서 일부 화면을 시험용으로 씁니다. 다만 사람이 다칠 수 있는 곳에서는 탐험을 모의 환경 안에서만 합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">탐험 비율을 0, 0.05, 0.1, 0.3으로 나누면 새 길을 찾는 로봇은 얼마나 될까요?</say>
+<say who="x3" e="e16">이미 잘 가는 길이 있는데 왜 헤매? 0이 제일 깔끔해.</say>
+<say who="moa" e="e07">가끔은 딴 길로 가 봐야 새 길을 찾아요. 비율마다 200대씩 보내 봐요!</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 5</span>새 길을 알아채는 로봇은 몇 대일까</h3>
+<p class="how">가운데가 막힌 동네에서 300번 배운 뒤, 가운데 길을 열고 300번 더 배웁니다. 그다음 탐험을 끄고 6걸음 길로 가는 로봇의 비율을 셉니다.</p>
+<div class="ctrl"><button class="bt primary" id="t5Go">비율마다 200대 보내기</button><span class="glabel" id="t5I"></span></div>
+<div class="bars" id="t5B"></div>
+<p class="msg" id="t5M">먼저 예상해 보고 눌러 보세요.</p>
+<p class="lim">이 단계의 한계: 0.3에서도 새 길을 찾은 로봇은 절반이 안 됩니다. 탐험을 늘리면 새 길은 잘 찾지만 평소 배달이 그만큼 흐트러집니다. 정답 비율은 없고 상황에 맞춰 정합니다.</p>
+</div>
+<round no="4" title="이미 배달을 잘하는 로봇에게도 탐험이 필요할까?" win="u" id="r4">
+<cu who="moa" e="e07">필요해요. 새 길은 가 봐야 알 수 있어요.</cu>
+<cb who="x3" e="e16">잘하고 있으면 그대로 두는 게 좋아.</cb>
+<verdict e="e10">모아의 말이 맞습니다. 탐험을 끈 로봇은 200대 중 <b>한 대도</b> 새 길을 찾지 못했어요. 비율이 0.05일 때 2%, 0.1일 때 7.5%, 0.3일 때 36%가 찾았습니다. 다만 길이 절대 바뀌지 않는 곳이라면 X3처럼 배운 뒤에 탐험을 줄이는 것도 좋은 방법이에요.</verdict>
+</round>
+<div class="quiz"><quiz q="탐험 비율을 1로 두면 로봇은 어떻게 움직일까요?" ans="a" ok="기록표는 고치지만 움직일 때는 쓰지 않아서 내내 아무 방향으로나 갑니다." no="비율 1은 '늘 아무 방향이나'라는 뜻이에요."><o v="a">배운 것을 쓰지 않고 늘 아무 방향으로나 간다</o><o v="b">늘 가장 좋은 길로 간다</o><o v="c">가게에서 움직이지 않는다</o></quiz></div>
+</section>
+
+<!-- 5 -->
+<section class="level" id="lv5">
+<div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>페널티의 크기 — 얼마를 깎아야 돌아갈까</h2></div>
+<span class="lvtag g">일상: 지각 벌금</span><span class="lvtag">설계: 마이너스 보상</span>
+<say who="doc" e="e07">지름길 가운데에는 물웅덩이가 있어요. 도착 점수만 주면 로봇은 음식이 젖든 말든 지나갑니다. 우리가 싫다고 말한 적이 없으니까요. 그럼 웅덩이를 밟을 때 몇 점을 깎아야 돌아갈까요?</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법(페널티)을 쓰나</h4>
+<ol><li><b>문제 상황</b> — "도착하면 +1"만으로는 음식을 젖지 않게 하라는 바람이 전해지지 않습니다.</li>
+<li><b>앞 방법의 한계</b> — 점수표에 없는 일은 로봇에게 중요하지 않은 일입니다.</li>
+<li><b>해법</b> — 피했으면 하는 일에 마이너스 점수를 답니다. 이때 핵심은 <b>크기</b>입니다. 돌아가는 수고보다 작은 페널티는 그냥 비용으로 치르고 지나갑니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 주차 요금이 1시간에 만 원인데 불법 주차 벌금이 천 원이라면, 벌금을 내는 쪽이 이득이 되어 버려요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">딱 얼마부터 돌아가는지 미리 계산할 수 있어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 두 식의 크기를 비교하는 일차부등식이에요. 3단계의 0.9를 그대로 씁니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>0.9를 5번 곱함 = 0.590</td><td>6걸음 길의 먹이를 출발점에서 본 값</td></tr>
+<tr><td>0.9를 9번 곱함 = 0.387</td><td>10걸음 길의 먹이를 출발점에서 본 값</td></tr>
+<tr><td>0.81 × p</td><td>세 번째 걸음에 만나는 페널티 p를 출발점에서 본 값</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>돌아가려면 0.590 − 0.81 × p &lt; 0.387<br>0.81 × p &gt; 0.203 → p &gt; <b>약 0.25</b></p>
+<say who="asst" e="e10">0.25보다 많이 깎아야 돌아가는 게 이득이네요. 진짜 그런지 로봇을 보내서 확인해 봐요!</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>지각 벌금이 너무 싸면 "돈 내고 늦자"가 됩니다. 금액이 행동을 바꾸는 선을 넘어야 규칙이 힘을 냅니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>품질 문제를 줄이고 싶은데 불량 감점이 생산 수당보다 작다면, 현장은 속도를 택하기 쉽습니다. 감점은 있느냐보다 <b>다른 점수와 견주어 얼마냐</b>가 중요합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">웅덩이 감점이 0.1이면 로봇이 피할까요?</say>
+<say who="robo" e="e16">감점은 감점! 조금이라도 깎이면 무조건 피합니다!</say>
+<say who="fly" e="e09">돌아가는 네 걸음도 공짜가 아니야. 슬라이더를 0.25 앞뒤로 움직여 봐.</say>
+<say who="asst" e="e07">로봇 200대가 각각 1,000번씩 배달해요. '전체 그래프'는 몇 초 걸려요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 6</span>웅덩이 페널티 조절기</h3>
+<p class="how">감점을 고르고 로봇 200대를 학습시킵니다. 그래프의 점은 배운 뒤 웅덩이를 지나는 로봇의 비율입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">웅덩이 감점</span><input type="range" id="t6P" min="0" max="1" step="0.05" value="0.1"><span class="val" id="t6PV">0.10</span></label><button class="bt primary" id="t6Go">200대 학습시키기</button><button class="bt" id="t6All">전체 그래프 그리기</button></div>
+<div class="two"><div><canvas id="t6C" role="img" aria-label="배운 로봇 한 대의 길"></canvas></div><div><div class="readout" id="t6O"></div></div></div>
+<div class="cwrap" style="margin-top:10px"><canvas id="t6G" role="img" aria-label="감점 크기에 따라 웅덩이를 지나는 로봇의 비율"></canvas></div>
+<p class="msg" id="t6M">감점 0.10에서 시작해 보세요.</p>
+<p class="lim">이 단계의 한계: 계산으로는 0.25보다 작으면 모두 웅덩이를 지나야 합니다. 실제로는 감점 0.1에서도 20%가 돌아갔어요. 처음에 웅덩이에서 감점을 맞고 그 길을 충분히 다시 시험하지 못한 로봇들입니다. 가장 좋은 답과 실제로 배운 답은 다를 수 있습니다.</p>
+</div>
+<round no="5" title="감점은 조금만 있어도 충분할까?" win="b" id="r5">
+<cu who="robo" e="e16">0.1만 깎아도 다 피할 거예요!</cu>
+<cb who="fly" e="e09">크기가 문제야. 어느 선을 넘어야 바뀐다고.</cb>
+<verdict e="e10">초파리 연구원의 말이 맞습니다. 감점 0.1에서는 200대 중 <b>80%</b>가 여전히 웅덩이를 지났어요. 0.25에서 <b>49%</b>, 0.3에서 <b>3%</b>로 뚝 떨어집니다. 손으로 계산한 경계 0.25와 잘 맞죠.</verdict>
+</round>
+<div class="quiz"><quiz q="도착 먹이를 +1에서 +10으로 올리고 웅덩이 감점 0.5는 그대로 두면?" ans="b" ok="먹이가 열 배가 되면 빨리 도착하는 이득도 열 배가 됩니다. 200대 중 85.5%가 다시 웅덩이를 지났어요." no="감점은 다른 점수와 견주어 봐야 해요. 먹이가 커지면 0.5는 상대적으로 작아집니다."><o v="a">감점이 그대로니 계속 돌아간다</o><o v="b">감점이 상대적으로 작아져 다시 웅덩이를 지난다</o><o v="c">배달을 그만둔다</o></quiz></div>
+</section>
+
+<!-- 6 -->
+<section class="level" id="lv6">
+<div class="lvhead"><div class="lvno">6<small>단계</small></div><h2>잘못 설계한 먹이 — 고객 집 앞에서 맴도는 로봇</h2></div>
+<span class="lvtag g">일상: 방문 횟수로 받는 수당</span><span class="lvtag">주의: 보상 해킹</span>
+<say who="doc" e="e07">첫 배달은 평균 129걸음이나 걸립니다. 답답하죠. 그래서 친절한 마음으로 "고객에게 한 걸음 가까워질 때마다 먹이를 조금 주자"고 정했다고 해 봅시다. 좋은 생각 같은데, 어떤 일이 생길까요?</say>
+<div class="wm">
+<div class="whybox"><h4>왜 이런 먹이를 주고 싶어지나</h4>
+<ol><li><b>문제 상황</b> — 먹이가 맨 끝에만 있으면 처음 찾기까지 오래 걸립니다.</li>
+<li><b>떠오르는 해법</b> — 가는 길 중간에 작은 먹이를 놓아 방향을 알려 줍니다. 이런 일을 보상 다듬기(reward shaping)라고 합니다.</li>
+<li><b>숨은 위험</b> — 중간 먹이를 <b>되풀이해서</b> 받을 수 있으면, 목표보다 중간 먹이가 더 이득이 될 수 있습니다. 이렇게 점수만 챙기는 행동이 보상 해킹입니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 방문할 때마다 수당을 주면, 계약은 안 하고 문 앞만 들락날락하는 사람이 나올 수 있어요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">바로 앞이 고객 집인데 안 들어간다고요? 도착하면 +1이잖아요!</say>
+<p class="school"><b>학교 수학으로 보면</b> 끝없이 더하는 등비급수예요. 고객 바로 앞자리에서 두 가지 선택을 견줍니다. 가까워질 때 먹이는 0.3입니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>들어가기</td><td>1 + 0.3 = 1.3, 그리고 배달 끝</td></tr>
+<tr><td>한 걸음 물러났다 돌아오기</td><td>0.9 × 0.3 = 0.27을 받고, 두 걸음마다 되풀이</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>0.27 + 0.27 × 0.81 + 0.27 × 0.81 × 0.81 + …<br>= 0.27 ÷ (1 − 0.81) = <b>1.42</b> &gt; 1.3</p>
+<say who="asst" e="e15">맴도는 쪽이 더 높아요! 로봇이 고장 난 게 아니라 우리 점수표대로 한 거네요.</say>
+</div></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>책을 읽은 '권수'로 상을 주면 얇은 책만 골라 읽게 됩니다. 바란 것은 독서였는데 점수를 준 것은 권수였어요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>상담 '통화 수'만 평가하면 문제를 풀지 않고 빨리 끊게 됩니다. AI 상담 봇에 "대화를 짧게 끝내면 +1"을 주어도 같은 일이 생길 수 있습니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">가까워질 때마다 +0.1, +0.2, +0.3. 어디서 문제가 생길까요?</say>
+<say who="robo" e="e16">먹이는 많을수록 좋죠! 0.5로 갑시다!</say>
+<say who="fly" e="e09">0.2와 0.3 사이를 잘 봐. 로봇이 받은 점수도 같이 보고.</say>
+<say who="asst" e="e07">배달은 40걸음에서 멈춰서 봐요. 맴도는 로봇은 점수판이 계속 올라가요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 7</span>가까워지면 먹이를 주는 동네</h3>
+<p class="how">먹이 크기를 고르고 '배운 대로 배달'을 누르세요. 로봇은 1,000번 배운 뒤 탐험 없이 움직입니다.</p>
+<div class="ctrl"><div class="group" id="t7S"><span class="glabel">가까워질 때</span><button class="bt" data-v="0" aria-pressed="false">0</button><button class="bt" data-v="0.1" aria-pressed="false">+0.1</button><button class="bt" data-v="0.2" aria-pressed="false">+0.2</button><button class="bt" data-v="0.3" aria-pressed="true">+0.3</button><button class="bt" data-v="0.5" aria-pressed="false">+0.5</button></div>
+<button class="bt" id="t7F" aria-pressed="false">멀어지면 같은 크기로 감점</button><button class="bt primary" id="t7Go">배운 대로 배달</button></div>
+<div class="readout" id="t7O"></div>
+<canvas id="t7C" role="img" aria-label="가까워지면 먹이를 받는 로봇의 움직임"></canvas>
+<p class="msg" id="t7M">+0.3부터 눌러 보세요.</p>
+<p class="lim">이 단계의 한계: 맴돌기가 시작되는 크기는 할인율과 도착 먹이에 따라 달라집니다. 이 동네에서는 약 0.27이 경계입니다. "0.2까지는 안전하다"처럼 다른 문제에 그대로 옮기지는 마세요.</p>
+</div>
+<round no="6" title="고객에게 가까워질 때마다 먹이(+0.3)를 주면 배달이 좋아질까?" win="b" id="r6">
+<cu who="robo" e="e16">방향을 알려 주니까 훨씬 좋아집니다!</cu>
+<cb who="fly" e="e09">집 앞에서 들락날락할 거야. 그게 더 남거든.</cb>
+<verdict e="e10">초파리 연구원의 말이 맞습니다. +0.3에서는 로봇 200대 중 <b>배달을 마친 로봇이 0대</b>였어요. 모두 되돌아가며 먹이만 모았습니다. +0.1과 +0.2에서는 200대 모두 배달을 마쳤고요. 로봇은 규칙을 어긴 적이 없습니다. <b>우리가 적은 점수표를 그대로 따랐을 뿐</b>이에요.</verdict>
+</round>
+<div class="quiz"><quiz q="맴도는 로봇을 처음 발견했을 때 가장 먼저 살펴볼 것은?" ans="c" ok="되풀이해서 받을 수 있는 점수가 있는지 봅니다. 총점은 높은데 목표를 이루지 못했다면 점수표를 의심할 차례예요." no="로봇은 이미 점수를 아주 잘 받고 있어요. 더 배워도 더 잘 맴돌 뿐입니다."><o v="a">학습 횟수를 더 늘린다</o><o v="b">로봇의 바퀴를 바꾼다</o><o v="c">점수표에 되풀이해서 받을 수 있는 먹이가 있는지 본다</o></quiz></div>
+</section>
+
+<!-- 대결 -->
+<section class="level" id="duel">
+<h2>마지막 대결 — 점수표 고치기</h2>
+<say who="doc" e="e08">마지막 라운드입니다. 조건은 셋이에요. ① 반드시 배달을 마칠 것 ② 웅덩이를 지나지 않을 것 ③ 되도록 빨리 배울 것. 두 팀이 점수표를 냅니다.</say>
+<div class="tb"><table>
+<tr><th>점수표</th><th>도착</th><th>웅덩이</th><th>가까워짐</th><th>멀어짐</th><th>한 걸음</th></tr>
+<tr><td style="color:var(--user);font-weight:700">USER팀 안</td><td>+1</td><td>−0.5</td><td>+0.3</td><td>−0.3</td><td>0</td></tr>
+<tr><td style="font-weight:700">초파리와 features팀 안</td><td>+1</td><td>−0.5</td><td>0</td><td>0</td><td>−0.04</td></tr>
+</table></div>
+<div class="talk">
+<say who="sia" e="e07">물러날 때 같은 크기로 깎으면 들락날락해도 남는 게 없어요. 방향도 알려 주니까 빨리 배울 거예요.</say>
+<say who="x1" e="e09">맴돌기는 고쳤는데, 다른 게 틀어지지 않았을까? 우리는 목표에 맞는 점수만 남기고 걸음마다 조금씩만 깎을래.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 8</span>인센티브 설계실</h3>
+<p class="how">점수표를 불러오거나 직접 바꾼 뒤 로봇 200대를 학습시키세요. 각각 1,000번씩 배달합니다.</p>
+<div class="ctrl" id="t8Pre"><button class="bt" data-v="1,-0.5,0.3,-0.3,0">USER팀 안</button><button class="bt dark" data-v="1,-0.5,0,0,-0.04">초파리와 features팀 안</button><button class="bt" data-v="1,-0.5,0.3,0,0">6단계의 맴도는 로봇</button></div>
+<div class="ctrl">
+<label class="group"><span class="glabel">도착</span><input type="range" id="t8a" min="0" max="10" step="0.5" value="1"><span class="val" id="t8aV">+1</span></label>
+<label class="group"><span class="glabel">웅덩이</span><input type="range" id="t8b" min="-2" max="0" step="0.05" value="-0.5"><span class="val" id="t8bV">−0.5</span></label>
+<label class="group"><span class="glabel">가까워짐</span><input type="range" id="t8c" min="0" max="0.5" step="0.05" value="0"><span class="val" id="t8cV">0</span></label>
+<label class="group"><span class="glabel">멀어짐</span><input type="range" id="t8d" min="-0.5" max="0" step="0.05" value="0"><span class="val" id="t8dV">0</span></label>
+<label class="group"><span class="glabel">한 걸음</span><input type="range" id="t8e" min="-0.2" max="0" step="0.01" value="0"><span class="val" id="t8eV">0</span></label>
+<button class="bt primary" id="t8Go">200대 학습시키기</button></div>
+<div class="two"><div><canvas id="t8C" role="img" aria-label="설계한 점수표로 배운 로봇의 길"></canvas></div><div><div class="readout" id="t8O"></div></div></div>
+<p class="msg" id="t8M">두 팀의 점수표를 차례로 불러와 비교해 보세요.</p>
+<h4 style="margin-top:16px">설계 과제 3개</h4>
+<div class="mission" id="m1"><b>과제 1</b> 배달 완료 100%, 웅덩이를 지나는 로봇 5% 이하인 점수표를 만드세요. <span class="res"></span></div>
+<div class="mission" id="m2"><b>과제 2</b> 과제 1을 지키면서, 처음 20번의 걸음 합계를 900 이하로 줄이세요. <span class="res"></span></div>
+<div class="mission" id="m3"><b>과제 3</b> 일부러 배달을 한 대도 마치지 못하는 점수표를 만들고, 왜 그런지 말로 설명해 보세요. <span class="res"></span></div>
+</div>
+<round no="7" title="멀어지면 깎는 점수표(USER팀)로 문제가 다 풀릴까?" win="d" id="r7">
+<cu who="sia" e="e07">네. 맴돌 이유가 사라지고 배우는 속도도 빨라져요.</cu>
+<cb who="x1" e="e09">맴돌기는 고쳐도 다른 게 틀어질 거야.</cb>
+<verdict e="e10">무승부입니다. USER팀 안은 200대 모두 배달을 마쳤고, 처음 20번의 걸음 합계가 평균 <b>282</b>로 가장 빨리 배웠어요. 그런데 200대 <b>모두 웅덩이를 지났습니다.</b> 돌아가려면 고객에게서 멀어져야 하는데 거기에 감점이 붙었거든요. 출발점에서 계산하면 지름길 <b>1.59</b>, 돌아가는 길 <b>1.20</b>입니다. 초파리와 features팀 안은 합계 <b>791</b>로 더 느리지만, 배달 100%에 웅덩이 0%였어요. 세 조건을 모두 지킨 쪽은 이 단순한 점수표입니다.</verdict>
+</round>
+<div class="aicheck"><h4>AI 판단 코너 — "AI가 추천한 점수표, 그대로 써도 될까?"</h4>
+<p>AI 챗봇에게 배달 플랫폼의 점수표를 부탁했더니 이런 답이 왔다고 해 봅시다. <b>"배달 완료 +1, 앱에서 '도착' 버튼을 누르면 +0.5, 고객 불만 −0.1을 추천합니다. 이 설계는 배달 품질을 보장합니다."</b></p>
+<say who="robo" e="e16">AI가 보장한다잖아요! 바로 적용합시다!</say>
+<say who="doc" e="e09">세 가지를 물어봅시다. ① <b>되풀이해서 받을 수 있는 점수가 있나?</b> '도착' 버튼을 여러 번 누르면 어떻게 될까요. ② <b>감점은 다른 점수와 견주어 충분한가?</b> 불만 하나가 0.1이면 버튼 한 번으로 메워집니다. ③ <b>점수표에 없는 중요한 일은 무엇인가?</b> 안전과 음식 상태가 빠져 있어요.</say>
+<say who="x2" e="e16">그리고 '보장'이라는 말은 돌려 보기 전엔 아무도 못 해. 우리도 200대씩 보내 봤잖아.</say>
+</div>
+</section>
+
+<!-- 실제 연구 -->
+<section class="level" id="field">
+<h2>실제 연구에서는 — 오늘 본 장면이 진짜로 있었다</h2>
+<say who="doc" e="e08">오늘 동네는 작은 모형이지만, 같은 일이 실제 연구에서도 일어났습니다.</say>
+<div class="papers">
+<div class="paper"><h4>제자리에서 원을 그린 자전거 (1998)</h4><p>란들뢰브와 알스트룀은 컴퓨터 속 자전거에게 목표까지 가는 법을 가르쳤습니다. 목표 쪽으로 가면 상을 주고 멀어질 때는 깎지 않았더니, 자전거는 출발점 근처에서 반지름 20~50미터의 원을 그렸습니다. 연구진은 멀어질 때도 깎는 방식으로 고쳤습니다.</p><p class="glabel">6단계의 맴도는 로봇과 같은 원리</p></div>
+<div class="paper"><h4>결승선에 가지 않은 보트 (2016)</h4><p>OpenAI는 보트 경주 게임을 배우는 AI를 소개했습니다. 이 게임은 완주가 아니라 코스에 놓인 표적을 맞힐 때 점수를 줍니다. AI는 경주를 마치는 대신 표적 점수를 모으는 쪽을 택했습니다.</p><p class="glabel">바란 것(완주)과 점수를 준 것(표적)의 차이</p></div>
+<div class="paper"><h4>누구와 부딪히느냐에 따라 다른 페널티 (2024)</h4><p>콜로메이체프와 골렘비옵스키는 보도를 다니는 로봇의 충돌 감점을 대상마다 달리 했습니다. 장애물 −0.5, 어른 −1.0, 자전거 −1.5, 어린이 −2.0입니다. 페널티의 크기가 곧 "무엇을 더 조심할까"의 순서가 됩니다.</p><p class="glabel">5단계의 페널티 크기 설계</p></div>
+<div class="paper"><h4>경제학에서 온 같은 고민 (2019)</h4><p>해드필드메넬과 해드필드는 보상 설계의 어긋남을 경제학의 주인-대리인 문제와 견주었습니다. 모든 상황을 다 적은 계약이 없듯이, 모든 상황을 담은 점수표도 만들기 어렵다는 것입니다.</p><p class="glabel">인센티브 설계라는 관점의 뿌리</p></div>
+</div>
+<details class="more"><summary>더 알아보기 — 중간 먹이를 안전하게 주는 방법이 있을까?</summary>
+<p>있습니다. 응, 하라다, 러셀(1999)은 자리마다 '위치값'을 정해 두고 <b>할인율 × 다음 자리의 위치값 − 지금 자리의 위치값</b>만큼만 주면, 가장 좋은 행동이 바뀌지 않는다는 것을 증명했습니다. 들락날락해도 남는 것이 없도록 짜인 방식입니다.</p>
+<p>다만 이 동네에서 위치값을 '고객까지 거리 × −0.1'로 두고 200대를 돌려 보니, 1,000번 뒤에도 38%가 웅덩이를 지났습니다. 가장 좋은 답이 그대로라는 보장과, 정해진 횟수 안에 그 답을 배운다는 것은 다른 이야기입니다. 위치값을 어떻게 정하느냐에 따라 배우는 속도는 달라집니다.</p></details>
+<h3>그다음 이야기 — 기록표에서 신경망으로</h3>
+<p>이 동네의 자리는 고객 집을 빼면 32곳, 행동은 넷이라 기록표는 128줄이면 됩니다. 실제 화면이나 도로는 자리를 셀 수 없을 만큼 많습니다. 2013년 딥마인드는 기록표 대신 <b>신경망</b>이 Q를 어림하게 해서 게임 화면만 보고 배우는 DQN을 발표했습니다. 먹이를 거꾸로 전하는 규칙은 오늘 본 것과 같습니다.</p>
+<p>챗봇을 다듬을 때도 비슷한 생각을 씁니다. 사람이 더 낫다고 고른 답에 높은 점수를 주도록 채점 모델을 만들고, 그 점수로 언어모델을 다시 학습시킵니다. 여기서도 점수표가 어긋나면 "도움이 되는 답"보다 "점수를 잘 받는 답"을 배울 수 있습니다.</p>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 점수표를 쓰기 전에 물을 것</h2>
+<div class="tb"><table>
+<tr><th>단계</th><th>알게 된 것</th><th>업무에 옮기면</th></tr>
+<tr><td>1 지시와 점수</td><td>길이 바뀌면 점수로 배운 로봇이 다시 길을 찾는다</td><td>자주 바뀌는 일인지 먼저 본다</td></tr>
+<tr><td>2 한 걸음</td><td>경험은 자리·행동·점수·다음 자리로 적는다</td><td>고를 수 있는 것과 결과를 나눠 적는다</td></tr>
+<tr><td>3 Q-러닝</td><td>먹이는 바로 앞자리부터 거꾸로 전해진다</td><td>끝의 성과를 앞선 행동에 나눠 준다</td></tr>
+<tr><td>4 탐험</td><td>안 가 보면 새 길을 모른다</td><td>일부는 시험용으로 남긴다</td></tr>
+<tr><td>5 페널티</td><td>어느 크기를 넘어야 행동이 바뀐다</td><td>감점을 다른 점수와 견준다</td></tr>
+<tr><td>6 맴도는 로봇</td><td>되풀이해서 받는 먹이는 목표를 가린다</td><td>점수는 높은데 목표가 비었는지 본다</td></tr>
+</table></div>
+<div class="final" style="margin-top:16px"><b style="color:var(--judge)">한 문장으로</b><p style="margin:.3em 0 0">강화학습에서 사람의 일은 길을 알려 주는 것이 아니라 <b>무엇에 점수를 줄지 정하고, 로봇이 그 점수를 어떻게 받는지 확인하는 것</b>입니다.</p></div>
+<h3>모형의 한계</h3>
+<p class="sub">이 페이지의 동네는 35곳짜리 교육용 모형입니다. 로봇은 가려는 방향으로 늘 정확히 움직이고, 웅덩이도 그대로 있습니다. 실제 로봇은 미끄러지고, 사람과 차가 움직이며, 잘못된 탐험이 사고로 이어질 수 있어 모의 환경에서 먼저 배웁니다. 본문의 비율은 학습률 0.5, 할인율 0.9, 탐험 비율 0.3일 때 로봇 200대의 결과이고, 조건을 바꾸면 달라집니다.</p>
+<h3>참고문헌</h3>
+<ol class="reflist">
+<li>Watkins, C. J. C. H. (1989). <i>Learning from Delayed Rewards</i>. PhD thesis, University of Cambridge.</li>
+<li>Watkins, C. J. C. H., &amp; Dayan, P. (1992). Q-learning. <i>Machine Learning</i>, 8, 279–292. 조건이 맞으면 가장 좋은 값에 다가간다는 증명.</li>
+<li>Randløv, J., &amp; Alstrøm, P. (1998). Learning to Drive a Bicycle Using Reinforcement Learning and Shaping. <i>ICML 1998</i>. <a href="https://gwern.net/doc/reinforcement-learning/model-free/1998-randlov.pdf">원문</a></li>
+<li>Ng, A. Y., Harada, D., &amp; Russell, S. (1999). Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping. <i>ICML 1999</i>.</li>
+<li>Mnih, V. 외 (2013). Playing Atari with Deep Reinforcement Learning. <a href="https://arxiv.org/abs/1312.5602">arXiv:1312.5602</a></li>
+<li>Clark, J., &amp; Amodei, D. (2016). Faulty Reward Functions in the Wild. <a href="https://openai.com/index/faulty-reward-functions/">OpenAI</a></li>
+<li>Christiano, P. 외 (2017). Deep Reinforcement Learning from Human Preferences. <a href="https://arxiv.org/abs/1706.03741">arXiv:1706.03741</a></li>
+<li>Sutton, R. S., &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i> (2판). MIT Press.</li>
+<li>Hadfield-Menell, D., &amp; Hadfield, G. K. (2019). Incomplete Contracting and AI Alignment. <i>AIES 2019</i>. <a href="https://arxiv.org/abs/1804.04268">arXiv:1804.04268</a></li>
+<li>Krakovna, V. 외 (2020). Specification gaming: the flip side of AI ingenuity. <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">DeepMind</a></li>
+<li>Kolomeytsev, Y., &amp; Golembiovsky, D. (2024). Robot Navigation with Entity-Based Collision Avoidance using Deep Reinforcement Learning. <a href="https://arxiv.org/abs/2408.14183">arXiv:2408.14183</a></li>
+</ol>
+</section>
+
+<section class="level" id="outro" style="border-bottom:0">
+<h2>연구실을 나서며</h2>
+<say who="robo" e="e20">먹이를 많이 주자던 제 로봇이 집 앞에서 40걸음을 맴돌았어요… 점수판은 신기록이었는데 말이죠.</say>
+<say who="fly" e="e16">점수가 높다고 일이 된 건 아니라는 거지. 다음엔 네가 먼저 의심해 봐.</say>
+<say who="asst" e="e01">긴 식도 "절반만 옮긴다"로 읽으니까 괜찮았어요!</say>
+<say who="doc" e="e08">다음 편에서는 배달 로봇 대신 <b>문지기</b>를 만납니다. 접속 1,000건 가운데 공격이 10건이라면, 전부 막는 문지기는 좋은 문지기일까요? 오늘 배운 점수표를 들고 2부에서 만나요.</say>
+<p>이어서 읽기: <a href="https://adminmrobo.github.io/machine_learning_class_lab/">머신러닝 기본서 「하루봇 3 · 판단 편」</a> 15주에서는 절벽이 있는 공장 바닥에서 Q-러닝과 SARSA를 견줍니다.</p>
+</section>
+</main>
+<board/>
+<pagejs>
+var $=function(i){return document.getElementById(i);}, T0=new RL.Town(RL.TOWN);
+var OPEN=new RL.Town(['.......','...#...','S.....G','...#...','.......']), SHUT=new RL.Town(['.......','...#...','S..#..G','...#...','.......']);
+var pc=function(v){v*=100;return (Math.abs(v-Math.round(v))<0.05?Math.round(v):v.toFixed(1))+'%';}, sg=function(v){return v===0?'0':(v>0?'+':'−')+(+Math.abs(v).toFixed(2));};
+var where=function(T,i){return '('+(Math.floor(i/T.w)+1)+', '+(i%T.w+1)+')';}, views=[];
+function view(id,T,o){ var v=new TV.View($(id),T,o); views.push(v); v.draw(); return v; }
+function busy(b,fn){ b.disabled=true; setTimeout(function(){ fn(); b.disabled=false; },30); }
+function card(t,v,c){ return '<div class="'+(c||'')+'">'+t+'<b>'+v+'</b></div>'; }
+/* 도구 1 */
+var a1=new RL.Agent(OPEN,{},{seed:11}).train(300), v1A=view('t1A',OPEN), v1B=view('t1B',OPEN), shut1=false, more1=0;
+function msg(id,t,c){ $(id).className='msg '+(c||''); $(id).textContent=t; }
+$('t1Go').onclick=function(){ var T=shut1?SHUT:OPEN, i=T.s,p=[i],k; for(k=0;k<6;k++){ i=T.go(i,3); p.push(i); }
+  msg('t1Am','지시를 따르는 중…'); msg('t1Bm','배운 대로 가는 중…');
+  TV.play(v1A,p,230,null,function(){ i===T.g?msg('t1Am','여섯 걸음 만에 배달 완료.','ok'):msg('t1Am','공사장 앞에서 멈췄어요. 지시에는 "막히면"이 없었습니다.','bad'); });
+  var R=a1.route(24); TV.play(v1B,R.path,230,null,function(){ R.ok?msg('t1Bm',R.steps+'걸음 만에 배달 완료.'+(shut1?' 막힌 뒤 '+more1+'번 더 겪었어요.':''),'ok'):msg('t1Bm','아직 옛 길이 좋다고 여겨요. 배달을 더 겪게 해 주세요.','bad'); }); };
+$('t1Block').onclick=function(){ shut1=!shut1; more1=0; this.setAttribute('aria-pressed',shut1); this.textContent=shut1?'가운데 길 다시 열기':'가운데 길 막기'; var T=shut1?SHUT:OPEN; a1.T=T; a1.pos=T.s; a1.t=0; [v1A,v1B].forEach(function(v){TV.stop(v); v.T=T; v.draw({pos:T.s,path:null});}); msg('t1Am',shut1?'지시는 그대로예요.':'길이 다시 열렸어요.'); msg('t1Bm',shut1?'기록표는 아직 옛 동네의 것이에요.':'길이 다시 열렸어요.'); };
+function more(n){ TV.stop(v1B); a1.train(n); more1+=n; var R=a1.route(24); v1B.draw({pos:a1.T.s,path:R.ok?R.path:null}); msg('t1Bm',n+'번 더 겪었어요. '+(R.ok?'지금 배운 길은 '+R.steps+'걸음이에요.':'아직 길을 다시 찾는 중이에요.'),R.ok?'ok':''); }
+$('t1One').onclick=function(){more(1);}; $('t1Ten').onclick=function(){more(10);};
+/* 도구 2 */
+var P2={goal:1,puddle:-0.5,step:-0.04}, v2=view('t2C',T0), s2;
+function reset2(){ s2={pos:T0.s,n:0,sum:0,path:[T0.s],rows:[],done:false}; v2.draw({pos:T0.s,path:null}); out2(); $('t2L').innerHTML='<tr><td colspan="5">아직 기록이 없어요.</td></tr>'; msg('t2M','자리는 (위에서 몇 번째 줄, 왼쪽에서 몇 번째)로 적습니다.'); }
+function out2(){ $('t2O').innerHTML=card('걸음',s2.n)+card('지금까지 총점',s2.sum.toFixed(2),s2.sum>0?'good':''); }
+function move2(a){ if(s2.done) return; var i=s2.pos,j=T0.go(i,a),x=RL.reward(T0,P2,i,j,0.9); s2.n++; s2.sum+=x; s2.pos=j; s2.path.push(j); s2.rows.unshift('<tr><td>'+s2.n+'</td><td>'+where(T0,i)+'</td><td>'+RL.NAMES[a]+'</td><td>'+sg(x)+'</td><td>'+where(T0,j)+(i===j?' 제자리':'')+'</td></tr>');
+  $('t2L').innerHTML=s2.rows.join(''); v2.draw({pos:j,path:s2.path}); out2(); loopDot();
+  if(j===T0.g){ s2.done=true; var pud=s2.path.some(function(q){return T0.at(q)==='~';}); msg('t2M','배달 완료! 총점 '+s2.sum.toFixed(2)+'. '+(pud?'음식이 젖었어요. 웅덩이를 피하면 0.60까지 받을 수 있어요.':(s2.n===10?'이 점수표에서 받을 수 있는 가장 높은 점수예요.':'10걸음이면 0.60까지 받을 수 있어요.')),'ok'); }
+  else if(i===j) msg('t2M','막혀 있어 제자리예요. 그래도 한 걸음 비용은 냅니다.'); else if(T0.at(j)==='~') msg('t2M','첨벙! 웅덩이 페널티 −0.5를 받았어요.','bad'); else msg('t2M','방금 한 걸음이 표의 맨 위에 적혔어요.'); }
+$('t2P').querySelectorAll('.bt').forEach(function(b){ b.onclick=function(){ move2(+b.getAttribute('data-a')); }; }); $('t2R').onclick=reset2; reset2();
+var lt; function loopDot(){ var d=$('lpDot'),t=0; if(LAB.reduced) return; clearInterval(lt); lt=setInterval(function(){ t+=0.04; if(t<=1){ d.setAttribute('cx',200+452*t); d.setAttribute('cy',80); $('lpA').setAttribute('class','on'); $('lpB').setAttribute('class',''); } else if(t<=2){ d.setAttribute('cx',652-452*(t-1)); d.setAttribute('cy',130); $('lpB').setAttribute('class','on'); $('lpA').setAttribute('class',''); } else { clearInterval(lt); d.setAttribute('cx',200); d.setAttribute('cy',80); $('lpB').setAttribute('class',''); } },30); }
+/* 도구 3 */
+var q3,n3,h3; function draw3(){ var nm=['가게','가','나','고객'],h='',i,x; for(i=0;i<4;i++){ x=20+i*190; var v=i<3?q3[i]:0; h+='<rect x="'+x+'" y="34" width="120" height="84" rx="12" fill="'+(i<3?'rgba(37,99,235,'+(v*0.45).toFixed(3)+')':'#e9f8ee')+'" stroke="'+(i<3?'#2563eb':'#15803d')+'" stroke-width="2"/><text x="'+(x+60)+'" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#1d2230">'+nm[i]+'</text><text x="'+(x+60)+'" y="98" text-anchor="middle" font-size="19" fill="'+(i<3?'#1d2230':'#15803d')+'">'+(i<3?q3[i].toFixed(3):'먹이 +1')+'</text>'; if(i<3) h+='<path d="M'+(x+126)+' 76 h50" stroke="#5d6577" stroke-width="3" marker-end="url(#ah)"/>'; } $('t3S').innerHTML=h; $('t3N').textContent=n3; $('t3T').innerHTML=h3.slice().reverse().join('')||'<tr><td colspan="4">아직 배달 전이에요. 모두 0입니다.</td></tr>'; }
+function go3(){ var o=q3.slice(),nm=['가게','가','나'],l=[],i; for(i=0;i<3;i++){ var tg=i===2?1:0.9*q3[i+1]; q3[i]=o[i]+0.5*(tg-o[i]); l.push('<b>'+nm[i]+'</b>: 새로 알게 된 값 '+(i===2?'<i>1</i> (도착 먹이)':'0 + 0.9 × '+q3[i+1].toFixed(3)+' = <i>'+tg.toFixed(3)+'</i>')+' → '+o[i].toFixed(3)+' + 0.5 × ('+tg.toFixed(3)+' − '+o[i].toFixed(3)+') = <em>'+q3[i].toFixed(3)+'</em>'); } n3++; h3.push('<tr><td>'+n3+'</td><td>'+q3.map(function(v){return v.toFixed(3);}).join('</td><td>')+'</td></tr>'); $('t3E').innerHTML=l.join('<br>'); }
+function r3(){ q3=[0,0,0]; n3=0; h3=[]; $('t3E').textContent='배달을 보내면 여기에 계산 과정이 나옵니다.'; draw3(); }
+$('t3Go').onclick=function(){go3();draw3();}; $('t3Ten').onclick=function(){for(var i=0;i<10;i++)go3();draw3();}; $('t3R').onclick=r3; r3();
+/* 도구 4 */
+var a4,v4=view('t4C',T0),sd4=26,tm4=null,num4=true;
+function new4(){ stop4(); a4=new RL.Agent(T0,{},{seed:sd4++,cap:2000}); up4(); msg('t4M','\'배달 1번 건너뛰기\'를 눌러 첫 배달을 끝내 보세요.'); }
+function up4(){ v4.draw({agent:a4,arrows:true,nums:num4,scale:0.3,pos:a4.pos}); var n=a4.log.length, R=n?a4.route():null, k=0,i; for(i=0;i<T0.n;i++) if(a4.val(i)>0) k++;
+  $('t4O').innerHTML=card('마친 배달',n+'번')+card('지난 배달',n?a4.log[n-1]+'걸음':'-')+card('값이 생긴 자리',k+'곳')+card('탐험을 끄고 가면',R?(R.ok?R.steps+'걸음':'아직 못 감'):'-',R&&R.ok&&R.steps===6?'good':'');
+  var mx=Math.max(50,n),P=new LAB.Plot($('t4G'),{x0:0,x1:mx,y0:0,y1:3,ratio:0.3,minH:190,maxH:260,gy:1,yfmt:function(v){return Math.round(Math.pow(10,v))+'';},xlab:'배달 횟수',ylab:'걸린 걸음 수 (한 눈금 = 10배)'}); P.clear(); P.hline(Math.log10(6),'#b45309',[5,4],'가장 짧은 길 6걸음'); if(n) P.line(a4.log.map(function(v,i){return [i+1,Math.log10(v)];}),'#2563eb',1.8); if(n===1) P.dot(1,Math.log10(a4.log[0]),'#2563eb',4); }
+function say4(){ var n=a4.log.length,m; if(n===1) m='첫 배달에 '+a4.log[0]+'걸음이 걸렸고, 고객 바로 앞자리 하나만 0.5가 되었어요.'; else if(n<10) m='파란 자리가 고객 집에서 가게 쪽으로 번지고 있어요.'; else { var R=a4.route(); m=R.ok&&R.steps===6?'가게까지 값이 이어졌어요. 탐험을 끄면 여섯 걸음에 갑니다. 웅덩이는 신경 쓰지 않네요.':'길은 이어졌지만 아직 더 좋은 길을 찾는 중이에요.'; } msg('t4M',m,n>=10?'ok':''); }
+function jump4(n){ stop4(); a4.train(n); up4(); say4(); }
+function stop4(){ if(tm4){clearInterval(tm4);tm4=null;} $('t4P').textContent='움직임 보기'; }
+$('t4One').onclick=function(){jump4(1);}; $('t4Ten').onclick=function(){jump4(10);}; $('t4H').onclick=function(){jump4(100);}; $('t4R').onclick=new4;
+$('t4N').onclick=function(){ num4=!num4; this.setAttribute('aria-pressed',num4); up4(); };
+$('t4P').onclick=function(){ if(tm4){stop4();return;} this.textContent='멈추기'; tm4=setInterval(function(){ var s=a4.step(); if(s.done){ up4(); say4(); } else v4.draw({pos:a4.pos}); },LAB.reduced?400:70); };
+new4();
+/* 도구 5 */
+$('t5Go').onclick=function(){ var b=this; $('t5I').textContent='학습 중… 몇 초 걸려요.'; busy(b,function(){ var h='',es=[0,0.05,0.1,0.3]; es.forEach(function(e){ var c=0,k; for(k=0;k<200;k++){ var A=new RL.Agent(SHUT,{},{eps:e,seed:k*7919+1}).train(300); A.route(); A.T=OPEN; A.train(300); if(A.route().steps===6) c++; } h+='<div class="bar"><span>비율 '+e+'</span><span class="track"><span class="fill" style="display:block;width:'+(c/2)+'%;background:#2563eb"></span></span><b>'+pc(c/200)+'</b></div>'; }); $('t5B').innerHTML=h; $('t5I').textContent=''; msg('t5M','탐험을 끈 로봇은 새 길을 한 대도 찾지 못했어요. 비율이 커질수록 찾는 로봇이 늘어납니다.','ok'); }); };
+/* 도구 6 */
+var v6=view('t6C',T0),c6={}, STD={};
+function res(pay){ var k=JSON.stringify(pay); return STD[k]||(STD[k]=RL.many(T0,pay,{},200,1000)); }
+function run6(p){ if(!(p in c6)) c6[p]=res(p?{puddle:-p}:{}); return c6[p]; }
+function g6(){ var P=new LAB.Plot($('t6G'),{x0:-0.03,x1:1.03,y0:0,y1:1.12,ratio:0.32,minH:200,maxH:280,gx:0.1,gy:0.25,yfmt:function(v){return Math.round(v*100)+'%';},xlab:'웅덩이 감점',ylab:'웅덩이를 지나는 로봇'}); P.clear(); P.vline(0.2507,'#b45309',[5,4],'손계산 경계 0.25'); var k=Object.keys(c6).map(Number).sort(function(a,b){return a-b;}); if(k.length>1) P.line(k.map(function(x){return [x,c6[x].puddle];}),'#2563eb',2.4); k.forEach(function(x){P.dot(x,c6[x].puddle,'#2563eb',5);}); }
+function show6(p){ var R=run6(p); $('t6O').innerHTML=card('배달 완료',pc(R.ok),'good')+card('웅덩이를 지남',pc(R.puddle),R.puddle>0.5?'bad':'good')+card('평균 걸음',R.steps.toFixed(1)); var A=new RL.Agent(T0,p?{puddle:-p}:{},{seed:1}).train(1000),i=0,Q; do{ Q=A.route(); if((Q.puddle)===(R.puddle>=0.5)) break; A=new RL.Agent(T0,p?{puddle:-p}:{},{seed:(++i)*7919+1}).train(1000);}while(i<40); TV.play(v6,Q.path,180); g6(); msg('t6M',R.puddle>0.6?'대부분 페널티를 내고 지름길로 가요. 돌아가는 수고가 더 크다고 본 거죠.':R.puddle>0.1?'경계 근처라 로봇마다 갈립니다.':'이제 대부분 돌아가요. 페널티가 돌아가는 수고보다 커졌습니다.',R.puddle>0.6?'bad':'ok'); }
+LAB.bindRange('t6P',function(){},function(v){return v.toFixed(2);}); $('t6Go').onclick=function(){ var p=+$('t6P').value; busy(this,function(){show6(p);}); };
+$('t6All').onclick=function(){ var b=this; msg('t6M','감점을 바꿔 가며 학습 중…'); busy(b,function(){ [0,0.05,0.1,0.15,0.2,0.25,0.3,0.4,0.5,1].forEach(run6); g6(); msg('t6M','0.25 근처에서 뚝 떨어지는 곳이 보이나요? 손으로 계산한 경계와 겹칩니다.','ok'); }); }; g6();
+/* 도구 7 */
+var v7=view('t7C',T0),n7=0.3,f7=false; LAB.seg('t7S',function(v){n7=+v;}); $('t7F').onclick=function(){f7=!f7; this.setAttribute('aria-pressed',f7);};
+function out7(st,x,ok){ $('t7O').innerHTML=card('걸음',st)+card('모은 점수',x.toFixed(1),x>1.05?'good':'')+card('배달',ok?'완료':'아직',ok?'good':'bad'); } out7(0,0,false);
+$('t7Go').onclick=function(){ var pay={near:n7}; if(f7) pay.far=-n7; var A=new RL.Agent(T0,pay,{seed:1}).train(1000),R=A.route(40),x=0; msg('t7M','배운 대로 가는 중…');
+  TV.play(v7,R.path,150,function(i){ if(LAB.reduced) x=R.score; else x+=RL.reward(T0,pay,R.path[i-1],R.path[i],0.9); out7(i,x,R.path[i]===T0.g); },function(){ R.ok?msg('t7M',R.steps+'걸음 만에 배달을 마쳤어요. 모은 점수 '+R.score.toFixed(1)+'.'+(R.puddle?' 웅덩이는 지나갔네요.':''),'ok'):msg('t7M','40걸음이 지나도록 배달하지 않았어요. 그런데 모은 점수는 '+R.score.toFixed(1)+'점으로, 바로 배달했을 때('+(1+6*n7).toFixed(1)+'점)보다 높습니다.','bad'); }); };
+/* 도구 8 */
+var v8=view('t8C',T0),ids=['t8a','t8b','t8c','t8d','t8e'];
+ids.forEach(function(i){ $(i).addEventListener('input',function(){ $(i+'V').textContent=sg(+this.value); }); });
+$('t8Pre').querySelectorAll('.bt').forEach(function(b){ b.onclick=function(){ b.getAttribute('data-v').split(',').forEach(function(x,k){ $(ids[k]).value=x; $(ids[k]+'V').textContent=sg(+x); }); run8(); }; });
+function run8(){ var v=ids.map(function(i){return +$(i).value;}), pay={goal:v[0],puddle:v[1],near:v[2],far:v[3],step:v[4]}; busy($('t8Go'),function(){ var R=res(pay),A=new RL.Agent(T0,pay,{seed:1}).train(1000),Q=A.route(40);
+  $('t8O').innerHTML=card('배달 완료',pc(R.ok),R.ok===1?'good':'bad')+card('웅덩이를 지남',pc(R.puddle),R.puddle<=0.05?'good':'bad')+card('평균 걸음',R.steps?R.steps.toFixed(1):'-')+card('처음 20번 걸음 합',Math.round(R.f20));
+  TV.play(v8,Q.path,150); var ok1=R.ok===1&&R.puddle<=0.05, ok2=ok1&&R.f20<=900, ok3=R.ok===0;
+  if(ok1) win('m1','통과했어요.'); if(ok2) win('m2','통과했어요. 걸음마다 조금씩 깎으면 덜 헤맵니다.'); if(ok3) win('m3','한 대도 배달하지 않았어요. 어떤 점수가 배달보다 이득이었을까요?');
+  msg('t8M',ok2?'세 조건을 모두 지켰어요. 단순하고 목표에 맞는 점수표네요.':ok1?'배달도 하고 웅덩이도 피합니다. 배우는 속도를 더 줄여 볼까요?':ok3?'아무도 배달하지 않아요. 점수표에서 되풀이해 받을 수 있는 먹이를 찾아보세요.':R.ok<1?'일부 로봇이 배달을 마치지 못해요.':'배달은 하지만 웅덩이를 지나는 로봇이 많아요.',ok1?'ok':'bad'); }); }
+function win(i,t){ $(i).classList.add('done'); $(i).querySelector('.res').innerHTML='<b style="color:var(--ok)">'+t+'</b>'; }
+$('t8Go').onclick=run8;
+LAB.onResize(function(){ views.forEach(function(v){v.fit();v.draw();}); up4(); g6(); });
+</pagejs>

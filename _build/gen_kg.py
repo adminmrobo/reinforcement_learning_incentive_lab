@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""편마다 지식 색인 원본(kg.json·refs.json·meta.json)을 만든다 (ai-lab-retrofit 6장 형식)."""
+import json, os
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kg')
+T = lambda x: 'lab:topic/' + x
+P='paper-conference'; J='article-journal'; A='article'
+REFS = {
+ 'watkins1989learning': ('thesis','Learning from Delayed Rewards',[('Watkins','Christopher J. C. H.')],1989,'University of Cambridge'),
+ 'watkins1992q': (J,'Q-learning',[('Watkins','Christopher J. C. H.'),('Dayan','Peter')],1992,'Machine Learning'),
+ 'randlov1998learning': (P,'Learning to Drive a Bicycle Using Reinforcement Learning and Shaping',[('Randløv','Jette'),('Alstrøm','Preben')],1998,'ICML'),
+ 'ng1999policy': (P,'Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping',[('Ng','Andrew Y.'),('Harada','Daishi'),('Russell','Stuart')],1999,'ICML'),
+ 'mnih2013playing': (A,'Playing Atari with Deep Reinforcement Learning',[('Mnih','Volodymyr'),('Kavukcuoglu','Koray'),('Silver','David')],2013,'arXiv:1312.5602'),
+ 'clark2016faulty': (A,'Faulty Reward Functions in the Wild',[('Clark','Jack'),('Amodei','Dario')],2016,'OpenAI'),
+ 'christiano2017deep': (P,'Deep Reinforcement Learning from Human Preferences',[('Christiano','Paul'),('Leike','Jan'),('Brown','Tom')],2017,'NeurIPS'),
+ 'sutton2018reinforcement': ('book','Reinforcement Learning: An Introduction',[('Sutton','Richard S.'),('Barto','Andrew G.')],2018,'MIT Press'),
+ 'hadfieldmenell2019incomplete': (P,'Incomplete Contracting and AI Alignment',[('Hadfield-Menell','Dylan'),('Hadfield','Gillian K.')],2019,'AIES'),
+ 'krakovna2020specification': (A,'Specification gaming: the flip side of AI ingenuity',[('Krakovna','Victoria'),('Uesato','Jonathan')],2020,'DeepMind'),
+ 'kolomeytsev2024robot': (A,'Robot Navigation with Entity-Based Collision Avoidance using Deep Reinforcement Learning',[('Kolomeytsev','Yury'),('Golembiovsky','Dmitry')],2024,'arXiv:2408.14183'),
+}
+
+def page(slug, number, title, about, refs, items, edges, quizzes, sims, basis):
+    nodes = []; E = []
+    def N(i, t, ko, en, anc, lv=2, d=None, fam='rl', cov='explained', src=None):
+        n = {'id': i, 'type': t, 'label': {'ko': ko, 'en': en}, 'page': slug, 'anchor': anc, 'level': lv, 'status': 'known',
+             'confidence': 'high', 'coverage': cov, 'family': fam, 'match': [], 'domain': ['ai']}
+        if d: n['definition'] = {'ko': d}
+        if src: n['source'] = [{'ref': r, 'loc': ''} for r in src]
+        nodes.append(n)
+    for it in items: N(*it)
+    for (i, ko, anc, target) in sims:
+        N(i, 'Simulation', ko, ko, anc, 1); E.append((target, 'demonstratedBy', i, anc))
+    for (i, ko, anc, target) in quizzes:
+        N(i, 'QuizItem', ko, ko, anc, 1); E.append((i, 'assesses', target, anc))
+    for r in refs:
+        typ, ttl, au, yr, ct = REFS[r]
+        N('lab:work/' + r, 'Work', f'{au[0][0]}{" 외" if len(au) > 1 else ""} ({yr}) {ct}', ttl, '#export', 2)
+    for n in nodes:
+        if n['type'] == 'Claim':
+            for s in n.get('source', []): E.append((n['id'], 'assertedIn', 'lab:work/' + s['ref'], n['anchor']))
+    E += edges
+    kg = {'version': '1.0', 'page': slug, 'nodes': nodes,
+          'edges': [{'s': s, 'p': 'lab:' + p, 'o': o, 'anchor': a, 'confidence': 'high'} for (s, p, o, a) in E]}
+    R = []
+    for r in refs:
+        typ, ttl, au, yr, ct = REFS[r]
+        sup = [n['id'] for n in nodes if n['type'] == 'Claim' and any(s['ref'] == r for s in n.get('source', []))]
+        R.append({'id': r, 'type': typ, 'title': ttl, 'author': [{'family': f, 'given': g} for f, g in au], 'issued': {'date-parts': [[yr]]},
+                  'container-title': ct, 'lab': {'work': 'lab:work/' + r, 'role': 'primary' if r in basis else 'background', 'supports': sup, 'locs': [],
+                  'verified': {'title': True, 'author': True, 'year': True, 'container': True, 'pages': False, 'doi': False},
+                  'checkedBy': '저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)', 'checkedSource': 'page'}})
+    meta = {'title': title, 'number': number, 'series': '인센티브 강화학습 연구실', 'about': about, 'basedOn': basis, 'educationalLevel': '입문',
+            'creator': [{'name': '안상선', 'role': 'author'}], 'contributor': [{'name': 'AI 보조 제작', 'role': 'assistant'}],
+            'date': '2027-01-01', 'version': '1.0', 'language': ['ko'], 'license': '', 'url': 'https://adminmrobo.github.io/reinforcement_learning_incentive_lab/' + slug + '.html',
+            'registry': 'KG_00_registry 0.2', 'learningResourceType': 'interactive explainer', 'seeAlso': '',
+            'suggestedCitation': f'안상선 (2027). {title}. 인센티브 강화학습 연구실 {number}, v1.0.'}
+    d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
+    for n_, o in (('kg.json', kg), ('refs.json', R), ('meta.json', meta)):
+        json.dump(o, open(os.path.join(d, n_), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(slug, len(nodes), 'nodes', len(kg['edges']), 'edges')
+
+C='lab:concept/'; M='lab:method/'; L='lab:limitation/'; AN='lab:analogy/'; CL='lab:claim/'; Q='lab:question/'; S='lab:simulation/'; Z='lab:quiz/'
+page('01_delivery_robot','1부','배달 로봇에게 먹이를 주는 법 — 지시하지 않고 가르치는 강화학습',
+ ['lab:area/rl',T('reward'),T('q-learning'),T('exploration')],
+ list(REFS),
+ [(T('reward'),'Topic','보상','Reward','#lv2',1,'행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티.'),
+  (T('q-learning'),'Topic','Q-러닝','Q-learning','#lv3',2,'자리와 행동마다 앞으로 받을 점수의 예상을 기록표에 적고 고쳐 가는 방법.'),
+  (T('exploration'),'Topic','탐험과 활용','Exploration–exploitation','#lv4',2,'배운 대로 고르는 일과 가끔 다른 행동을 해 보는 일의 균형.'),
+  (C+'rule-instruction','Method','규칙(지시)','Rule-based instruction','#lv1',1,'할 일의 순서를 사람이 적어 주는 방법.'),
+  (C+'state-action-reward','Concept','상태·행동·보상의 순환','Agent–environment loop','#lv2',1,'지금 자리, 고른 행동, 받은 점수, 다음 자리를 한 걸음마다 적는 틀.'),
+  (C+'return','Concept','총점(누적 보상)','Return','#lv2',1,'한 번의 배달에서 받은 점수를 모두 더한 값.'),
+  (C+'discount-factor','Concept','할인율','Discount factor','#lv3',2,'한 걸음 뒤의 점수에 곱하는 0과 1 사이의 값.'),
+  (C+'q-value','Concept','Q값','Action value','#lv3',2,'그 자리에서 그 행동을 할 때 앞으로 받을 점수의 예상.'),
+  (C+'rl-learning-rate','Concept','학습률(Q-러닝)','Learning rate in Q-learning','#lv3',2,'새로 알게 된 값과 옛 값의 차이 가운데 반영할 비율.'),
+  (C+'value-propagation','Concept','먹이가 거꾸로 전해짐','Backward value propagation','#lv3',2,'먹이 바로 앞자리부터 값이 생겨 출발점까지 이어지는 현상.'),
+  (C+'epsilon-greedy','Method','탐험 비율(엡실론)','Epsilon-greedy','#lv4',2,'정한 비율만큼 아무 행동이나 고르는 방법.'),
+  (C+'penalty','Concept','페널티','Negative reward','#lv5',1,'피했으면 하는 일에 주는 마이너스 점수.'),
+  (C+'penalty-threshold','Concept','페널티의 경계','Penalty threshold','#lv5',2,'돌아가는 수고보다 페널티가 커져 행동이 바뀌는 크기.'),
+  (C+'reward-shaping','Method','보상 다듬기','Reward shaping','#lv6',2,'배우기 쉽도록 중간에 점수를 더하는 일.'),
+  (C+'reward-hacking','Concept','보상 해킹','Reward hacking','#lv6',2,'점수는 많이 받지만 바란 일은 하지 않는 행동.'),
+  (C+'potential-shaping','Method','위치값 방식의 보상 다듬기','Potential-based shaping','#field',3,'위치값의 차이만큼만 점수를 주어 가장 좋은 행동을 지키는 방법.'),
+  (C+'incentive-design','Concept','인센티브 설계','Incentive design','#duel',2,'바라는 행동이 이득이 되도록 점수표를 짜는 일.'),
+  (C+'principal-agent','Concept','주인-대리인 문제','Principal–agent problem','#field',2,'맡긴 사람과 맡은 쪽의 이해가 어긋나는 문제.','rl','mentioned'),
+  (C+'dqn','Method','DQN','Deep Q-Network','#field',3,'기록표 대신 신경망으로 Q를 어림하는 방법.','rl','mentioned'),
+  (C+'human-preference-reward','Method','사람 선호로 만든 보상','Reward from human preferences','#field',3,'사람이 고른 답을 바탕으로 채점 모델을 만들어 보상으로 쓰는 방법.','rl','mentioned'),
+  (L+'rule-brittle','Limitation','지시는 상황이 바뀌면 멈춘다','Rules break when the world changes','#lv1',1,'적어 두지 않은 상황에서는 다음 행동이 없다.'),
+  (L+'sparse-reward','Limitation','먹이가 끝에만 있으면 오래 헤맨다','Sparse reward is slow','#lv6',2,'첫 배달까지 평균 129걸음이 걸렸다.'),
+  (L+'greedy-stuck','Limitation','탐험이 없으면 처음 길에 머문다','Pure greed gets stuck','#lv4',2,'탐험을 끈 로봇은 새 길을 찾지 못했다.'),
+  (L+'model-toy','Limitation','교육용 모형의 한계','Toy model','#sum',1,'움직임이 늘 정확하고 환경이 고정되어 있다.'),
+  (AN+'shop-alley','Analogy','맛집 골목 비유','Restaurant alley analogy','#lv3',1,'맛집을 알면 골목 입구까지 반가워진다.'),
+  (AN+'parking-fine','Analogy','주차 벌금 비유','Parking fine analogy','#lv5',1,'벌금이 요금보다 싸면 벌금을 택한다.'),
+  (AN+'visit-allowance','Analogy','방문 수당 비유','Visit allowance analogy','#lv6',1,'방문마다 수당을 주면 방문만 늘 수 있다.'),
+  (CL+'q-converges','Claim','조건이 맞으면 Q-러닝은 가장 좋은 값에 다가간다','Q-learning converges under conditions','#sum',3,None,'rl','explained',['watkins1992q']),
+  (CL+'bicycle-circles','Claim','멀어질 때 깎지 않자 자전거가 원을 그렸다','The bicycle drove in circles','#field',2,None,'rl','explained',['randlov1998learning']),
+  (CL+'boat-targets','Claim','보트가 완주 대신 표적 점수를 모았다','The boat collected targets','#field',2,None,'rl','explained',['clark2016faulty','krakovna2020specification']),
+  (CL+'entity-penalty','Claim','충돌 대상마다 페널티를 다르게 두었다','Entity-specific penalties','#field',2,None,'rl','explained',['kolomeytsev2024robot']),
+  (CL+'potential-invariance','Claim','위치값의 차이로 준 점수는 가장 좋은 행동을 바꾸지 않는다','Potential shaping preserves optimal policy','#field',3,None,'rl','explained',['ng1999policy']),
+  (CL+'incomplete-contract','Claim','보상 설계의 어긋남은 불완전한 계약과 닮았다','Misspecified rewards resemble incomplete contracts','#field',2,None,'rl','explained',['hadfieldmenell2019incomplete']),
+  (Q+'defense-reward','Question','방어 에이전트의 점수표는 어떻게 짜야 할까','How to design rewards for defense','#outro',2,None)],
+ [(C+'rule-instruction','hasLimitation',L+'rule-brittle','#lv1'),(L+'rule-brittle','addressedBy',T('reward'),'#lv1'),(C+'state-action-reward','prerequisiteOf',T('q-learning'),'#lv3'),(T('reward'),'prerequisiteOf',C+'return','#lv2'),
+  (C+'return','prerequisiteOf',C+'discount-factor','#lv3'),(C+'discount-factor','prerequisiteOf',C+'q-value','#lv3'),(C+'q-value','prerequisiteOf',T('q-learning'),'#lv3'),(C+'rl-learning-rate','prerequisiteOf',T('q-learning'),'#lv3'),
+  (T('q-learning'),'prerequisiteOf',C+'value-propagation','#lv3'),(T('q-learning'),'prerequisiteOf',C+'epsilon-greedy','#lv4'),(C+'epsilon-greedy','broader',T('exploration'),'#lv4'),(C+'epsilon-greedy','prerequisiteOf',C+'penalty','#lv5'),(L+'greedy-stuck','addressedBy',C+'epsilon-greedy','#lv4'),(T('q-learning'),'hasLimitation',L+'sparse-reward','#lv6'),
+  (C+'penalty','broader',T('reward'),'#lv5'),(C+'penalty','prerequisiteOf',C+'penalty-threshold','#lv5'),(C+'penalty-threshold','prerequisiteOf',C+'reward-shaping','#lv6'),(L+'sparse-reward','addressedBy',C+'reward-shaping','#lv6'),(C+'reward-shaping','prerequisiteOf',C+'reward-hacking','#lv6'),(C+'reward-hacking','prerequisiteOf',C+'incentive-design','#duel'),
+  (C+'potential-shaping','broader',C+'reward-shaping','#field'),(C+'principal-agent','prerequisiteOf',C+'incentive-design','#field'),(C+'rule-instruction','contrastsWith',T('q-learning'),'#lv1'),(T('q-learning'),'prerequisiteOf',C+'dqn','#field'),(C+'human-preference-reward','broader',T('reward'),'#field'),(T('q-learning'),'hasLimitation',L+'model-toy','#sum'),
+  (AN+'shop-alley','analogyOf',C+'value-propagation','#lv3'),(AN+'parking-fine','analogyOf',C+'penalty-threshold','#lv5'),(AN+'visit-allowance','analogyOf',C+'reward-hacking','#lv6'),(C+'incentive-design','raises',Q+'defense-reward','#outro'),
+  (CL+'q-converges','supports',T('q-learning'),'#sum'),(CL+'bicycle-circles','supports',C+'reward-hacking','#field'),(CL+'boat-targets','supports',C+'reward-hacking','#field'),(CL+'entity-penalty','supports',C+'penalty','#field'),(CL+'potential-invariance','supports',C+'potential-shaping','#field'),(CL+'incomplete-contract','supports',C+'principal-agent','#field'),
+  (T('q-learning'),'assertedIn','lab:work/watkins1989learning','#lv3'),(T('q-learning'),'assertedIn','lab:work/sutton2018reinforcement','#lv3'),(C+'dqn','assertedIn','lab:work/mnih2013playing','#field'),(C+'human-preference-reward','assertedIn','lab:work/christiano2017deep','#field')],
+ [(Z+'rl1-q%d'%i,'%d단계 확인 퀴즈'%i,'#lv%d'%i,t) for i,t in enumerate([T('reward'),C+'state-action-reward',C+'rl-learning-rate',C+'epsilon-greedy',C+'penalty-threshold',C+'reward-hacking'],1)],
+ [(S+'rl1-t%d'%i,n,a,t) for i,(n,a,t) in enumerate([('지시 로봇과 배우는 로봇','#lv1',C+'rule-instruction'),('내가 로봇이 되어 보기','#lv2',C+'state-action-reward'),('세 걸음 골목 손계산','#lv3',C+'value-propagation'),('배달 동네 학습 관찰판','#lv3',T('q-learning')),('새 길 탐험 실험','#lv4',C+'epsilon-greedy'),('웅덩이 페널티 조절기','#lv5',C+'penalty-threshold'),('가까워지면 먹이를 주는 동네','#lv6',C+'reward-hacking'),('인센티브 설계실','#duel',C+'incentive-design')],1)],
+ ['watkins1992q','sutton2018reinforcement','randlov1998learning'])

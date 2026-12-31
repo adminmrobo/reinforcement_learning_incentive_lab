@@ -1,0 +1,453 @@
+[
+ {
+  "id": "watkins1989learning",
+  "type": "thesis",
+  "title": "Learning from Delayed Rewards",
+  "author": [
+   {
+    "family": "Watkins",
+    "given": "Christopher J. C. H."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1989
+    ]
+   ]
+  },
+  "container-title": "University of Cambridge",
+  "lab": {
+   "work": "lab:work/watkins1989learning",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "watkins1992q",
+  "type": "article-journal",
+  "title": "Q-learning",
+  "author": [
+   {
+    "family": "Watkins",
+    "given": "Christopher J. C. H."
+   },
+   {
+    "family": "Dayan",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1992
+    ]
+   ]
+  },
+  "container-title": "Machine Learning",
+  "lab": {
+   "work": "lab:work/watkins1992q",
+   "role": "primary",
+   "supports": [
+    "lab:claim/q-converges"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "randlov1998learning",
+  "type": "paper-conference",
+  "title": "Learning to Drive a Bicycle Using Reinforcement Learning and Shaping",
+  "author": [
+   {
+    "family": "Randløv",
+    "given": "Jette"
+   },
+   {
+    "family": "Alstrøm",
+    "given": "Preben"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1998
+    ]
+   ]
+  },
+  "container-title": "ICML",
+  "lab": {
+   "work": "lab:work/randlov1998learning",
+   "role": "primary",
+   "supports": [
+    "lab:claim/bicycle-circles"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "ng1999policy",
+  "type": "paper-conference",
+  "title": "Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping",
+  "author": [
+   {
+    "family": "Ng",
+    "given": "Andrew Y."
+   },
+   {
+    "family": "Harada",
+    "given": "Daishi"
+   },
+   {
+    "family": "Russell",
+    "given": "Stuart"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1999
+    ]
+   ]
+  },
+  "container-title": "ICML",
+  "lab": {
+   "work": "lab:work/ng1999policy",
+   "role": "background",
+   "supports": [
+    "lab:claim/potential-invariance"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "mnih2013playing",
+  "type": "article",
+  "title": "Playing Atari with Deep Reinforcement Learning",
+  "author": [
+   {
+    "family": "Mnih",
+    "given": "Volodymyr"
+   },
+   {
+    "family": "Kavukcuoglu",
+    "given": "Koray"
+   },
+   {
+    "family": "Silver",
+    "given": "David"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2013
+    ]
+   ]
+  },
+  "container-title": "arXiv:1312.5602",
+  "lab": {
+   "work": "lab:work/mnih2013playing",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "clark2016faulty",
+  "type": "article",
+  "title": "Faulty Reward Functions in the Wild",
+  "author": [
+   {
+    "family": "Clark",
+    "given": "Jack"
+   },
+   {
+    "family": "Amodei",
+    "given": "Dario"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "container-title": "OpenAI",
+  "lab": {
+   "work": "lab:work/clark2016faulty",
+   "role": "background",
+   "supports": [
+    "lab:claim/boat-targets"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "christiano2017deep",
+  "type": "paper-conference",
+  "title": "Deep Reinforcement Learning from Human Preferences",
+  "author": [
+   {
+    "family": "Christiano",
+    "given": "Paul"
+   },
+   {
+    "family": "Leike",
+    "given": "Jan"
+   },
+   {
+    "family": "Brown",
+    "given": "Tom"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "NeurIPS",
+  "lab": {
+   "work": "lab:work/christiano2017deep",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "sutton2018reinforcement",
+  "type": "book",
+  "title": "Reinforcement Learning: An Introduction",
+  "author": [
+   {
+    "family": "Sutton",
+    "given": "Richard S."
+   },
+   {
+    "family": "Barto",
+    "given": "Andrew G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "MIT Press",
+  "lab": {
+   "work": "lab:work/sutton2018reinforcement",
+   "role": "primary",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "hadfieldmenell2019incomplete",
+  "type": "paper-conference",
+  "title": "Incomplete Contracting and AI Alignment",
+  "author": [
+   {
+    "family": "Hadfield-Menell",
+    "given": "Dylan"
+   },
+   {
+    "family": "Hadfield",
+    "given": "Gillian K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "AIES",
+  "lab": {
+   "work": "lab:work/hadfieldmenell2019incomplete",
+   "role": "background",
+   "supports": [
+    "lab:claim/incomplete-contract"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "krakovna2020specification",
+  "type": "article",
+  "title": "Specification gaming: the flip side of AI ingenuity",
+  "author": [
+   {
+    "family": "Krakovna",
+    "given": "Victoria"
+   },
+   {
+    "family": "Uesato",
+    "given": "Jonathan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "DeepMind",
+  "lab": {
+   "work": "lab:work/krakovna2020specification",
+   "role": "background",
+   "supports": [
+    "lab:claim/boat-targets"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "kolomeytsev2024robot",
+  "type": "article",
+  "title": "Robot Navigation with Entity-Based Collision Avoidance using Deep Reinforcement Learning",
+  "author": [
+   {
+    "family": "Kolomeytsev",
+    "given": "Yury"
+   },
+   {
+    "family": "Golembiovsky",
+    "given": "Dmitry"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "arXiv:2408.14183",
+  "lab": {
+   "work": "lab:work/kolomeytsev2024robot",
+   "role": "background",
+   "supports": [
+    "lab:claim/entity-penalty"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

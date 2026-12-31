@@ -1,0 +1,87 @@
+{
+ "series_ko": "인센티브 강화학습 연구실",
+ "title_ko": "인센티브 강화학습 연구실 — 지시하지 않고 가르치기",
+ "site_title": "인센티브 강화학습 연구실",
+ "site_url": "https://adminmrobo.github.io/reinforcement_learning_incentive_lab/",
+ "ontology": {
+  "pages": [
+   {
+    "path": "index.html",
+    "kg": false,
+    "export": false
+   },
+   {
+    "path": "01_delivery_robot.html",
+    "kg": true,
+    "export": true
+   }
+  ],
+  "files": [
+   "kg/01_delivery_robot/kg.json"
+  ]
+ },
+ "i18n": {
+  "langs": [
+   "ko"
+  ],
+  "pages": {
+   "ko": 2
+  },
+  "readme_langs": [
+   "ko"
+  ]
+ },
+ "languages": [
+  "ko"
+ ],
+ "items": [
+  {
+   "id": "cover_index",
+   "role": "cover",
+   "path": "assets/img/cover_index.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "moa",
+    "x2",
+    "x3"
+   ],
+   "status": "active",
+   "bytes": 107412,
+   "received": "2027-01-01",
+   "note": "코드로 그린 픽셀 거리와 표정 라이브러리 그림을 합성(_build/cover.py)"
+  },
+  {
+   "id": "cover_01",
+   "role": "cover",
+   "path": "assets/img/cover_01.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "sia",
+    "x1",
+    "x2"
+   ],
+   "status": "active",
+   "bytes": 102936,
+   "received": "2027-01-01",
+   "note": "코드로 그린 픽셀 거리와 표정 라이브러리 그림을 합성(_build/cover.py)"
+  }
+ ]
+}

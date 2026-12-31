@@ -1,0 +1,1677 @@
+{
+ "version": "1.0",
+ "page": "01_delivery_robot",
+ "nodes": [
+  {
+   "id": "lab:topic/reward",
+   "type": "Topic",
+   "label": {
+    "ko": "보상",
+    "en": "Reward"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티."
+   }
+  },
+  {
+   "id": "lab:topic/q-learning",
+   "type": "Topic",
+   "label": {
+    "ko": "Q-러닝",
+    "en": "Q-learning"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "자리와 행동마다 앞으로 받을 점수의 예상을 기록표에 적고 고쳐 가는 방법."
+   }
+  },
+  {
+   "id": "lab:topic/exploration",
+   "type": "Topic",
+   "label": {
+    "ko": "탐험과 활용",
+    "en": "Exploration–exploitation"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "배운 대로 고르는 일과 가끔 다른 행동을 해 보는 일의 균형."
+   }
+  },
+  {
+   "id": "lab:concept/rule-instruction",
+   "type": "Method",
+   "label": {
+    "ko": "규칙(지시)",
+    "en": "Rule-based instruction"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "할 일의 순서를 사람이 적어 주는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/state-action-reward",
+   "type": "Concept",
+   "label": {
+    "ko": "상태·행동·보상의 순환",
+    "en": "Agent–environment loop"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "지금 자리, 고른 행동, 받은 점수, 다음 자리를 한 걸음마다 적는 틀."
+   }
+  },
+  {
+   "id": "lab:concept/return",
+   "type": "Concept",
+   "label": {
+    "ko": "총점(누적 보상)",
+    "en": "Return"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "한 번의 배달에서 받은 점수를 모두 더한 값."
+   }
+  },
+  {
+   "id": "lab:concept/discount-factor",
+   "type": "Concept",
+   "label": {
+    "ko": "할인율",
+    "en": "Discount factor"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "한 걸음 뒤의 점수에 곱하는 0과 1 사이의 값."
+   }
+  },
+  {
+   "id": "lab:concept/q-value",
+   "type": "Concept",
+   "label": {
+    "ko": "Q값",
+    "en": "Action value"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "그 자리에서 그 행동을 할 때 앞으로 받을 점수의 예상."
+   }
+  },
+  {
+   "id": "lab:concept/rl-learning-rate",
+   "type": "Concept",
+   "label": {
+    "ko": "학습률(Q-러닝)",
+    "en": "Learning rate in Q-learning"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "새로 알게 된 값과 옛 값의 차이 가운데 반영할 비율."
+   }
+  },
+  {
+   "id": "lab:concept/value-propagation",
+   "type": "Concept",
+   "label": {
+    "ko": "먹이가 거꾸로 전해짐",
+    "en": "Backward value propagation"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "먹이 바로 앞자리부터 값이 생겨 출발점까지 이어지는 현상."
+   }
+  },
+  {
+   "id": "lab:concept/epsilon-greedy",
+   "type": "Method",
+   "label": {
+    "ko": "탐험 비율(엡실론)",
+    "en": "Epsilon-greedy"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "정한 비율만큼 아무 행동이나 고르는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/penalty",
+   "type": "Concept",
+   "label": {
+    "ko": "페널티",
+    "en": "Negative reward"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "피했으면 하는 일에 주는 마이너스 점수."
+   }
+  },
+  {
+   "id": "lab:concept/penalty-threshold",
+   "type": "Concept",
+   "label": {
+    "ko": "페널티의 경계",
+    "en": "Penalty threshold"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "돌아가는 수고보다 페널티가 커져 행동이 바뀌는 크기."
+   }
+  },
+  {
+   "id": "lab:concept/reward-shaping",
+   "type": "Method",
+   "label": {
+    "ko": "보상 다듬기",
+    "en": "Reward shaping"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "배우기 쉽도록 중간에 점수를 더하는 일."
+   }
+  },
+  {
+   "id": "lab:concept/reward-hacking",
+   "type": "Concept",
+   "label": {
+    "ko": "보상 해킹",
+    "en": "Reward hacking"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "점수는 많이 받지만 바란 일은 하지 않는 행동."
+   }
+  },
+  {
+   "id": "lab:concept/potential-shaping",
+   "type": "Method",
+   "label": {
+    "ko": "위치값 방식의 보상 다듬기",
+    "en": "Potential-based shaping"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "위치값의 차이만큼만 점수를 주어 가장 좋은 행동을 지키는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/incentive-design",
+   "type": "Concept",
+   "label": {
+    "ko": "인센티브 설계",
+    "en": "Incentive design"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "바라는 행동이 이득이 되도록 점수표를 짜는 일."
+   }
+  },
+  {
+   "id": "lab:concept/principal-agent",
+   "type": "Concept",
+   "label": {
+    "ko": "주인-대리인 문제",
+    "en": "Principal–agent problem"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "맡긴 사람과 맡은 쪽의 이해가 어긋나는 문제."
+   }
+  },
+  {
+   "id": "lab:concept/dqn",
+   "type": "Method",
+   "label": {
+    "ko": "DQN",
+    "en": "Deep Q-Network"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "기록표 대신 신경망으로 Q를 어림하는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/human-preference-reward",
+   "type": "Method",
+   "label": {
+    "ko": "사람 선호로 만든 보상",
+    "en": "Reward from human preferences"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "사람이 고른 답을 바탕으로 채점 모델을 만들어 보상으로 쓰는 방법."
+   }
+  },
+  {
+   "id": "lab:limitation/rule-brittle",
+   "type": "Limitation",
+   "label": {
+    "ko": "지시는 상황이 바뀌면 멈춘다",
+    "en": "Rules break when the world changes"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "적어 두지 않은 상황에서는 다음 행동이 없다."
+   }
+  },
+  {
+   "id": "lab:limitation/sparse-reward",
+   "type": "Limitation",
+   "label": {
+    "ko": "먹이가 끝에만 있으면 오래 헤맨다",
+    "en": "Sparse reward is slow"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "첫 배달까지 평균 129걸음이 걸렸다."
+   }
+  },
+  {
+   "id": "lab:limitation/greedy-stuck",
+   "type": "Limitation",
+   "label": {
+    "ko": "탐험이 없으면 처음 길에 머문다",
+    "en": "Pure greed gets stuck"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "탐험을 끈 로봇은 새 길을 찾지 못했다."
+   }
+  },
+  {
+   "id": "lab:limitation/model-toy",
+   "type": "Limitation",
+   "label": {
+    "ko": "교육용 모형의 한계",
+    "en": "Toy model"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#sum",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "움직임이 늘 정확하고 환경이 고정되어 있다."
+   }
+  },
+  {
+   "id": "lab:analogy/shop-alley",
+   "type": "Analogy",
+   "label": {
+    "ko": "맛집 골목 비유",
+    "en": "Restaurant alley analogy"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "맛집을 알면 골목 입구까지 반가워진다."
+   }
+  },
+  {
+   "id": "lab:analogy/parking-fine",
+   "type": "Analogy",
+   "label": {
+    "ko": "주차 벌금 비유",
+    "en": "Parking fine analogy"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "벌금이 요금보다 싸면 벌금을 택한다."
+   }
+  },
+  {
+   "id": "lab:analogy/visit-allowance",
+   "type": "Analogy",
+   "label": {
+    "ko": "방문 수당 비유",
+    "en": "Visit allowance analogy"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv6",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "방문마다 수당을 주면 방문만 늘 수 있다."
+   }
+  },
+  {
+   "id": "lab:claim/q-converges",
+   "type": "Claim",
+   "label": {
+    "ko": "조건이 맞으면 Q-러닝은 가장 좋은 값에 다가간다",
+    "en": "Q-learning converges under conditions"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#sum",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "watkins1992q",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/bicycle-circles",
+   "type": "Claim",
+   "label": {
+    "ko": "멀어질 때 깎지 않자 자전거가 원을 그렸다",
+    "en": "The bicycle drove in circles"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "randlov1998learning",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/boat-targets",
+   "type": "Claim",
+   "label": {
+    "ko": "보트가 완주 대신 표적 점수를 모았다",
+    "en": "The boat collected targets"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "clark2016faulty",
+     "loc": ""
+    },
+    {
+     "ref": "krakovna2020specification",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/entity-penalty",
+   "type": "Claim",
+   "label": {
+    "ko": "충돌 대상마다 페널티를 다르게 두었다",
+    "en": "Entity-specific penalties"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "kolomeytsev2024robot",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/potential-invariance",
+   "type": "Claim",
+   "label": {
+    "ko": "위치값의 차이로 준 점수는 가장 좋은 행동을 바꾸지 않는다",
+    "en": "Potential shaping preserves optimal policy"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "ng1999policy",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/incomplete-contract",
+   "type": "Claim",
+   "label": {
+    "ko": "보상 설계의 어긋남은 불완전한 계약과 닮았다",
+    "en": "Misspecified rewards resemble incomplete contracts"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "hadfieldmenell2019incomplete",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:question/defense-reward",
+   "type": "Question",
+   "label": {
+    "ko": "방어 에이전트의 점수표는 어떻게 짜야 할까",
+    "en": "How to design rewards for defense"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#outro",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t1",
+   "type": "Simulation",
+   "label": {
+    "ko": "지시 로봇과 배우는 로봇",
+    "en": "지시 로봇과 배우는 로봇"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t2",
+   "type": "Simulation",
+   "label": {
+    "ko": "내가 로봇이 되어 보기",
+    "en": "내가 로봇이 되어 보기"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t3",
+   "type": "Simulation",
+   "label": {
+    "ko": "세 걸음 골목 손계산",
+    "en": "세 걸음 골목 손계산"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t4",
+   "type": "Simulation",
+   "label": {
+    "ko": "배달 동네 학습 관찰판",
+    "en": "배달 동네 학습 관찰판"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t5",
+   "type": "Simulation",
+   "label": {
+    "ko": "새 길 탐험 실험",
+    "en": "새 길 탐험 실험"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t6",
+   "type": "Simulation",
+   "label": {
+    "ko": "웅덩이 페널티 조절기",
+    "en": "웅덩이 페널티 조절기"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t7",
+   "type": "Simulation",
+   "label": {
+    "ko": "가까워지면 먹이를 주는 동네",
+    "en": "가까워지면 먹이를 주는 동네"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv6",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1-t8",
+   "type": "Simulation",
+   "label": {
+    "ko": "인센티브 설계실",
+    "en": "인센티브 설계실"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1-q1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "1단계 확인 퀴즈",
+    "en": "1단계 확인 퀴즈"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1-q2",
+   "type": "QuizItem",
+   "label": {
+    "ko": "2단계 확인 퀴즈",
+    "en": "2단계 확인 퀴즈"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1-q3",
+   "type": "QuizItem",
+   "label": {
+    "ko": "3단계 확인 퀴즈",
+    "en": "3단계 확인 퀴즈"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1-q4",
+   "type": "QuizItem",
+   "label": {
+    "ko": "4단계 확인 퀴즈",
+    "en": "4단계 확인 퀴즈"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1-q5",
+   "type": "QuizItem",
+   "label": {
+    "ko": "5단계 확인 퀴즈",
+    "en": "5단계 확인 퀴즈"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1-q6",
+   "type": "QuizItem",
+   "label": {
+    "ko": "6단계 확인 퀴즈",
+    "en": "6단계 확인 퀴즈"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#lv6",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/watkins1989learning",
+   "type": "Work",
+   "label": {
+    "ko": "Watkins (1989) University of Cambridge",
+    "en": "Learning from Delayed Rewards"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/watkins1992q",
+   "type": "Work",
+   "label": {
+    "ko": "Watkins 외 (1992) Machine Learning",
+    "en": "Q-learning"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/randlov1998learning",
+   "type": "Work",
+   "label": {
+    "ko": "Randløv 외 (1998) ICML",
+    "en": "Learning to Drive a Bicycle Using Reinforcement Learning and Shaping"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/ng1999policy",
+   "type": "Work",
+   "label": {
+    "ko": "Ng 외 (1999) ICML",
+    "en": "Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/mnih2013playing",
+   "type": "Work",
+   "label": {
+    "ko": "Mnih 외 (2013) arXiv:1312.5602",
+    "en": "Playing Atari with Deep Reinforcement Learning"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/clark2016faulty",
+   "type": "Work",
+   "label": {
+    "ko": "Clark 외 (2016) OpenAI",
+    "en": "Faulty Reward Functions in the Wild"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/christiano2017deep",
+   "type": "Work",
+   "label": {
+    "ko": "Christiano 외 (2017) NeurIPS",
+    "en": "Deep Reinforcement Learning from Human Preferences"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/sutton2018reinforcement",
+   "type": "Work",
+   "label": {
+    "ko": "Sutton 외 (2018) MIT Press",
+    "en": "Reinforcement Learning: An Introduction"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/hadfieldmenell2019incomplete",
+   "type": "Work",
+   "label": {
+    "ko": "Hadfield-Menell 외 (2019) AIES",
+    "en": "Incomplete Contracting and AI Alignment"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/krakovna2020specification",
+   "type": "Work",
+   "label": {
+    "ko": "Krakovna 외 (2020) DeepMind",
+    "en": "Specification gaming: the flip side of AI ingenuity"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/kolomeytsev2024robot",
+   "type": "Work",
+   "label": {
+    "ko": "Kolomeytsev 외 (2024) arXiv:2408.14183",
+    "en": "Robot Navigation with Entity-Based Collision Avoidance using Deep Reinforcement Learning"
+   },
+   "page": "01_delivery_robot",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/rule-instruction",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t1",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/state-action-reward",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t2",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/value-propagation",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t3",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t4",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/epsilon-greedy",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t5",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/penalty-threshold",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t6",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reward-hacking",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t7",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/incentive-design",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1-t8",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1-q1",
+   "p": "lab:assesses",
+   "o": "lab:topic/reward",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1-q2",
+   "p": "lab:assesses",
+   "o": "lab:concept/state-action-reward",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1-q3",
+   "p": "lab:assesses",
+   "o": "lab:concept/rl-learning-rate",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1-q4",
+   "p": "lab:assesses",
+   "o": "lab:concept/epsilon-greedy",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1-q5",
+   "p": "lab:assesses",
+   "o": "lab:concept/penalty-threshold",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1-q6",
+   "p": "lab:assesses",
+   "o": "lab:concept/reward-hacking",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/q-converges",
+   "p": "lab:assertedIn",
+   "o": "lab:work/watkins1992q",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/bicycle-circles",
+   "p": "lab:assertedIn",
+   "o": "lab:work/randlov1998learning",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/boat-targets",
+   "p": "lab:assertedIn",
+   "o": "lab:work/clark2016faulty",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/boat-targets",
+   "p": "lab:assertedIn",
+   "o": "lab:work/krakovna2020specification",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/entity-penalty",
+   "p": "lab:assertedIn",
+   "o": "lab:work/kolomeytsev2024robot",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/potential-invariance",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ng1999policy",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/incomplete-contract",
+   "p": "lab:assertedIn",
+   "o": "lab:work/hadfieldmenell2019incomplete",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rule-instruction",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/rule-brittle",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/rule-brittle",
+   "p": "lab:addressedBy",
+   "o": "lab:topic/reward",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/state-action-reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:topic/q-learning",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/return",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/return",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/discount-factor",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/discount-factor",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/q-value",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/q-value",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:topic/q-learning",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rl-learning-rate",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:topic/q-learning",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/value-propagation",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/epsilon-greedy",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/epsilon-greedy",
+   "p": "lab:broader",
+   "o": "lab:topic/exploration",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/epsilon-greedy",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/penalty",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/greedy-stuck",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/epsilon-greedy",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/sparse-reward",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/penalty",
+   "p": "lab:broader",
+   "o": "lab:topic/reward",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/penalty",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/penalty-threshold",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/penalty-threshold",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/reward-shaping",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/sparse-reward",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/reward-shaping",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reward-shaping",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/reward-hacking",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reward-hacking",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/incentive-design",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/potential-shaping",
+   "p": "lab:broader",
+   "o": "lab:concept/reward-shaping",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/principal-agent",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/incentive-design",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rule-instruction",
+   "p": "lab:contrastsWith",
+   "o": "lab:topic/q-learning",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/dqn",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/human-preference-reward",
+   "p": "lab:broader",
+   "o": "lab:topic/reward",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/model-toy",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/shop-alley",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/value-propagation",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/parking-fine",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/penalty-threshold",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/visit-allowance",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/reward-hacking",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/incentive-design",
+   "p": "lab:raises",
+   "o": "lab:question/defense-reward",
+   "anchor": "#outro",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/q-converges",
+   "p": "lab:supports",
+   "o": "lab:topic/q-learning",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/bicycle-circles",
+   "p": "lab:supports",
+   "o": "lab:concept/reward-hacking",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/boat-targets",
+   "p": "lab:supports",
+   "o": "lab:concept/reward-hacking",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/entity-penalty",
+   "p": "lab:supports",
+   "o": "lab:concept/penalty",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/potential-invariance",
+   "p": "lab:supports",
+   "o": "lab:concept/potential-shaping",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/incomplete-contract",
+   "p": "lab:supports",
+   "o": "lab:concept/principal-agent",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:assertedIn",
+   "o": "lab:work/watkins1989learning",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sutton2018reinforcement",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/dqn",
+   "p": "lab:assertedIn",
+   "o": "lab:work/mnih2013playing",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/human-preference-reward",
+   "p": "lab:assertedIn",
+   "o": "lab:work/christiano2017deep",
+   "anchor": "#field",
+   "confidence": "high"
+  }
+ ]
+}
