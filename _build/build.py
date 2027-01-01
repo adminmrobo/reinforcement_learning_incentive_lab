@@ -4,7 +4,9 @@ import json, re, sys, os, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPR = json.load(open(os.path.join(HERE, 'sprites.json')))
 CSS = open(os.path.join(HERE, 'lab.css'), encoding='utf-8').read()
-JS = ''.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('lab.js','rl.js','town.js'))
+JS = ''.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('lab.js','rl.js','town.js','diagrams.js'))
+EXTRA = {'01b.html': ('magok.js','magok_view.js')}   # 지도 시뮬레이션은 이 편에만 싣는다
+extra_js = '\n'.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in EXTRA.get(os.path.basename(sys.argv[1]), ()))
 WHO = {
  'doc': ('박사', 'j', '심판'), 'asst': ('조수(하루)', 'u', 'USER팀'), 'robo': ('주판봇', 'u', 'USER팀 주장'),
  'sia': ('인턴1 시아', 'u', 'USER팀'), 'moa': ('인턴2 모아', 'u', 'USER팀'),
@@ -122,7 +124,7 @@ def head(meta):
 
 def footer(meta):
     return f'''<footer id="foot"><div class="wrap">
-<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-01 · v1.0</p>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-01 · v1.1</p>
 <p>인용: 안상선 (2027). {meta['cite']}. 인센티브 강화학습 연구실, v1.0. {SITE}{meta['file']}</p>
 <p>모든 계산과 그림은 이 페이지 안에서 직접 합니다(설명용 모형, 시드 고정). 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다. 숫자는 교육용 예시이며 실제 제품·서비스의 성능을 뜻하지 않습니다.</p>
 <p>캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> — 캐릭터 이름·설정·그림은 저작권자의 허락 없이 사용할 수 없습니다. · <a href="https://ahnboat.xyz/">ahnboat.xyz</a></p>
@@ -154,7 +156,7 @@ def build(src, out):
     nav = meta.get('nav', '')
     doc = (head(meta) + f'<nav class="top" aria-label="페이지 이동"><a class="logo" href="{meta.get('root','')}index.html">인센티브 강화학습 연구실</a>{nav}</nav>\n'
            + body + footer(meta) + '<div id="tip" role="tooltip"></div>\n'
-           + f'<script>\n{sprite}\n{JS}\n</script>\n<script>\n{page_js}\nLAB.init();\n</script>\n</body>\n</html>\n')
+           + f'<script>\n{sprite}\n{JS}{extra_js}\n</script>\n<script>\n{page_js}\nLAB.init();\n</script>\n</body>\n</html>\n')
     open(out, 'w', encoding='utf-8').write(doc)
     print(out, len(doc), 'sprites', len(keys))
 

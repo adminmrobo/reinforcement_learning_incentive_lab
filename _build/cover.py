@@ -42,12 +42,17 @@ clean('S',70,205,224);clean('G',1310,200,224);
 clean('~',{'760,405,160' if kind=='01' else '960,405,160'});T('R',{'520,360,176' if kind=='01' else '700,360,176'});
 {"g.globalAlpha=1; for(i=0;i<5;i++) B('#f08a24',330+i*36,470,20,8);" if kind=='01' else "[[330,3],[470,4],[610,5]].forEach(function(a){B('#ffd35a',a[0],450,28,28);B('#e0a92b',a[0],474,28,4);B('#fff2bd',a[0]+6,456,6,8);});"}
 </script></body>'''
+def page_map():
+    ch=''.join(f'<img src="{cut(f,e)}" style="left:{x}px;width:{w}px">' for f,e,x,w in [('jupanbot','E16',10,240),('haru','E19',225,250),('moa','E07',430,235),('doctor','E07',680,250),('fruitfly','E09',950,255),('x1','E13',1185,205),('x2','E13',1380,210)])
+    J=''.join(open(H+'/'+f).read() for f in ('rl.js','town.js','magok.js','magok_view.js'))
+    return f'''<body style="margin:0"><style>#c{{position:relative;width:1600px;height:900px;overflow:hidden;background:#fff}}#c img{{position:absolute;bottom:0}}#w{{position:absolute;left:-40px;top:-330px;width:1680px}}#f{{position:absolute;left:0;right:0;top:0;height:215px;background:linear-gradient(#fff 55%,rgba(255,255,255,0))}}#b{{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(rgba(255,255,255,0),#fff 75%)}}</style><div id="c"><div id="w"><canvas id="m" style="width:1680px"></canvas></div><div id="f"></div><div id="b"></div>{ch}</div><script>window.LAB={{}};{J}
+var v=new MV.View(document.getElementById('m'),{{max:60,plain:true}});v.draw({{robots:[{{x:8,y:11,c:'#2563eb',carry:true}},{{x:13.5,y:9,c:'#f08a24',carry:true}},{{x:18,y:12.3,c:'#15803d'}},{{x:15,y:12.6,c:'#be185d',carry:true}},{{x:4,y:9.6,c:'#7c3aed'}},{{x:21,y:7,c:'#0e7490',carry:true}}]}});</script></body>'''
 from playwright.sync_api import sync_playwright
 os.makedirs(H+'/img/cover',exist_ok=True); A=H+'/../assets/img'; os.makedirs(A+'/thumb',exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=sys.argv[2]); t=b.new_page(viewport={'width':1600,'height':900})
-    for k in ('01','index'):
-        t.set_content(page(k)); t.wait_for_timeout(500); t.screenshot(path=f'/tmp/{k}.png'); im=Image.open(f'/tmp/{k}.png').convert('RGB')
+    for k in ('01','index','01b'):
+        t.set_content(page(k) if k!='01b' else page_map()); t.wait_for_timeout(500); t.screenshot(path=f'/tmp/{k}.png'); im=Image.open(f'/tmp/{k}.png').convert('RGB')
         im.save(f'{H}/img/cover/cover_{k}.webp',quality=84,method=6); im.save(f'{A}/cover_{k}.webp',quality=84,method=6)
         im.crop((0,30,1600,870)).resize((1200,630),Image.LANCZOS).save(f'{A}/og_{k}.jpg',quality=86); im.crop((0,150,1600,850)).resize((640,280),Image.LANCZOS).save(f'{A}/thumb/thumb_{k}.webp',quality=84)
         print(k,os.path.getsize(f'{A}/cover_{k}.webp'))

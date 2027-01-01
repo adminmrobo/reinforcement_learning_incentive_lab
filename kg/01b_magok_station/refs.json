@@ -1,0 +1,150 @@
+[
+ {
+  "id": "sedaily2026magok",
+  "type": "article-newspaper",
+  "title": "도로 위 누비는 배달로봇, 마곡에선 일상…강서구, 상용화 물꼬",
+  "author": [
+   {
+    "family": "서울경제",
+    "given": ""
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "서울경제",
+  "lab": {
+   "work": "lab:work/sedaily2026magok",
+   "role": "primary",
+   "supports": [
+    "lab:claim/magok-service"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "herald2026gangseo",
+  "type": "article-newspaper",
+  "title": "커피 배달부터 공원 순찰까지… 강서구, 로봇이 일상 되는 도시 만든다",
+  "author": [
+   {
+    "family": "헤럴드경제",
+    "given": ""
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "헤럴드경제",
+  "lab": {
+   "work": "lab:work/herald2026gangseo",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "osm2027magok",
+  "type": "map",
+  "title": "마곡나루역 일대 지도",
+  "author": [
+   {
+    "family": "OpenStreetMap contributors",
+    "given": ""
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2027
+    ]
+   ]
+  },
+  "container-title": "OpenStreetMap (ODbL)",
+  "lab": {
+   "work": "lab:work/osm2027magok",
+   "role": "background",
+   "supports": [
+    "lab:claim/magok-map"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "watkins1992q",
+  "type": "article-journal",
+  "title": "Q-learning",
+  "author": [
+   {
+    "family": "Watkins",
+    "given": "Christopher J. C. H."
+   },
+   {
+    "family": "Dayan",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1992
+    ]
+   ]
+  },
+  "container-title": "Machine Learning",
+  "lab": {
+   "work": "lab:work/watkins1992q",
+   "role": "primary",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

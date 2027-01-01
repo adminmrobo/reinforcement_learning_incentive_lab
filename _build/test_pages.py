@@ -9,14 +9,14 @@ def ck(n,c,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=sys.argv[1])
     for w in (1280,390):
-        for f in ('index.html','01_delivery_robot.html'):
+        for f in ('index.html','01_delivery_robot.html','01b_magok_station.html'):
             c=b.new_context(viewport={'width':w,'height':900}); c.route('**/*',lambda r: r.continue_() if r.request.url.startswith(('file','data','blob')) else r.abort()); t=c.new_page(); er=[]
             t.on('pageerror',lambda e:er.append(str(e))); t.on('console',lambda m: er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
             t.goto('file://'+R+'/'+f); t.wait_for_timeout(700)
             ck(f'{f} {w} 가로 넘침',t.evaluate('document.documentElement.scrollWidth')<=w,t.evaluate('document.documentElement.scrollWidth'))
             ck(f'{f} {w} 빈 그림',t.evaluate("[...document.images].filter(i=>!i.closest('.result')&&i.loading!=='lazy'&&!i.naturalWidth).length")==0)
             if S: t.screenshot(path=f'{S}/{f[:2]}_{w}_top.png')
-            if f.startswith('01'):
+            if f.startswith('01_'):
                 tx=lambda i:t.inner_text('#'+i); cl=lambda s:t.click(s)
                 cl('#t1Block'); cl('#t1Go'); t.wait_for_timeout(6500); ck('도구1 지시 로봇 멈춤','멈췄' in tx('t1Am'),tx('t1Bm'))
                 for _ in range(4): cl('#t1Ten')
@@ -45,6 +45,25 @@ with sync_playwright() as p:
                 ck(f'{w} 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
                 if S:
                     for i in ('lv1','lv2','lv3','lv5','lv6','duel','field','kg','export'): t.locator('#'+i).screenshot(path=f'{S}/{i}_{w}.png')
+            if f.startswith('01_'):
+                for i in ('dgTree','dgDisc','dgHalf','dgEps','dgScale','dgRace'): ck('도해 '+i,t.locator(f'#{i} canvas').count()==1 and len(t.inner_text(f'#{i} .dgcap'))>10)
+            if f.startswith('01b'):
+                tx=lambda i:t.inner_text('#'+i); cl=lambda s:t.click(s)
+                setv=lambda i,v:t.evaluate(f"(()=>{{var e=document.getElementById('{i}');e.value={v};e.dispatchEvent(new Event('input'))}})()")
+                ck('자리 257곳',t.evaluate('[...MG.kind].filter(x=>x).length')==257)
+                for _ in range(3): cl('#learn [data-n="1000"]')
+                ck('길 배우기','m' in tx('m2O'),tx('m2O').replace('\n',' ')); cl('#m2Go'); t.wait_for_function("document.getElementById('m2M').textContent.includes('만에')",timeout=30000); ck('배달 재생',True,tx('m2M'))
+                go=lambda: (cl('#m3Go'),t.wait_for_timeout(2500))
+                setv('m3P',.2); go(); ck('혼잡 0.2 → 36대','36대' in tx('m3M'),tx('m3M')[:30])
+                setv('m3P',.5); go(); ck('혼잡 0.5',' 485m' in ' '+tx('m3O').replace('\n',' '),tx('m3O').replace('\n',' '))
+                cl('#m3Blk'); go(); ck('공사해도 거의 배달',int(tx('m3O').split('완료')[1].split('/')[0])>=38,tx('m3O').replace('\n',' '))
+                setv('m3P',0); setv('m3D',.5); cl('#m3Blk'); go(); ck('거리 먹이 → 0대','0 / 40' in tx('m3O'))
+                for r,n in ((10,40),(3,40),(1,40)):
+                    setv('m4R',r); setv('m4N',n); cl('#m4E'); t.wait_for_timeout(300); ck(f'하루 로봇{r} 주문{n}',f'{n}건' in tx('m4T'),t.inner_text('#m4T tr:first-child').replace('\t',' '))
+                avg=t.evaluate("(()=>{var o={};[0,.5].forEach(function(p){var tb=MG.tables(Object.assign({},MG.DEF,{crowd:p})),a=[1,2,3,4,5].map(function(s){return MG.day(tb,10,MG.orders(40,s));}),v=function(f){return (a.reduce(function(x,y){return x+y[f];},0)/5).toFixed(1);};o[p]=[v('total'),v('crowd'),v('km')].join('/');});return o;})()")
+                ck('본문 평균값',avg=={'0':'16.7/4.3/43.7','0.5':'16.8/0.8/48.9'},avg)
+                for q in t.locator('.qitem').all(): q.locator(f'[data-v="{q.get_attribute("data-ans")}"]').click()
+                ck('퀴즈 2',t.locator('.fb.ok').count()==2); ck(f'{w} 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
             ck(f'{f} {w} 콘솔 오류',not er,er[:3]); c.close()
     b.close()
 print('실패',bad)

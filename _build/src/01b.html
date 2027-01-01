@@ -1,0 +1,329 @@
+<!--META {"title": "인센티브 강화학습 연구실 1부 실전편 · 마곡나루역 배달 로봇 시뮬레이션", "ctitle": "마곡나루역 배달 로봇 시뮬레이션 — 점수표를 진짜 동네에 놓아 보기", "file": "01b_magok_station.html", "og": "og_01b.jpg", "cite": "1부 실전편 마곡나루역 배달 로봇 시뮬레이션", "desc": "실제로 배달 로봇이 다니는 서울 마곡나루역 일대를 20m 격자 지도로 옮기고, Q-러닝으로 길을 배운 로봇 10대의 하루를 움직여 보는 강화학습 시뮬레이션. 혼잡 페널티, 공사, 주문량을 직접 바꿔 봅니다.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#real\">실제 로봇</a><a href=\"#map\">1 지도 만들기</a><a href=\"#learn\">2 길 배우기</a><a href=\"#pay\">3 점수표</a><a href=\"#day\">4 로봇의 하루</a><a href=\"#check\">AI 판단</a><a href=\"#sum\">정리와 출처</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_01b", "coverCap": "1부 실전편 · 마곡나루역의 배달 로봇", "coverAlt": "표지: 마곡나루역 일대 픽셀 지도 위를 다니는 배달 로봇들과 이를 지켜보는 연구실 식구들"} -->
+<style>
+.mapbox{border:1px solid var(--rule2);border-radius:12px;overflow:hidden;background:#f7f8fb;margin:10px 0}.mapbox canvas{display:block;width:100%}
+.osm{font-size:12.5px;color:var(--muted);margin:4px 0 0;text-align:right}
+.ctrl select{font:inherit;font-size:15px;min-height:42px;border:1px solid var(--rule2);border-radius:10px;padding:0 10px;background:#fff;max-width:100%}
+.ctrl input[type=range]{width:170px}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:8px 0}.legend2 i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+.rb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.rb div{border:1px solid var(--rule);border-left-width:5px;border-radius:8px;padding:5px 8px;font-size:13px;min-width:0}.rb b{display:block}
+@media (max-width:760px){.rb{grid-template-columns:repeat(2,1fr)}}
+.reflist li{margin:6px 0;font-size:14.5px;overflow-wrap:anywhere}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">인센티브 강화학습 연구실 · 1부 실전편</div>
+<h1>마곡나루역 배달 로봇 시뮬레이션 — 점수표를 진짜 동네에 놓아 보기</h1>
+<p class="q">35곳짜리 모형 동네에서 배운 방법이, 실제 로봇이 다니는 동네 지도에서도 통할까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 읽는 시간 약 20분 · 시뮬레이션 4개</p>
+<div class="sernav"><a href="index.html">차례</a><a href="01_delivery_robot.html">1부 배달 로봇</a><a class="now" href="01b_magok_station.html">1부 실전편 마곡나루역</a></div>
+<say who="doc" e="e08">마곡나루역 앞에는 정말로 배달 로봇이 다닙니다. 오늘은 그 동네를 지도로 옮기고, 우리가 만든 점수표로 로봇 10대를 하루 동안 움직여 봅시다.</say>
+<say who="asst" e="e01">진짜 지도요? 그럼 횡단보도 신호도 기다려야 하고, 점심시간엔 사람도 많겠네요!</say>
+</div></header>
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>마곡나루역 일대의 길을 20m 단위 지도로 만들고, 점수만 받고 길을 배우는 로봇을 그 위에서 움직입니다.</p></div>
+<div><b>왜 중요한가</b><p>점수표의 숫자 하나가 로봇 10대의 길을 한꺼번에 바꿉니다. 바꾸기 전에 모의실험으로 확인할 수 있습니다.</p></div>
+<div><b>업무에서는</b><p>로봇을 몇 대 둘지, 혼잡을 얼마나 피할지처럼 <b>빠름과 안전이 부딪히는 결정</b>을 숫자로 견줍니다.</p></div>
+</div>
+<p class="calm">1부를 먼저 읽으면 좋지만, 여기서 바로 지도를 만져 보셔도 괜찮습니다.</p>
+<div class="recap"><b>30초 복습</b> 로봇은 도착하면 먹이(플러스), 피할 일에는 페널티(마이너스)를 받습니다. 먹이는 도착지 바로 앞자리부터 거꾸로 전해져, 자리마다 "여기가 얼마나 좋은가"를 적은 기록표가 됩니다.</div>
+</section>
+
+<section class="level" id="real">
+<h2>실제 마곡나루역의 배달 로봇</h2>
+<div class="facts">
+<div><b>10대</b><span>마곡광장 앞 로봇 정거장에 배치된 배달 로봇</span></div>
+<div><b>약 40건</b><span>도입 뒤 하루 평균 이용 건수</span></div>
+<div><b>약 25분</b><span>기자가 취재한 배달에서 충전소를 나서 배달을 마치기까지</span></div>
+<div><b>1~1.2m</b><span>1초에 가는 거리. 보통 걸음과 비슷하거나 조금 느림</span></div>
+</div>
+<p class="glabel">2026년 6월 서울경제 보도 기준</p>
+<div class="tline">
+<div><b>2021년</b>로보티즈가 마곡지구에서 실외 배송 로봇 시범 운영을 시작</div>
+<div><b>2024년</b>마곡나루역 반경 1km에서 배송, 누적 주문 1만여 건</div>
+<div><b>2026년 5월</b>강서구가 도로변 로봇 정거장을 두고 10대로 배달 서비스 시작</div>
+<div><b>2026년 12월</b>같은 지역에서 광고 로봇 12대 실증 발표</div>
+</div>
+<p>보도에 따르면 로봇은 정거장에서 나와 매장에 들러 음식을 싣고, 고객에게 전한 뒤 정거장으로 돌아옵니다. 사람을 감지하면 멈추고, 횡단보도에서는 남은 신호 시간을 계산해 모자라면 다음 신호를 기다립니다. 이 순서와 규칙을 시뮬레이션에 그대로 옮겼습니다.</p>
+<div class="recap"><b>미리 밝혀 둡니다</b> 이 페이지는 공개 보도와 공개 지도를 바탕으로 만든 <b>교육용 모의실험</b>입니다. 로보티즈나 강서구의 실제 프로그램, 운행 기록, 경로가 아닙니다. 실제 로봇은 카메라와 센서로 사람과 장애물을 보고 움직이며, 그 길 찾기가 강화학습으로 만들어졌는지는 공개된 자료로 확인하지 못했습니다.</div>
+</section>
+
+<section class="level" id="map">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>진짜 지도를 로봇의 자리표로</h2></div>
+<span class="lvtag g">일상: 약도 그리기</span><span class="lvtag">방법: 격자 지도</span>
+<say who="doc" e="e07">기록표에 점수를 적으려면 "자리"가 몇 개인지부터 정해야 합니다. 구불구불한 진짜 동네를 어떻게 자리로 나눌까요?</say>
+<div class="dg" id="dgMap"><h4>움직이는 도해 · 지도에서 자리표까지</h4></div>
+<p>마곡지구의 길은 거의 바둑판 모양인데, 정북에서 약 6도 기울어 있습니다. 그만큼 돌려 세우고 20m마다 나누면, 로봇이 다닐 수 있는 자리는 <b>257곳</b>이 됩니다. 방향 4개를 곱하면 목적지마다 기록표 <b>1,028줄</b>이 필요합니다.</p>
+<div class="tool"><h3><span class="badge">시뮬레이션 1</span>마곡나루역 일대 지도</h3>
+<p class="how">지도의 길을 눌러 보세요. 그 자리가 어떤 곳인지 알려 줍니다.</p>
+<div class="ctrl"><button class="bt" id="m1Busy" aria-pressed="false">점심시간 보기</button><button class="bt" id="m1Pins" aria-pressed="true">매장과 고객 표시</button></div>
+<div class="mapbox"><canvas id="m1C" role="img" aria-label="마곡나루역 일대를 20m 격자로 그린 픽셀 지도. 가운데에 마곡중앙로와 역, 왼쪽에 르웨스트시티와 마곡중앙광장, 오른쪽에 LG아트센터와 서울식물원이 있다"></canvas></div>
+<p class="osm">지도 배치: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)를 보고 약 6도 돌려 단순화</p>
+<div class="legend2"><span><i style="background:#f6f1e4;border:1px solid #d8cfb8"></i>보도</span><span><i style="background:#98a1b3"></i>차도</span><span><i style="background:#2b4a8f"></i>지하철 출입구</span><span><i style="background:#2563eb"></i>로봇 정거장(추정 위치)</span></div>
+<p class="msg" id="m1M">자리 하나는 20m, 로봇이 약 18초에 지나는 거리입니다.</p>
+<p class="lim">이 단계의 한계: 횡단보도는 길과 길이 만나는 곳마다 있다고 보았고, 신호 시간은 가정한 값입니다. 정거장은 보도에 나온 '마곡광장 입구 띠녹지'에 맞춰 추정했고, 매장과 고객은 실제 가게가 아닌 가상의 위치입니다.</p>
+</div>
+<div class="quiz"><quiz q="격자를 20m에서 10m로 더 잘게 나누면 어떻게 될까요?" ans="b" ok="자리가 늘어난 만큼 기록표가 길어지고, 배우는 데 필요한 연습도 늘어납니다. 대신 지도는 더 세밀해져요." no="자리 수가 늘면 적어야 할 점수도 늘어요."><o v="a">기록표가 짧아져 더 빨리 배운다</o><o v="b">지도는 세밀해지지만 기록표가 길어져 더 오래 배운다</o><o v="c">아무 차이가 없다</o></quiz></div>
+</section>
+
+<section class="level" id="learn">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>로봇 한 대, 길을 배우다</h2></div>
+<span class="lvtag g">일상: 이사 온 첫 주</span><span class="lvtag">방법: Q-러닝</span>
+<say who="doc" e="e07">목적지에 도착하면 +10점, 시간이 1분 지날 때마다 −0.5점. 점수표는 이 두 줄뿐입니다. 로봇은 지도를 모른 채 시작해요.</say>
+<div class="wm">
+<div class="whybox"><h4>왜 아무 데서나 출발시키나</h4>
+<ol><li><b>문제 상황</b> — 자리가 257곳이면, 한 곳에서만 출발해서는 가 보지 못하는 길이 많습니다.</li>
+<li><b>앞 방법의 한계</b> — 1부의 작은 동네에서는 헤매다 보면 거의 모든 자리에 가 볼 수 있었습니다.</li>
+<li><b>해법</b> — 연습 때는 출발 자리를 매번 무작위로 바꿉니다. 그러면 어디서 부르든 목적지로 가는 길을 압니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 집까지 가는 길을 역에서만 연습하지 않고, 동네 여기저기에서 출발해 보는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">신호에 걸리면 같은 횡단보도도 어떤 날은 빠르고 어떤 날은 느리잖아요. 점수를 뭐라고 적어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 평균(기댓값)이에요. 여러 번 건너며 조금씩 고치면 평균 근처로 모입니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>140초</td><td>큰길 신호가 한 바퀴 도는 시간(가정)</td></tr>
+<tr><td>20초</td><td>건너기 시작해도 되는 시간(초록불 40초 가운데 남은 시간이 넉넉한 앞부분)</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>바로 건널 확률 20 ÷ 140 = 약 14%<br>나머지는 평균 60초를 기다림: (120 ÷ 140) × 60 = <b>약 51초</b></p>
+<say who="asst" e="e10">큰길 하나가 평균 51초네요. 40m를 더 걷는 것보다 비싸요!</say>
+</div></div>
+<div class="talk">
+<say who="doc" e="e09">파란 자리가 어디서부터 번지는지 보세요. 1부와 같을까요?</say>
+<say who="robo" e="e16">지도가 커져도 문제없습니다! 100번이면 충분합니다!</say>
+<say who="x2" e="e13">100번에서 멈추고 길을 확인해 봐. 그다음 1,000번이랑 비교해.</say>
+</div>
+<div class="tool"><h3><span class="badge">시뮬레이션 2</span>마곡나루역에서 길 배우기</h3>
+<p class="how">출발지와 도착지를 고르고 연습을 시키세요. 파랄수록 도착지에 가까운 좋은 자리, 흰 화살표는 그 자리에서 고른 방향입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">출발</span><select id="m2A"></select></label><label class="group"><span class="glabel">도착</span><select id="m2B"></select></label></div>
+<div class="ctrl"><button class="bt primary" id="m2P">연습 이어서 보기</button><button class="bt" data-n="10">10번</button><button class="bt" data-n="100">100번</button><button class="bt" data-n="1000">1,000번</button><button class="bt" id="m2Go">배운 길로 배달</button><button class="bt" id="m2R">처음부터</button></div>
+<div class="readout" id="m2O"></div>
+<div class="mapbox"><canvas id="m2C" role="img" aria-label="연습할수록 도착지에서 파란 자리가 번져 나가는 마곡나루역 지도"></canvas></div>
+<p class="osm">지도 배치: © OpenStreetMap contributors (ODbL)</p>
+<p class="msg" id="m2M">'연습 이어서 보기'를 누르면 파란 자리가 번져 나갑니다.</p>
+<p class="lim">이 단계의 한계: 기록표는 도착지마다 따로 필요합니다. 도착지가 수백 곳이면 표로는 벅차서, 실제 연구에서는 신경망이 점수를 어림하게 합니다.</p>
+</div>
+<round no="1" title="지도가 있다면 강화학습 없이 가장 짧은 길을 계산하면 되지 않을까?" win="d" id="r1">
+<cu who="sia" e="e07">지도와 시간을 다 알면 계산으로 정답이 나와요. 굳이 연습할 필요가 없어요.</cu>
+<cb who="fly" e="e09">사람 몰리는 시간, 신호 운까지 미리 다 적어 줄 수 있나?</cb>
+<verdict e="e10">반씩 맞았습니다. 지도와 비용을 모두 알면 <b>경로 계산이 더 빠르고 정확합니다.</b> 이 페이지에서도 정답 경로를 따로 계산해 견주었어요. 정거장에서 출발하는 7곳 가운데 5곳은 로봇 40대가 모두 정답과 같은 거리로 갔지만, 남쪽 업무 건물은 40대 중 32대가 40m 더 긴 길을 배웠습니다. 강화학습은 비용을 미리 적기 어렵거나 자꾸 바뀌어서 <b>해 보며 알아내야 할 때</b> 힘을 냅니다.</verdict>
+</round>
+</section>
+
+<section class="level" id="pay">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>점수표를 바꾸면 길이 바뀐다</h2></div>
+<span class="lvtag g">일상: 붐비는 출구 피하기</span><span class="lvtag">설계: 혼잡 페널티</span>
+<say who="doc" e="e07">점심시간, 역 출입구 앞은 사람으로 가득합니다. 로봇이 그 사이를 지나가면 로봇도 느려지고 사람도 불편하죠. "붐비는 곳은 피해 주세요"를 점수로 어떻게 말할까요?</say>
+<div class="wm">
+<div class="whybox"><h4>왜 혼잡 페널티를 따로 두나</h4>
+<ol><li><b>문제 상황</b> — 붐비는 보도에서는 로봇이 절반 속도로 간다고 가정했습니다.</li>
+<li><b>앞 방법의 한계</b> — 시간 점수만 있으면 로봇은 <b>자기가 늦는 만큼만</b> 싫어합니다. 사람들이 겪는 불편은 점수표에 없습니다.</li>
+<li><b>해법</b> — 붐비는 자리를 밟을 때마다 페널티를 더합니다. 경제학에서 남에게 끼친 비용을 값에 넣는 방식과 같은 생각입니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 막히는 시간에 도심 통행료를 받으면 일부 차가 돌아가는 것과 같아요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">정거장에서 북쪽 오피스텔까지, 점심에는 두 길이 얼마나 달라요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 단가 × 개수의 비교예요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>역 앞으로 곧장</td><td>300m, 6.7분, 붐비는 자리 5곳</td></tr>
+<tr><td>광장으로 돌아서</td><td>460m, 7.9분, 붐비는 자리 1곳</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>페널티가 0.5면 역 앞 길은 5 × 0.5 = 2.5점, 광장 길은 1 × 0.5 = 0.5점을 잃습니다.<br>차이 <b>2점</b>이 1.2분 늦는 손해보다 커지면 돌아갑니다.</p>
+<say who="asst" e="e10">1.2분이면 시간 점수로는 0.6점이에요. 늦게 받는 먹이가 조금 깎이는 것까지 더해도 2점보다는 작네요!</say>
+</div></div>
+<div class="talk">
+<say who="doc" e="e09">페널티를 0.2로 두면 로봇이 돌아갈까요?</say>
+<say who="moa" e="e01">조금만 줘도 착하게 돌아갈 것 같아요!</say>
+<say who="fly" e="e09">로봇은 착한 게 아니라 계산하는 거라니까. 0.2와 0.5를 견줘 봐.</say>
+<say who="asst" e="e07">로봇 40대가 각각 6,000번씩 연습해요. 굵은 길일수록 많은 로봇이 고른 길이에요.</say>
+</div>
+<div class="tool"><h3><span class="badge">시뮬레이션 3</span>점수표 바꿔 보기</h3>
+<p class="how">조건과 점수표를 고르고 '40대 학습시키기'를 누르세요.</p>
+<div class="ctrl"><label class="group"><span class="glabel">출발</span><select id="m3A"></select></label><label class="group"><span class="glabel">도착</span><select id="m3B"></select></label><button class="bt" id="m3Busy" aria-pressed="true">점심시간</button><button class="bt" id="m3Blk" aria-pressed="false">광장길 공사</button></div>
+<div class="ctrl"><label class="group"><span class="glabel">붐비는 자리마다</span><input type="range" id="m3P" min="0" max="1" step="0.1" value="0.2"><span class="val" id="m3PV"></span></label><label class="group"><span class="glabel">20m 달릴 때마다 먹이</span><input type="range" id="m3D" min="0" max="0.5" step="0.1" value="0"><span class="val" id="m3DV"></span></label><button class="bt primary" id="m3Go">40대 학습시키기</button></div>
+<div class="readout" id="m3O"></div>
+<div class="mapbox"><canvas id="m3C" role="img" aria-label="점수표에 따라 로봇 40대가 고른 길의 분포"></canvas></div>
+<p class="osm">지도 배치: © OpenStreetMap contributors (ODbL)</p>
+<p class="msg" id="m3M">혼잡 페널티 0.2에서 시작해 0.5로 올려 보세요. 그다음 페널티를 0으로 두고 달린 거리 먹이를 올려 보세요.</p>
+<p class="lim">이 단계의 한계: 여기서는 어디가 붐비는지 정해 두었습니다. 실제로는 사람이 계속 움직이므로, 미리 배운 큰길 선택과 그 자리에서 피하는 움직임을 따로 두는 경우가 많습니다.</p>
+</div>
+<round no="2" title="혼잡 페널티는 0.2만 주어도 충분할까?" win="b" id="r2">
+<cu who="moa" e="e01">조금만 깎아도 돌아갈 거예요!</cu>
+<cb who="fly" e="e09">1.2분 늦는 손해보다 커야 움직여.</cb>
+<verdict e="e10">초파리 연구원의 말이 맞습니다. 점심시간에 정거장에서 북쪽 오피스텔로 갈 때, 0.2에서는 40대 중 <b>36대</b>가 그대로 역 앞을 지났어요. 0.5로 올리자 <b>2대</b>만 남고 나머지는 광장 등으로 돌아갔습니다. 정답을 계산해 보면 0.3과 0.4 사이에서 가장 좋은 길이 바뀝니다. 1부의 웅덩이와 같은 모습이죠.</verdict>
+</round>
+<round no="3" title="많이 달릴수록 먹이를 주면 로봇이 더 부지런해질까?" win="b" id="r3">
+<cu who="robo" e="e16">20m마다 먹이! 열심히 달리는 로봇이 됩니다!</cu>
+<cb who="x3" e="e16">달리기만 하고 배달은 안 할걸.</cb>
+<verdict e="e10">X3의 말이 맞습니다. 같은 출발지와 도착지, 혼잡 페널티 0에서 20m마다 +0.5를 주자 40대 중 <b>한 대도</b> 배달을 마치지 못하고 동네를 맴돌았어요. +0.1일 때는 40대 모두 배달했습니다. 계산해 봐도 그렇습니다. 20m에 약 0.15점의 시간 비용을 빼도 0.35점이 남고, 할인율 0.98로 끝없이 더하면 0.35 ÷ 0.02 = 약 17점이라 도착 먹이 10점보다 큽니다. 주행 거리로 수당을 주면 거리만 늘어날 수 있다는 이야기죠. 1부의 맴도는 로봇이 진짜 지도에서도 나타났습니다.</verdict>
+</round>
+<div class="quiz"><quiz q="혼잡 페널티를 크게 올렸더니 로봇이 모두 먼 길로 돌아갑니다. 다음에 할 일로 가장 알맞은 것은?" ans="a" ok="무엇을 얼마나 포기할지는 사람이 정할 일입니다. 늘어난 시간과 줄어든 혼잡을 함께 놓고 판단해요." no="한쪽 숫자만 보면 다른 쪽에서 치른 값이 보이지 않아요."><o v="a">늘어난 시간과 줄어든 혼잡을 나란히 놓고 크기를 정한다</o><o v="b">혼잡이 줄었으니 페널티를 더 올린다</o><o v="c">배달이 느려졌으니 페널티를 없앤다</o></quiz></div>
+</section>
+
+<section class="level" id="day">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>로봇 10대의 하루</h2></div>
+<span class="lvtag g">일상: 점심 장사</span><span class="lvtag">방법: 운영 시뮬레이션</span>
+<say who="doc" e="e07">이제 배운 로봇들을 정거장에 세우고 가게 문을 엽시다. 오전 10시부터 밤 8시까지, 주문이 들어오면 쉬고 있는 로봇이 나갑니다.</say>
+<div class="dg" id="dgTrip"><h4>움직이는 도해 · 배달 한 건의 시간은 어디에 쓰일까</h4></div>
+<div class="talk">
+<say who="doc" e="e09">하루 40건이면 로봇 10대가 바쁠까요?</say>
+<say who="robo" e="e16">10대 모두 쉴 틈이 없을 겁니다! 더 사야 합니다!</say>
+<say who="x1" e="e09">대수를 줄여 보고 말해. 점심에만 몰리는지도 보고.</say>
+</div>
+<div class="tool"><h3><span class="badge">시뮬레이션 4</span>마곡나루역 운영판</h3>
+<p class="how">조건을 정하고 '하루 시작'을 누르세요. 로봇은 2단계 방식으로 배운 길을 다닙니다. 횡단보도의 작은 등은 그 시각의 신호입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">로봇</span><input type="range" id="m4R" min="1" max="10" step="1" value="10"><span class="val" id="m4RV"></span></label><label class="group"><span class="glabel">하루 주문</span><input type="range" id="m4N" min="20" max="240" step="20" value="40"><span class="val" id="m4NV"></span></label><label class="group"><span class="glabel">혼잡 페널티</span><input type="range" id="m4P" min="0" max="0.5" step="0.5" value="0"><span class="val" id="m4PV"></span></label></div>
+<div class="ctrl"><button class="bt primary" id="m4Go">하루 시작</button><div class="group" id="m4S"><span class="glabel">빠르기</span><button class="bt" data-v="60" aria-pressed="false">1초에 1분</button><button class="bt" data-v="300" aria-pressed="true">1초에 5분</button><button class="bt" data-v="1200" aria-pressed="false">1초에 20분</button></div><button class="bt" id="m4L">점심으로 건너뛰기</button><button class="bt" id="m4E">하루 끝 결과 보기</button></div>
+<div class="readout" id="m4O"></div>
+<div class="mapbox"><canvas id="m4C" role="img" aria-label="로봇들이 정거장과 매장, 고객 사이를 오가는 마곡나루역 지도"></canvas></div>
+<p class="osm">지도 배치: © OpenStreetMap contributors (ODbL)</p>
+<div class="rb" id="m4B"></div>
+<div class="cwrap"><canvas id="m4G" role="img" aria-label="시간대별로 배달 중인 로봇과 기다리는 주문"></canvas></div>
+<p class="msg" id="m4M">파란 선은 일하는 로봇, 주황 선은 로봇을 기다리는 주문입니다.</p>
+<div class="tb"><table><thead><tr><th>로봇</th><th>주문</th><th>혼잡 페널티</th><th>마친 배달</th><th>주문부터 전달까지</th><th>배달 1건에 지난 붐비는 자리</th></tr></thead><tbody id="m4T"><tr><td colspan="6">하루를 끝내면 결과가 여기에 쌓입니다.</td></tr></tbody></table></div>
+<p class="lim">이 단계의 한계: 주문의 65%가 점심과 저녁에 몰리고, 조리 10분, 전달 2분이 걸린다고 가정했습니다. 로봇의 충전, 고장, 비, 승강기, 잠금을 푸는 시간은 넣지 않았습니다.</p>
+</div>
+<h3>다섯 번의 하루를 평균 내 보면</h3>
+<div class="tb"><table>
+<tr><th>조건</th><th>주문부터 전달까지</th><th>읽는 법</th></tr>
+<tr><td>로봇 10대, 주문 40건</td><td>16.7분</td><td>주문이 오면 거의 바로 출발</td></tr>
+<tr><td>로봇 3대, 주문 40건</td><td>24.9분</td><td>점심에 줄이 생기지만 버팀</td></tr>
+<tr><td>로봇 1대, 주문 40건</td><td>170.7분</td><td>주문이 계속 밀림</td></tr>
+<tr><td>로봇 10대, 주문 200건</td><td>42.7분</td><td>10대로도 점심에 밀림</td></tr>
+</table></div>
+<div class="cmp" style="grid-template-columns:repeat(2,1fr)">
+<div><h4>혼잡 페널티 0</h4><div class="g">배달 1건에 지난 붐비는 자리 4.3곳<i style="--v:86%;--c:#c2410c"></i></div><div class="g">주문부터 전달까지 16.7분<i style="--v:84%;--c:#2563eb"></i></div><div class="g">하루 달린 거리 43.7km<i style="--v:87%;--c:#8b93a5"></i></div></div>
+<div><h4>혼잡 페널티 0.5</h4><div class="g">배달 1건에 지난 붐비는 자리 0.8곳<i style="--v:16%;--c:#c2410c"></i></div><div class="g">주문부터 전달까지 16.8분<i style="--v:84%;--c:#2563eb"></i></div><div class="g">하루 달린 거리 48.9km<i style="--v:98%;--c:#8b93a5"></i></div></div>
+</div>
+<p>페널티 하나로 붐비는 자리를 지나는 일이 크게 줄었고, 배달 시간은 거의 그대로였습니다. 음식이 조리되는 동안 로봇이 돌아갈 여유가 있었기 때문입니다. 대신 달린 거리가 12% 늘었습니다. 배터리와 바퀴가 그만큼 더 닳는다는 뜻입니다.</p>
+<round no="4" title="하루 주문이 40건이면 로봇 10대가 모두 필요할까?" win="b" id="r4">
+<cu who="robo" e="e16">10대 모두 쉴 틈이 없을 거예요!</cu>
+<cb who="x1" e="e09">평균만 보면 3대로도 돌아가. 몰리는 시간이 문제지.</cb>
+<verdict e="e10">이 모의실험에서는 X1의 말이 맞습니다. 3대만 있어도 주문부터 전달까지 평균 <b>24.9분</b>이었어요. 10대면 16.7분이고요. 다만 실제로 10대를 두는 데는 충전 교대, 고장 대비, 앞으로 늘어날 주문처럼 여기에 넣지 않은 이유가 있을 수 있습니다. <b>모형이 답하는 질문과 답하지 못하는 질문을 나누는 것</b>도 중요합니다.</verdict>
+</round>
+</section>
+
+<section class="level" id="check">
+<h2>AI 판단 코너 — "우리 시뮬레이션이 실제보다 빠르다?"</h2>
+<div class="aicheck"><h4>이 보고서, 그대로 믿어도 될까?</h4>
+<p>AI에게 결과 정리를 맡겼더니 이렇게 썼다고 해 봅시다. <b>"시뮬레이션의 평균 배달 시간은 16.7분으로, 실제 25분보다 33% 빠릅니다. 우리 점수표를 도입하면 배달 시간이 33% 줄어듭니다."</b></p>
+<say who="robo" e="e16">33% 단축! 바로 제안서에 넣읍시다!</say>
+<say who="doc" e="e09">세 가지를 물어봅시다. ① <b>같은 것을 쟀나?</b> 25분은 기자가 따라간 한 번의 배달이고, 16.7분은 가상 주문의 평균입니다. ② <b>빠진 시간은 없나?</b> 사람 앞에서 멈추는 시간, 잠금을 푸는 시간, 실제 조리 시간이 모형에는 없거나 가정값이에요. ③ <b>비교할 기준이 있나?</b> 점수표의 효과를 말하려면 같은 모형 안에서 점수표만 바꿔 견주어야 합니다.</say>
+<say who="x2" e="e16">우리가 말할 수 있는 건 "같은 모형에서 혼잡 페널티를 넣으니 붐비는 자리가 4.3곳에서 0.8곳으로 줄었다"까지야.</say>
+</div>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 진짜 동네에서 다시 배운 것</h2>
+<div class="tb"><table>
+<tr><th>단계</th><th>알게 된 것</th><th>업무에 옮기면</th></tr>
+<tr><td>1 지도</td><td>현실을 자리로 나누는 순간 무엇을 버릴지 정하게 된다</td><td>모형에 넣지 않은 것을 적어 둔다</td></tr>
+<tr><td>2 학습</td><td>비용을 다 알면 계산이, 모르면 학습이 알맞다</td><td>강화학습이 꼭 필요한 일인지 먼저 묻는다</td></tr>
+<tr><td>3 점수표</td><td>다른 사람의 불편도 점수로 적어야 로봇이 안다</td><td>숫자에 없는 피해를 찾아 넣는다</td></tr>
+<tr><td>4 운영</td><td>평균보다 몰리는 시간이 대수를 정한다</td><td>한가한 때와 바쁜 때를 따로 본다</td></tr>
+</table></div>
+<div class="final" style="margin-top:16px"><b style="color:var(--judge)">한 문장으로</b><p style="margin:.3em 0 0">점수표는 로봇 한 대의 버릇이 아니라 <b>동네 전체의 길을 바꾸는 정책</b>입니다. 그래서 먼저 모의실험으로 돌려 보고, 무엇을 얻고 무엇을 내주었는지 함께 봅니다.</p></div>
+<h3>이 시뮬레이션에 쓴 값</h3>
+<div class="tb"><table>
+<tr><th>항목</th><th>값</th><th>근거</th></tr>
+<tr><td>로봇 속도</td><td>1초에 1.1m</td><td>보도의 1~1.2m 가운데값</td></tr>
+<tr><td>로봇 수, 하루 주문</td><td>10대, 40건</td><td>보도 기준</td></tr>
+<tr><td>길의 배치</td><td>20m 자리 257곳</td><td>OpenStreetMap을 보고 단순화</td></tr>
+<tr><td>큰길 신호</td><td>140초마다 초록 40초</td><td>가정</td></tr>
+<tr><td>보통 길 신호</td><td>100초마다 초록 35초</td><td>가정</td></tr>
+<tr><td>붐비는 자리에서 속도</td><td>절반</td><td>가정</td></tr>
+<tr><td>조리, 전달</td><td>10분, 2분</td><td>가정</td></tr>
+<tr><td>학습</td><td>할인율 0.98, 탐험 비율 0.25, 학습률 0.3에서 0.05로 줄임</td><td>설계값</td></tr>
+</table></div>
+<h3>출처</h3>
+<ol class="reflist">
+<li>서울경제 (2026). 도로 위 누비는 배달로봇, 마곡에선 '일상'…강서구, 상용화 물꼬. <a href="https://www.sedaily.com/article/20061189">기사</a> — 10대, 하루 약 40건, 약 25분, 속도, 사람과 신호에 대한 대응</li>
+<li>헤럴드경제 (2026-04-24). 커피 배달부터 공원 순찰까지… 강서구, 로봇이 일상 되는 도시 만든다. <a href="https://biz.heraldcorp.com/article/10724499">기사</a> — 정거장 위치와 서비스 지역</li>
+<li>아시아투데이 (2026-12-31). 마곡 거리에 '로봇 광고판' 뜬다. <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261231010012271">기사</a></li>
+<li>AI타임스 (2024). 로보티즈 배송로봇 인터뷰. <a href="https://www.aitimes.com/news/articleView.html?idxno=165106">기사</a> — 반경 1km, 누적 주문 1만여 건</li>
+<li>서울경제 (2023). 행인 피하고 횡단보도 척척 건너…K배달로봇. <a href="https://www.sedaily.com/NewsView/29XAOGMAPN">기사</a> — 2021년 시범 운영 시작</li>
+<li>OpenStreetMap contributors. 마곡나루역 일대 지도. <a href="https://www.openstreetmap.org/#map=17/37.56720/126.82940">지도</a> · <a href="https://www.openstreetmap.org/copyright">ODbL</a> — 2027-01-01 확인</li>
+<li>Watkins, C. J. C. H., &amp; Dayan, P. (1992). Q-learning. <i>Machine Learning</i>, 8, 279–292.</li>
+</ol>
+</section>
+<section class="level" id="outro" style="border-bottom:0">
+<h2>연구실을 나서며</h2>
+<say who="robo" e="e20">10대를 더 사자고 할 뻔했네요… 점심시간만 보고 하루 전체를 말했어요.</say>
+<say who="fly" e="e16">그래도 혼잡 페널티 하나로 동네가 조용해진 건 볼만했지.</say>
+<say who="asst" e="e01">다음에 마곡나루역에 가면 로봇이 어느 길로 가는지 꼭 볼래요!</say>
+<say who="doc" e="e08">만나면 지나갈 자리를 조금 비켜 주세요. 2부에서는 무대를 바꿔, 접속 1,000건 가운데 공격 10건을 알아보는 <b>문지기</b>에게 점수표를 줍니다.</say>
+</section>
+</main>
+<board/>
+<pagejs>
+var $=function(i){return document.getElementById(i);}, maps=[], P0=function(o){return Object.assign({},MG.DEF,o||{});};
+function card(t,v,c){ return '<div class="'+(c||'')+'">'+t+'<b>'+v+'</b></div>'; }
+function msg(id,t,c){ $(id).className='msg '+(c||''); $(id).textContent=t; }
+function sg(v){ return v===0?'0':(v>0?'+':'−')+(+Math.abs(v).toFixed(2)); }
+function nm(x){ return (Math.round(x*10)/10).toFixed(1); }
+function mk(id,o){ var v=new MV.View($(id),o); maps.push(v); return v; }
+var SP=MG.shops.map(function(s,i){return {i:s.i,c:'#b45309',t:String(i+1)};}), HP=MG.homes.map(function(h,i){return {i:h.i,c:'#15803d',t:'가나다라마바사'[i]};});
+/* 지도 만들기 도해 */
+var C1=null,C2=null;
+DG.make('dgMap',{alt:'기울어진 실제 도로 배치를 돌려 세우고 20미터 자리로 나누는 과정',ms:9000,h:function(w){return Math.min(640,Math.round(w*.9));},draw:function(g,w,h,p){ var k=Math.min((h-16)/29,(w-16)/31),a=DG.ease(p/.35),b=DG.ease((p-.4)/.35),c=DG.ease((p-.78)/.2),i; g.save(); g.translate(w/2,h/2); g.rotate(5.6*Math.PI/180*(1-a)); g.translate(-MG.W*k/2,-MG.H*k/2);
+  MG.roads.forEach(function(d){ var v=d[0]==='v',x=(d[1]+d[2]+1)/2*k; g.strokeStyle='#98a1b3'; g.lineWidth=(d[2]-d[1]+1)*k*.95; g.beginPath(); if(v){g.moveTo(x,d[3]*k);g.lineTo(x,(d[4]+1)*k);}else{g.moveTo(d[3]*k,x);g.lineTo((d[4]+1)*k,x);} g.stroke(); });
+  g.globalAlpha=1-b*.6; [['르웨스트시티',8,16.5],['마곡중앙광장',13,14.5],['LG아트센터',23.5,16],['엠밸리 7단지',1.3,20]].forEach(function(t){ if(w<520&&t[1]===13) return; DG.text(g,t[0],t[1]*k,t[2]*k,{a:'center',b:1,s:w<520?10:14,h:1}); }); g.globalAlpha=1;
+  for(i=0;i<MG.N;i++) if(MG.kind[i]){ var q=MG.cr(i),dl=(q[0]+q[1])/(MG.W+MG.H),o=Math.max(0,Math.min(1,b*2-dl)); if(o<=0) continue; g.globalAlpha=o; g.fillStyle=MG.kind[i]===2?'#ffffff':'#fbe9c8'; g.fillRect(q[0]*k+1,q[1]*k+1,k-2,k-2); g.strokeStyle=MG.kind[i]===2?'#5d6577':'#d6a85a'; g.lineWidth=1; g.strokeRect(q[0]*k+1,q[1]*k+1,k-2,k-2); g.globalAlpha=1; }
+  if(c>0){ g.globalAlpha=c; [[MG.dock,'#2563eb','정거장'],[MG.shops[2].i,'#b45309','매장'],[MG.homes[2].i,'#15803d','고객']].forEach(function(z){ var q=MG.cr(z[0]); g.fillStyle=z[1]; g.fillRect(q[0]*k,q[1]*k,k,k); DG.text(g,z[2],q[0]*k-5,q[1]*k+k/2,{a:'right',b:1,s:w<520?11:15,c:z[1],h:1}); }); g.globalAlpha=1; } g.restore();
+  return p<.38?'실제 도로는 정북에서 약 6도 기울어 있어요. 먼저 똑바로 세웁니다.':p<.78?'보도와 횡단보도를 20m 자리로 나눕니다. 노란 자리는 보도, 흰 자리는 횡단보도입니다.':'자리 257곳이 생겼습니다. 여기에 정거장, 매장, 고객을 놓습니다.'; }});
+/* 시뮬레이션 1 */
+var v1=mk('m1C'),b1=false,p1=true; function d1(t){ v1.draw({busy:b1,pins:p1?SP.concat(HP):[],tick:t||0}); } d1();
+$('m1Busy').onclick=function(){ b1=!b1; this.setAttribute('aria-pressed',b1); d1(); msg('m1M',b1?'역 출입구 앞 보도가 붐빕니다. 이 자리에서는 로봇이 절반 속도로 간다고 가정했어요.':'평상시 모습입니다.'); };
+$('m1Pins').onclick=function(){ p1=!p1; this.setAttribute('aria-pressed',p1); d1(); };
+$('m1C').addEventListener('click',function(e){ var r=this.getBoundingClientRect(),c=Math.floor((e.clientX-r.left-v1.x0)/v1.k),q=Math.floor((e.clientY-r.top)/v1.k); if(c<0||q<0||c>=MG.W||q>=MG.H) return; var i=MG.id(c,q),s=MG.shops.concat(MG.homes).filter(function(z){return z.i===i;})[0]; v1.draw({paths:[]}); var g=this.getContext('2d'),xy=v1.p(i); g.strokeStyle='#dc2626'; g.lineWidth=3; g.strokeRect(xy[0]+1,xy[1]+1,v1.k-2,v1.k-2);
+  msg('m1M',s?s.n+' — 가상의 '+(MG.shops.indexOf(s)>=0?'매장':'고객')+' 위치입니다.':i===MG.dock?'로봇 정거장 앞입니다. 로봇은 여기서 나와 여기로 돌아옵니다.':MG.kind[i]===2?(MG.sig[i]===1?'신호가 없는 작은 길의 횡단보도입니다.':'횡단보도입니다. 신호 때문에 평균 '+Math.round(MG.waitMean(i))+'초를 기다린다고 계산돼요.'):MG.kind[i]===1?(MG.crowd[i]?'지하철 출입구 앞 보도예요. 점심과 저녁에 붐빕니다.':'보도입니다. 로봇이 약 18초에 지나갑니다.'):MG.road[i]>=0?'차도입니다. 로봇은 횡단보도로만 건넙니다.':'건물이나 녹지예요. 로봇은 들어가지 않습니다.'); });
+/* 목록 */
+function fill(id,list,sel){ $(id).innerHTML=list.map(function(x,i){return '<option value="'+x.i+'"'+(i===sel?' selected':'')+'>'+x.n+'</option>';}).join(''); }
+var FROM=[{n:'로봇 정거장',i:MG.dock}].concat(MG.shops); fill('m2A',FROM,0); fill('m2B',MG.homes,1); fill('m3A',FROM,0); fill('m3B',MG.homes,2);
+/* 시뮬레이션 2 */
+var v2=mk('m2C'),L2,tm2=null,an2=null;
+function stop2(){ clearInterval(tm2); tm2=null; clearInterval(an2); an2=null; $('m2P').textContent='연습 이어서 보기'; }
+function new2(){ stop2(); L2=new MG.Learner(+$('m2B').value,P0(),{seed:5}); up2(); msg('m2M','\'연습 이어서 보기\'를 누르면 파란 자리가 번져 나갑니다.'); }
+function up2(){ var s=+$('m2A').value,p=L2.n?L2.route(s,120):[s],M=MG.measure(p,L2.g,false),c=0,i; for(i=0;i<MG.N;i++) if(MG.kind[i]&&L2.val(i)>0) c++; v2.draw({L:L2,paths:M.ok?[{p:p,c:'#f08a24'}]:[],pins:[{i:s,c:'#2563eb',t:'출'},{i:L2.g,c:'#15803d',t:'도'}],robots:[]});
+  $('m2O').innerHTML=card('연습',L2.n.toLocaleString()+'번')+card('좋은 자리로 바뀐 곳',c+' / 257')+card('배운 길',M.ok?M.m+'m':'아직',M.ok?'good':'')+card('걸리는 시간',M.ok?nm(M.min)+'분':'-'); return M; }
+function say2(M){ msg('m2M',M.ok?'출발지에서 도착지까지 길이 이어졌어요. 더 연습하면 길이 짧아지기도 합니다.':L2.n<5?'도착지 바로 앞부터 파래집니다.':'아직 출발지까지 값이 이어지지 않았어요.',M.ok?'ok':''); }
+$('m2P').onclick=function(){ if(tm2){stop2();return;} stop2(); this.textContent='멈추기'; tm2=setInterval(function(){ L2.train(L2.n<40?1:L2.n<300?5:25); say2(up2()); if(L2.n>=3000) stop2(); },LAB.reduced?500:120); };
+document.querySelectorAll('#learn [data-n]').forEach(function(b){ b.onclick=function(){ stop2(); L2.train(+b.getAttribute('data-n')); say2(up2()); }; });
+$('m2R').onclick=new2; $('m2A').onchange=function(){stop2();up2();}; $('m2B').onchange=new2;
+$('m2Go').onclick=function(){ stop2(); var M=up2(); if(!M.ok){ msg('m2M','아직 길을 몰라요. 연습을 더 시켜 주세요.','bad'); return; } var log=[],r=MG.walk([(function(){var o={};o[L2.g]=L2;return o;})()],+$('m2A').value,L2.g,0,log),t=0,end=r.t; msg('m2M','배달 중… 횡단보도에서는 신호를 기다립니다.'); if(LAB.reduced) t=end; an2=setInterval(function(){ t+=6; var q=MV.at(log,t); v2.draw({t:t,robots:[{x:q[0],y:q[1],c:'#2563eb',carry:true}]}); if(t>=end){ clearInterval(an2); an2=null; v2.s.t=undefined; msg('m2M',M.m+'m를 '+nm(end/60)+'분 만에 갔어요. 이 가운데 신호를 기다린 시간은 '+nm(r.wait/60)+'분입니다.','ok'); } },30); };
+new2();
+/* 시뮬레이션 3 */
+var v3=mk('m3C'),busy3=true,blk3=false,an3=null,BLK=new Uint8Array(MG.N); [[11,13],[11,14]].forEach(function(q){BLK[MG.id(q[0],q[1])]=1;});
+function base3(){ clearInterval(an3); v3.draw({busy:busy3,blk:blk3?BLK:null,paths:[],robots:[],pins:[{i:+$('m3A').value,c:'#2563eb',t:'출'},{i:+$('m3B').value,c:'#15803d',t:'도'}]}); }
+LAB.bindRange('m3P',function(){},function(v){return v?sg(-v):'0';}); LAB.bindRange('m3D',function(){},function(v){return v?sg(v):'0';});
+$('m3Busy').onclick=function(){busy3=!busy3;this.setAttribute('aria-pressed',busy3);base3();}; $('m3Blk').onclick=function(){blk3=!blk3;this.setAttribute('aria-pressed',blk3);base3();}; $('m3A').onchange=$('m3B').onchange=base3; base3();
+$('m3Go').onclick=function(){ var b=this; b.disabled=true; msg('m3M','로봇 40대가 연습하는 중…'); setTimeout(function(){ var pay=P0({crowd:+$('m3P').value,dist:+$('m3D').value}),s=+$('m3A').value,g=+$('m3B').value,G={},ok=0,m=0,mi=0,c=0,k; for(k=0;k<40;k++){ var L=new MG.Learner(g,pay,{busy:busy3,blk:blk3?BLK:null,seed:k+1}).train(6000),p=L.route(s,200),M=MG.measure(p,g,busy3); if(M.ok){ ok++; m+=M.m; mi+=M.min; c+=M.crowd; } var key=M.ok?p.join():'loop'; if(!G[key]) G[key]={n:0,p:M.ok?p:p.slice(0,60),ok:M.ok,M:M}; G[key].n++; }
+  var A=Object.keys(G).map(function(x){return G[x];}).sort(function(x,y){return y.n-x.n;}); base3(); var ps=A.slice(0,5).map(function(a,i){return {p:a.p,c:a.ok?MV.COL[i]:'#dc2626',off:(i-1)*.14,dash:i>0};}).reverse(); v3.draw({paths:ps});
+  $('m3O').innerHTML=card('배달 완료',ok+' / 40대',ok===40?'good':'bad')+card('평균 거리',ok?Math.round(m/ok)+'m':'-')+card('평균 시간',ok?nm(mi/ok)+'분':'-')+card('지난 붐비는 자리',ok?nm(c/ok)+'곳':'-',busy3&&ok&&c/ok<1.5?'good':'');
+  msg('m3M',ok===0?'한 대도 도착하지 않았어요. 달리기만 해도 점수가 쌓이기 때문입니다.':A[0].n+'대가 같은 길을 골랐습니다. 굵은 실선이 가장 많은 로봇이 고른 길, 점선은 다른 로봇들의 길이에요.'+(ok<40?' '+(40-ok)+'대는 길을 잃었어요.':''),ok===40?'ok':'bad');
+  var t=0,pth=A[0].p; an3=setInterval(function(){ t+=.16; var i=Math.min(pth.length-1,Math.floor(t)),q=MG.cr(pth[i]),z=MG.cr(pth[Math.min(pth.length-1,i+1)]),f=t-Math.floor(t); if(i>=pth.length-1) f=0; v3.draw({tick:t*6,robots:[{x:q[0]+(z[0]-q[0])*f,y:q[1]+(z[1]-q[1])*f,c:A[0].ok?'#2563eb':'#dc2626',carry:true}]}); if(t>=pth.length-1||LAB.reduced) clearInterval(an3); },33); b.disabled=false; },40); };
+/* 시뮬레이션 4 */
+var v4=mk('m4C'),TB={},D4=null,t4=0,run4=false,last4=0,sp4=300,seed4=1,rows4=[];
+function tb(p){ return TB[p]||(TB[p]=MG.tables(P0({crowd:p}))); }
+LAB.bindRange('m4R',function(){D4=null;},function(v){return v+'대';}); LAB.bindRange('m4N',function(){D4=null;},function(v){return v+'건';}); LAB.bindRange('m4P',function(){D4=null;},function(v){return v?'−0.5':'0';});
+LAB.seg('m4S',function(v){sp4=+v;});
+function clock(t){ var m=Math.floor(t/60)+600; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+function prep(){ if(D4) return; var n=+$('m4R').value; D4=MG.day(tb(+$('m4P').value),n,MG.orders(+$('m4N').value,seed4++)); D4.R=n; D4.p=+$('m4P').value; D4.end=Math.max(MG.DAY,Math.max.apply(null,D4.trips.map(function(x){return x.back;}))); D4.ser=[]; for(var t=0;t<=D4.end;t+=300) D4.ser.push([10+t/3600,D4.trips.filter(function(x){return x.t0<=t&&x.back>t;}).length,D4.trips.filter(function(x){return x.o.t<=t&&x.t0>t;}).length]); D4.saved=false; t4=0; }
+function state(x,t){ return t<x.pick?'매장으로':t<x.done?'배달 중':t<x.done+MG.HAND?'전달':'돌아오는 중'; }
+function draw4(){ var R=D4?D4.R:+$('m4R').value,rb=[],h='',act={},done=0,wait=0,sum=0; if(D4) D4.trips.forEach(function(x){ if(x.t0<=t4&&x.back>t4) act[x.r]=x; if(x.done<=t4){done++;sum+=(x.done-x.o.t)/60;} if(x.o.t<=t4&&x.t0>t4) wait++; });
+  var pins=[]; for(var k=0;k<R;k++){ var x=act[k],c=MV.COL[k]; if(x){ var q=MV.at(x.log,t4); rb.push({x:q[0],y:q[1],c:c,carry:t4>=x.pick&&t4<x.done+MG.HAND}); var tgt=t4<x.pick?MG.shops[x.o.s]:t4<x.done+MG.HAND?MG.homes[x.o.h]:null; if(tgt) pins.push({i:tgt.i,c:c,t:String(k+1)}); } else rb.push({x:13.1+(k%2)*.75,y:15.4+Math.floor(k/2)*.75,c:c}); h+='<div style="border-left-color:'+c+'"><b>'+(k+1)+'호</b>'+(x?state(x,t4):'정거장 대기')+'</div>'; }
+  v4.draw({t:t4,tick:t4/20,busy:MG.isBusy(t4),robots:rb,pins:pins}); $('m4B').innerHTML=h; var an=Object.keys(act).length;
+  $('m4O').innerHTML=card('시각',clock(t4))+card('마친 배달',done+(D4?' / '+D4.n:''))+card('평균 배달 시간',done?nm(sum/done)+'분':'-')+card('일하는 로봇',an+' / '+R)+card('기다리는 주문',wait+'건',wait>3?'bad':'');
+  var ser=D4?D4.ser.filter(function(s){return 10+t4/3600>=s[0];}):[],mx=D4?Math.max(R,Math.max.apply(null,D4.ser.map(function(s){return s[2];})))+1:R+1,P=new LAB.Plot($('m4G'),{x0:10,x1:D4?Math.max(20,Math.ceil(10+D4.end/3600)):20,y0:0,y1:mx,ratio:.24,minH:170,maxH:230,gx:window.innerWidth<700?2:1,xfmt:function(z){return Math.round(z)+'시';},yfmt:function(z){return String(Math.round(z));},ylab:'대 · 건'}); P.clear(); if(ser.length>1){ P.line(ser.map(function(s){return [s[0],s[1]];}),'#2563eb',2.2); P.line(ser.map(function(s){return [s[0],s[2]];}),'#f08a24',2.2); } }
+function finish(){ run4=false; $('m4Go').textContent='새 하루 시작'; if(D4&&!D4.saved){ D4.saved=true; rows4.unshift('<tr><td>'+D4.R+'대</td><td>'+D4.n+'건</td><td>'+(D4.p?'−0.5':'0')+'</td><td>'+D4.ok+'건</td><td>'+nm(D4.total)+'분</td><td>'+nm(D4.crowd)+'곳</td></tr>'); $('m4T').innerHTML=rows4.slice(0,6).join(''); msg('m4M','하루가 끝났어요. 주문부터 전달까지 평균 '+nm(D4.total)+'분, 로봇들이 달린 거리는 모두 '+nm(D4.km)+'km입니다.'+(D4.late?' 40분을 넘긴 배달이 '+D4.late+'건 있어요.':''),D4.late>D4.n*.1?'bad':'ok'); } }
+function tick4(ts){ if(!run4) return; if(last4) t4+=Math.min(100,ts-last4)/1000*sp4; last4=ts; if(t4>=D4.end){ t4=D4.end; draw4(); finish(); return; } draw4(); requestAnimationFrame(tick4); }
+function start4(){ if(D4&&D4.saved) D4=null; prep(); run4=true; last4=0; $('m4Go').textContent='멈추기'; msg('m4M','파란 선은 일하는 로봇, 주황 선은 로봇을 기다리는 주문입니다.'); requestAnimationFrame(tick4); }
+$('m4Go').onclick=function(){ if(run4){ run4=false; this.textContent='이어서 보기'; return; } start4(); };
+$('m4L').onclick=function(){ if(D4&&D4.saved) D4=null; prep(); t4=Math.max(t4,5400); if(!run4) start4(); };
+$('m4E').onclick=function(){ if(D4&&D4.saved) D4=null; prep(); t4=D4.end; run4=false; draw4(); finish(); };
+draw4();
+/* 배달 한 건의 시간 */
+var ST=(function(){ var D=MG.day(tb(0),10,MG.orders(200,1).filter(function(o,i){return i%5===0;})),a=[0,0,0,0,0]; D.trips.forEach(function(x){ var s=x.log.filter(function(e){return e[1]===MG.shops[x.o.s].i;})[0][0]; a[0]+=s-x.t0; a[1]+=x.pick-s; a[2]+=x.done-x.pick; a[3]+=MG.HAND; a[4]+=x.back-x.done-MG.HAND; }); return a.map(function(z){return z/D.trips.length/60;}); })();
+DG.make('dgTrip',{alt:'정거장에서 매장, 조리 대기, 고객, 전달, 복귀까지의 시간 막대',ms:8000,h:function(w){return w<520?250:210;},draw:function(g,w,h,p){ var N=['매장으로','조리 기다림','고객에게','전달','정거장으로'],C=['#2563eb','#c9d1de','#f08a24','#15803d','#7c93c4'],tot=ST.reduce(function(a,b){return a+b;},0),x0=14,bw=w-28,t=p*tot,x=x0,ac=0,now=0,i; for(i=0;i<5;i++){ var l=bw*ST[i]/tot,f=Math.max(0,Math.min(1,(t-ac)/ST[i])); DG.box(g,x+1,70,l-2,42,'#f1f3f8',null,5); if(f>0) DG.box(g,x+1,70,Math.max(3,(l-2)*f),42,C[i],null,5); if(t>=ac&&t<ac+ST[i]+1e-9) now=i; x+=l; ac+=ST[i]; } DG.icon(g,'R',x0+bw*p-22,26,44); var col=w<520?2:5; for(i=0;i<5;i++){ var lx=x0+(i%col)*(bw/col),ly=136+Math.floor(i/col)*26; g.fillStyle=C[i]; g.fillRect(lx,ly-7,14,14); DG.text(g,N[i]+' '+ST[i].toFixed(1)+'분',lx+20,ly,{s:14,b:i===now}); } return p<1?'지금은 "'+N[now]+'" 구간이에요. 출발한 지 '+t.toFixed(1)+'분.':'평균 '+tot.toFixed(1)+'분에 한 바퀴를 돕니다. 달리는 시간만큼이나 기다리고 전하고 돌아오는 시간이 깁니다.'; }});
+['m3P','m3D','m4R','m4N','m4P'].forEach(function(i){ $(i).dispatchEvent(new Event('input')); });
+LAB.onResize(function(){ DG.redraw(); maps.forEach(function(v){v.fit();v.draw();}); draw4(); });
+</pagejs>

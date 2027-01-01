@@ -15,6 +15,9 @@ REFS = {
  'sutton2018reinforcement': ('book','Reinforcement Learning: An Introduction',[('Sutton','Richard S.'),('Barto','Andrew G.')],2018,'MIT Press'),
  'hadfieldmenell2019incomplete': (P,'Incomplete Contracting and AI Alignment',[('Hadfield-Menell','Dylan'),('Hadfield','Gillian K.')],2019,'AIES'),
  'krakovna2020specification': (A,'Specification gaming: the flip side of AI ingenuity',[('Krakovna','Victoria'),('Uesato','Jonathan')],2020,'DeepMind'),
+ 'sedaily2026magok': ('article-newspaper','도로 위 누비는 배달로봇, 마곡에선 일상…강서구, 상용화 물꼬',[('서울경제','')],2026,'서울경제'),
+ 'herald2026gangseo': ('article-newspaper','커피 배달부터 공원 순찰까지… 강서구, 로봇이 일상 되는 도시 만든다',[('헤럴드경제','')],2026,'헤럴드경제'),
+ 'osm2027magok': ('map','마곡나루역 일대 지도',[('OpenStreetMap contributors','')],2027,'OpenStreetMap (ODbL)'),
  'kolomeytsev2024robot': (A,'Robot Navigation with Entity-Based Collision Avoidance using Deep Reinforcement Learning',[('Kolomeytsev','Yury'),('Golembiovsky','Dmitry')],2024,'arXiv:2408.14183'),
 }
 
@@ -61,7 +64,7 @@ def page(slug, number, title, about, refs, items, edges, quizzes, sims, basis):
 C='lab:concept/'; M='lab:method/'; L='lab:limitation/'; AN='lab:analogy/'; CL='lab:claim/'; Q='lab:question/'; S='lab:simulation/'; Z='lab:quiz/'
 page('01_delivery_robot','1부','배달 로봇에게 먹이를 주는 법 — 지시하지 않고 가르치는 강화학습',
  ['lab:area/rl',T('reward'),T('q-learning'),T('exploration')],
- list(REFS),
+ [r for r in REFS if r not in ('sedaily2026magok','herald2026gangseo','osm2027magok')],
  [(T('reward'),'Topic','보상','Reward','#lv2',1,'행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티.'),
   (T('q-learning'),'Topic','Q-러닝','Q-learning','#lv3',2,'자리와 행동마다 앞으로 받을 점수의 예상을 기록표에 적고 고쳐 가는 방법.'),
   (T('exploration'),'Topic','탐험과 활용','Exploration–exploitation','#lv4',2,'배운 대로 고르는 일과 가끔 다른 행동을 해 보는 일의 균형.'),
@@ -107,3 +110,28 @@ page('01_delivery_robot','1부','배달 로봇에게 먹이를 주는 법 — �
  [(Z+'rl1-q%d'%i,'%d단계 확인 퀴즈'%i,'#lv%d'%i,t) for i,t in enumerate([T('reward'),C+'state-action-reward',C+'rl-learning-rate',C+'epsilon-greedy',C+'penalty-threshold',C+'reward-hacking'],1)],
  [(S+'rl1-t%d'%i,n,a,t) for i,(n,a,t) in enumerate([('지시 로봇과 배우는 로봇','#lv1',C+'rule-instruction'),('내가 로봇이 되어 보기','#lv2',C+'state-action-reward'),('세 걸음 골목 손계산','#lv3',C+'value-propagation'),('배달 동네 학습 관찰판','#lv3',T('q-learning')),('새 길 탐험 실험','#lv4',C+'epsilon-greedy'),('웅덩이 페널티 조절기','#lv5',C+'penalty-threshold'),('가까워지면 먹이를 주는 동네','#lv6',C+'reward-hacking'),('인센티브 설계실','#duel',C+'incentive-design')],1)],
  ['watkins1992q','sutton2018reinforcement','randlov1998learning'])
+
+page('01b_magok_station','1부 실전편','마곡나루역 배달 로봇 시뮬레이션 — 점수표를 진짜 동네에 놓아 보기',
+ ['lab:area/rl',T('reward'),T('q-learning')],
+ ['sedaily2026magok','herald2026gangseo','osm2027magok','watkins1992q'],
+ [(T('q-learning'),'Topic','Q-러닝','Q-learning','#learn',2,'자리와 행동마다 앞으로 받을 점수의 예상을 기록표에 적고 고쳐 가는 방법.'),
+  (T('reward'),'Topic','보상','Reward','#pay',1,'행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티.'),
+  (C+'grid-map','Method','격자 지도','Grid map','#map',1,'실제 공간을 같은 크기의 자리로 나눈 지도.'),
+  (C+'random-start','Method','무작위 출발 연습','Random starts','#learn',2,'연습마다 출발 자리를 바꿔 여러 자리를 경험하게 하는 방법.'),
+  (C+'stochastic-reward','Concept','흔들리는 점수의 평균','Stochastic reward','#learn',2,'신호처럼 운에 따라 달라지는 점수를 평균 쪽으로 배우는 일.'),
+  (C+'path-planning','Method','경로 계산','Path planning','#learn',2,'지도와 비용을 모두 알 때 가장 좋은 길을 계산하는 방법.'),
+  (C+'congestion-penalty','Concept','혼잡 페널티','Congestion penalty','#pay',2,'붐비는 자리를 지날 때 다른 사람의 불편을 점수에 넣는 일.'),
+  (C+'reward-hacking','Concept','보상 해킹','Reward hacking','#pay',2,'점수는 많이 받지만 바란 일은 하지 않는 행동.'),
+  (C+'fleet-operation','Concept','여러 로봇의 운영','Fleet operation','#day',2,'로봇 수와 주문량, 몰리는 시간을 함께 보는 일.'),
+  (L+'assumed-values','Limitation','가정값으로 만든 모형','Assumed parameters','#sum',1,'신호 시간, 혼잡 위치, 조리 시간은 가정한 값이다.'),
+  (L+'table-per-goal','Limitation','도착지마다 기록표가 필요하다','One table per destination','#learn',2,'도착지가 많아지면 표로 적기 어렵다.'),
+  (AN+'congestion-toll','Analogy','도심 통행료 비유','Congestion toll analogy','#pay',1,'막히는 시간에 통행료를 받으면 일부가 돌아간다.'),
+  (CL+'magok-service','Claim','마곡광장 앞 정거장에 로봇 10대가 있고 하루 약 40건을 배달한다','Ten robots, about forty deliveries a day','#real',1,None,'rl','explained',['sedaily2026magok']),
+  (CL+'magok-map','Claim','도로와 건물의 배치는 공개 지도를 단순화했다','Layout simplified from open map','#map',1,None,'rl','explained',['osm2027magok']),
+  (Q+'how-many-robots','Question','로봇은 몇 대가 알맞을까','How many robots are enough','#day',2,None)],
+ [(C+'grid-map','prerequisiteOf',T('q-learning'),'#learn'),(C+'grid-map','hasLimitation',L+'assumed-values','#sum'),(C+'random-start','prerequisiteOf',T('q-learning'),'#learn'),(C+'stochastic-reward','prerequisiteOf',T('q-learning'),'#learn'),(C+'path-planning','contrastsWith',T('q-learning'),'#learn'),(T('q-learning'),'hasLimitation',L+'table-per-goal','#learn'),
+  (T('reward'),'prerequisiteOf',C+'congestion-penalty','#pay'),(C+'congestion-penalty','broader',T('reward'),'#pay'),(C+'congestion-penalty','prerequisiteOf',C+'reward-hacking','#pay'),(T('q-learning'),'prerequisiteOf',C+'fleet-operation','#day'),(AN+'congestion-toll','analogyOf',C+'congestion-penalty','#pay'),(C+'fleet-operation','raises',Q+'how-many-robots','#day'),
+  (CL+'magok-service','supports',C+'fleet-operation','#real'),(CL+'magok-map','supports',C+'grid-map','#map'),(T('q-learning'),'assertedIn','lab:work/watkins1992q','#learn'),(C+'fleet-operation','assertedIn','lab:work/herald2026gangseo','#real')],
+ [(Z+'rl1b-q1','1단계 확인 퀴즈','#map',C+'grid-map'),(Z+'rl1b-q3','3단계 확인 퀴즈','#pay',C+'congestion-penalty')],
+ [(S+'rl1b-s1','마곡나루역 일대 지도','#map',C+'grid-map'),(S+'rl1b-s2','마곡나루역에서 길 배우기','#learn',T('q-learning')),(S+'rl1b-s3','점수표 바꿔 보기','#pay',C+'congestion-penalty'),(S+'rl1b-s4','마곡나루역 운영판','#day',C+'fleet-operation')],
+ ['watkins1992q','sedaily2026magok'])

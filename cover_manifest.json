@@ -14,10 +14,16 @@
     "path": "01_delivery_robot.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "01b_magok_station.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": [
-   "kg/01_delivery_robot/kg.json"
+   "kg/01_delivery_robot/kg.json",
+   "kg/01b_magok_station/kg.json"
   ]
  },
  "i18n": {
@@ -25,7 +31,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 2
+   "ko": 3
   },
   "readme_langs": [
    "ko"
@@ -82,6 +88,30 @@
    "bytes": 102936,
    "received": "2027-01-01",
    "note": "코드로 그린 픽셀 거리와 표정 라이브러리 그림을 합성(_build/cover.py)"
+  },
+  {
+   "id": "cover_01b",
+   "role": "cover",
+   "path": "assets/img/cover_01b.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [
+    "moa",
+    "x1",
+    "x2"
+   ],
+   "status": "active",
+   "received": "2027-01-01",
+   "note": "픽셀 지도와 표정 라이브러리 그림을 합성(_build/cover.py)",
+   "bytes": 112524
   }
  ]
 }
