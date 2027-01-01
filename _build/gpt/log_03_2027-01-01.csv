@@ -1,0 +1,8 @@
+﻿번호,key,파일명,목록 크기,생성 크기,참고 이미지 순서,상태,검수 메모
+1,b3_1_today,b3_1_today.png,1536x1024,1672x941,refs/cast_doctor_haru.png | refs/ref_gate_sheet.png | refs/style_pixel.png,완료,
+2,b3_2_far,b3_2_far.png,1536x1024,1672x941,refs/cast_jupanbot_fruitfly.png | refs/ref_gate_sheet.png | refs/style_pixel.png,완료,
+3,b3_3_hero,b3_3_hero.png,1536x1024,1672x941,refs/cast_jupanbot_fruitfly.png | refs/ref_gate_sheet.png | refs/style_pixel.png,완료,
+4,b3_4_fog,b3_4_fog.png,1536x1024,1672x941,refs/cast_x1_x2_x3.png | refs/ref_gate_sheet.png | refs/style_pixel.png,검토 권장,안개에 가려진 컴퓨터 외에 상태 예시 컴퓨터 3대가 배경에 추가됨.
+5,b3_5_net,b3_5_net.png,1536x1024,1672x941,refs/cast_sia_moa_haru.png | refs/ref_gate_sheet.png | refs/style_pixel.png,검토 권장,"재생성본 채택. 핵심 서버 정상, 침입 진행 방향 표시. 소형 1대가 빨강으로도 표시됨."
+6,b3_6_design,b3_6_design.png,1536x1024,1672x941,refs/cast_jupanbot_fruitfly.png | refs/ref_gate_sheet.png | refs/style_pixel.png,완료,
+7,b3_7_outro,b3_7_outro.png,1536x1024,1672x941,refs/cast_jupanbot_haru_fruitfly.png | refs/ref_gate_sheet.png | refs/style_pixel.png,검토 권장,재생성본 채택. 모든 컴퓨터가 초록색이어야 하나 일부 주황·빨강 컴퓨터와 수면 표시 Z가 남아 검토 필요.
