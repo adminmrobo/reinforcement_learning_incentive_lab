@@ -14,6 +14,8 @@ with sync_playwright() as p:
             t.on('pageerror',lambda e:er.append(str(e))); t.on('console',lambda m: er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
             t.goto('file://'+R+'/'+f); t.wait_for_timeout(700)
             ck(f'{f} {w} 가로 넘침',t.evaluate('document.documentElement.scrollWidth')<=w,t.evaluate('document.documentElement.scrollWidth'))
+            t.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')"); t.wait_for_timeout(500)
+            ck(f'{f} {w} 장면 그림',t.evaluate("[...document.querySelectorAll('img[src^=assets]')].filter(i=>!i.naturalWidth).length")==0,t.evaluate("document.querySelectorAll('img[src^=assets]').length"))
             ck(f'{f} {w} 빈 그림',t.evaluate("[...document.images].filter(i=>!i.closest('.result')&&i.loading!=='lazy'&&!i.naturalWidth).length")==0)
             if S: t.screenshot(path=f'{S}/{f[:2]}_{w}_top.png')
             if f.startswith('01_'):

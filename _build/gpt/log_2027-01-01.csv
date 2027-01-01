@@ -1,0 +1,26 @@
+﻿번호,파일,페이지,구분,내용,상태,확인된 생성 횟수,참조 이미지 순서,요청 크기,실제 생성 크기,메모
+1,ref_robot_sheet.png,,설정 시트,배달 로봇 설정 시트,완료,1,refs/robot_sprite.png | refs/style_pixel.png,1536x1024,1774x887,프롬프트 및 참조 순서 유지
+2,ref_gate_sheet.png,,설정 시트,문지기 로봇 설정 시트,완료,1,out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1774x887,프롬프트 및 참조 순서 유지
+3,cover_index.png,index.html,차례 표지,표지: 거리에 놓인 금빛 먹이 동전을 따라가는 배달 로봇과 이를 지켜보는 연구실 식구들,완료,1,refs/cast_doctor_haru_fruitfly_jupanbot.png | refs/cast_sia_moa.png | refs/cast_x1_x2_x3.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+4,cover_01.png,01_delivery_robot.html,1부 표지,"표지: 가게에서 고객 집으로 가는 길의 물웅덩이 앞에서 멈춘 배달 로봇, 양옆의 두 팀과 가운데 심판 박사",완료,1,refs/cast_doctor_haru_fruitfly_jupanbot.png | refs/cast_sia_moa.png | refs/cast_x1_x2_x3.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+5,cover_01b.png,01b_magok_station.html,1부 실전편 표지,표지: 공원과 사무 건물이 있는 역 앞 광장에서 배달 로봇 여러 대가 저마다의 길로 출발하는 모습을 그린 상상화,완료,1,refs/cast_doctor_haru_fruitfly_jupanbot.png | out:ref_robot_sheet | refs/map_magok.png | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+6,cover_02.png,02,2부 표지,표지: 문 앞에 길게 줄을 선 손님 상자들 사이에서 이상한 하나를 찾아보는 문지기 로봇,완료,1,refs/cast_jupanbot_fruitfly.png | out:ref_gate_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+7,cover_03.png,03,3부 표지,"표지: 지켜보기, 막기, 고치기를 뜻하는 세 도구 앞에서 고민하는 문지기 로봇",완료,1,refs/cast_doctor_haru.png | out:ref_gate_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+8,cover_04.png,04,4부 표지,표지: 넓은 말판을 사이에 두고 마주 앉아 수를 읽는 문지기 로봇과 그림자 상대,완료,1,refs/cast_haru_x1_x2_x3.png | out:ref_gate_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+9,cover_05.png,05,5부 표지,표지: 문지기 로봇이 사람에게 승인을 구하며 작은 열쇠를 건네받는 모습,완료,1,refs/cast_doctor_fruitfly_jupanbot.png | out:ref_gate_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+10,b1_1_note.png,01_delivery_robot.html,1부 1단계,"공사장 앞에서 지시 쪽지를 든 채 멈춘 로봇과, 옆길로 돌아가는 다른 로봇",완료,1,refs/cast_doctor_haru.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+11,b1_2_step.png,01_delivery_robot.html,1부 2단계,네 갈래 길 한가운데에서 한 걸음을 고르는 로봇과 그 결과를 적는 시아와 모아,완료,1,refs/cast_sia_moa.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+12,b1_3_back.png,01_delivery_robot.html,1부 3단계,고객 집 앞에서 시작한 푸른 빛이 가게 쪽으로 점점 옅게 번진 길,완료,2,refs/cast_doctor_haru.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지; 재생성하여 방향 수정
+13,b1_4_explore.png,01_delivery_robot.html,1부 4단계,"늘 가던 먼 길로 줄지어 가는 로봇들과, 혼자 새 지름길을 발견한 로봇",완료,1,refs/cast_x1_x2_x3.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+14,b1_5_puddle.png,01_delivery_robot.html,1부 5단계,"작은 감점에는 웅덩이를 그냥 지나고, 큰 감점에는 돌아가는 로봇의 비교",완료,1,refs/cast_jupanbot_fruitfly.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+15,b1_6_circle.png,01_delivery_robot.html,1부 6단계,고객 집 문 앞에서 초인종은 누르지 않고 빙빙 돌며 동전만 모으는 로봇,완료,1,refs/cast_moa_fruitfly.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+16,b1_7_design.png,01_delivery_robot.html,1부 마지막 대결,큰 판에 금빛 동전과 붉은 표를 붙이며 점수표를 고치는 두 팀,완료,1,refs/cast_jupanbot_haru_fruitfly.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+17,b1_8_bike.png,01_delivery_robot.html,1부 실제 연구,목표 깃발은 멀리 있는데 출발점 둘레만 도는 자전거 로봇을 그린 상상화,완료,1,refs/cast_doctor_fruitfly_jupanbot.png | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+18,b1_9_outro.png,01_delivery_robot.html,1부 아웃트로,"물음표 표정의 주판봇과 어깨를 두드려 주는 초파리 연구원, 뒤에서 배달을 마친 로봇",완료,1,refs/cast_jupanbot_haru_fruitfly.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+19,bb_0_station.png,01b_magok_station.html,실전편 도입,역 앞 광장의 정거장에 나란히 서서 출발을 기다리는 배달 로봇들을 그린 상상화,완료,1,refs/cast_sia_moa.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지; 정거장 내 로봇 6대 중 1대 깃발이 부분적으로 가려짐
+20,bb_1_map.png,01b_magok_station.html,실전편 1단계,탁자 위의 동네 모형을 네모난 자리로 나누는 연구실 식구들,완료,1,refs/cast_doctor_haru_fruitfly_jupanbot.png | out:ref_robot_sheet | refs/map_magok.png | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+21,bb_2_learn.png,01b_magok_station.html,실전편 2단계,갈림길마다 옅은 발자국을 남기며 처음 온 동네를 헤매는 로봇,완료,1,refs/cast_x1_x2_x3.png | out:ref_robot_sheet | refs/map_magok.png | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+22,bb_3_crowd.png,01b_magok_station.html,실전편 3단계,점심시간 붐비는 역 앞을 피해 광장 옆 나무 길로 돌아가는 로봇,완료,1,refs/cast_jupanbot_fruitfly.png | out:ref_robot_sheet | refs/map_magok.png | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+23,bb_4_fleet.png,01b_magok_station.html,실전편 4단계,주문을 받고 떠나는 로봇과 정거장에서 쉬고 있는 로봇들,완료,1,refs/cast_jupanbot_haru_fruitfly.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+24,bb_5_check.png,01b_magok_station.html,실전편 AI 판단 코너,"초시계를 들고 뽐내는 주판봇과, 사람들 앞에서 멈춰 기다리는 실제 로봇을 가리키는 초파리",완료,1,refs/cast_doctor_fruitfly_jupanbot.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지
+25,bb_6_outro.png,01b_magok_station.html,실전편 아웃트로,"저녁 무렵 정거장으로 돌아오는 로봇에게 길을 내어 주는 시아, 모아와 하루",완료,1,refs/cast_sia_moa_haru.png | out:ref_robot_sheet | refs/style_pixel.png,1536x1024,1672x941,프롬프트 및 참조 순서 유지

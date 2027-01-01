@@ -56,14 +56,16 @@
     "jupanbot"
    ],
    "characters_extra": [
+    "sia",
     "moa",
+    "x1",
     "x2",
     "x3"
    ],
    "status": "active",
-   "bytes": 107412,
+   "bytes": 202004,
    "received": "2027-01-01",
-   "note": "코드로 그린 픽셀 거리와 표정 라이브러리 그림을 합성(_build/cover.py)"
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl)"
   },
   {
    "id": "cover_01",
@@ -81,13 +83,15 @@
    ],
    "characters_extra": [
     "sia",
+    "moa",
     "x1",
-    "x2"
+    "x2",
+    "x3"
    ],
    "status": "active",
-   "bytes": 102936,
+   "bytes": 224426,
    "received": "2027-01-01",
-   "note": "코드로 그린 픽셀 거리와 표정 라이브러리 그림을 합성(_build/cover.py)"
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl)"
   },
   {
    "id": "cover_01b",
@@ -103,15 +107,87 @@
     "fly",
     "jupanbot"
    ],
-   "characters_extra": [
-    "moa",
-    "x1",
-    "x2"
-   ],
+   "characters_extra": [],
    "status": "active",
+   "bytes": 216404,
    "received": "2027-01-01",
-   "note": "픽셀 지도와 표정 라이브러리 그림을 합성(_build/cover.py)",
-   "bytes": 112524
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl)"
+  },
+  {
+   "id": "cover_02",
+   "role": "cover",
+   "path": "assets/img/cover_02.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [],
+   "status": "reserved",
+   "bytes": 218794,
+   "received": "2027-01-01",
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl) · 준비 중인 편의 표지, 차례의 작은 그림으로만 사용"
+  },
+  {
+   "id": "cover_03",
+   "role": "cover",
+   "path": "assets/img/cover_03.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst"
+   ],
+   "characters_extra": [],
+   "status": "reserved",
+   "bytes": 195054,
+   "received": "2027-01-01",
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl) · 준비 중인 편의 표지, 차례의 작은 그림으로만 사용"
+  },
+  {
+   "id": "cover_04",
+   "role": "cover",
+   "path": "assets/img/cover_04.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "asst"
+   ],
+   "characters_extra": [
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "status": "reserved",
+   "bytes": 217226,
+   "received": "2027-01-01",
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl) · 준비 중인 편의 표지, 차례의 작은 그림으로만 사용"
+  },
+  {
+   "id": "cover_05",
+   "role": "cover",
+   "path": "assets/img/cover_05.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [],
+   "status": "reserved",
+   "bytes": 202028,
+   "received": "2027-01-01",
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl) · 준비 중인 편의 표지, 차례의 작은 그림으로만 사용"
   }
  ]
 }

@@ -207,7 +207,7 @@ pre.cite,#export li,#export p,footer p{overflow-wrap:anywhere}
 .cover .cimg img{display:block;width:100%;height:auto;image-rendering:auto}
 .cover .ccap{position:absolute;left:0;right:0;top:5%;text-align:center;color:#1d2230;pointer-events:none}
 .cover .ccap span{display:block;font-size:clamp(12px,1.6vw,18px);font-weight:700;color:var(--user);letter-spacing:.06em}
-.cover .ccap b{display:block;font-size:clamp(18px,3.4vw,42px);line-height:1.25;margin-top:.2em;text-shadow:0 2px 0 #fff}
+.cover .ccap b{display:block;font-size:clamp(18px,3.4vw,42px);line-height:1.25;margin-top:.2em;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff,0 2px 0 #fff}
 @media (max-width:520px){.cover .ccap b{font-size:16px}.cover .ccap{top:3%}}
 
 /* 지식 색인을 흰 바탕에서 읽기 좋게 */
