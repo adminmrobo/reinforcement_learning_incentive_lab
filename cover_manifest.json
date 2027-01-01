@@ -21,6 +21,11 @@
     "export": true
    },
    {
+    "path": "01c_honey_box.html",
+    "kg": true,
+    "export": true
+   },
+   {
     "path": "02_gatekeeper.html",
     "kg": true,
     "export": true
@@ -49,6 +54,7 @@
   "files": [
    "kg/01_delivery_robot/kg.json",
    "kg/01b_magok_station/kg.json",
+   "kg/01c_honey_box/kg.json",
    "kg/02_gatekeeper/kg.json",
    "kg/03_response/kg.json",
    "kg/04_opponent/kg.json",
@@ -60,7 +66,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 8
+   "ko": 9
   },
   "readme_langs": [
    "ko"

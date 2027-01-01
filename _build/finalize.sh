@@ -5,7 +5,7 @@ cd "$(dirname "$0")"; R=..; O=/tmp/rlbuild; mkdir -p $O
 python3 gen_kg.py
 python3 build.py src/index.html $R/index.html
 python3 build.py src/practice.html $R/practice.html
-for o in 01:01_delivery_robot 01b:01b_magok_station 02:02_gatekeeper 03:03_response 04:04_opponent 05:05_deployment; do s=${o%%:*}; n=${o##*:}
+for o in 01:01_delivery_robot 01b:01b_magok_station 01c:01c_honey_box 02:02_gatekeeper 03:03_response 04:04_opponent 05:05_deployment; do s=${o%%:*}; n=${o##*:}
 python3 build.py src/$s.html $O/$n.html
 python3 "$RS/tools/retrofit.py" $O/$n.html --kg $R/kg/$n/kg.json --refs $R/kg/$n/refs.json --meta $R/kg/$n/meta.json --backbone "$RS/data/backbone_ai.json" -o $R/$n.html >/dev/null
 python3 "$RS/tools/check.py" $O/$n.html $R/$n.html --backbone "$RS/data/backbone_ai.json" --registry "$RS/data/KG_00_registry.json" --report $R/kg/$n/check_report.md | tail -5 || true

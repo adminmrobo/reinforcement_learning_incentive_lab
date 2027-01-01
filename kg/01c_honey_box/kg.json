@@ -1,0 +1,641 @@
+{
+ "version": "1.0",
+ "page": "01c_honey_box",
+ "nodes": [
+  {
+   "id": "lab:topic/reward",
+   "type": "Topic",
+   "label": {
+    "ko": "보상",
+    "en": "Reward"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#big",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티."
+   }
+  },
+  {
+   "id": "lab:topic/q-learning",
+   "type": "Topic",
+   "label": {
+    "ko": "Q-러닝",
+    "en": "Q-learning"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "자리와 행동마다 앞으로 받을 점수의 예상을 적고 고쳐 가는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/replication",
+   "type": "Method",
+   "label": {
+    "ko": "먼저 똑같이 해 보기",
+    "en": "Replication first"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "바꾸기 전의 결과를 맞춰 두어 달라진 몫을 가려내는 일."
+   }
+  },
+  {
+   "id": "lab:concept/early-exit",
+   "type": "Concept",
+   "label": {
+    "ko": "숨은 출구",
+    "en": "Early exit incentive"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "벌을 받고 빨리 끝내는 편이 이득이 되는 점수표의 허점."
+   }
+  },
+  {
+   "id": "lab:concept/straight-distance-trap",
+   "type": "Concept",
+   "label": {
+    "ko": "직선거리의 함정",
+    "en": "Straight-line distance trap"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "벽을 모르는 거리로 상을 주어 막다른 곳에 갇히는 일."
+   }
+  },
+  {
+   "id": "lab:concept/potential-shaping",
+   "type": "Method",
+   "label": {
+    "ko": "자리 값의 차이로 주는 상",
+    "en": "Potential-based shaping"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv3",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "앞뒤 자리 값의 차이로 상을 주어 가장 좋은 길을 바꾸지 않는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/learning-failure",
+   "type": "Concept",
+   "label": {
+    "ko": "배우기의 실패",
+    "en": "Exploration failure"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "점수표는 맞는데 더 나은 곳을 찾지 못한 상태."
+   }
+  },
+  {
+   "id": "lab:concept/optimistic-start",
+   "type": "Method",
+   "label": {
+    "ko": "처음의 기대 높이기",
+    "en": "Optimistic initial values"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "안 가 본 길에 높은 점수를 적어 두어 둘러보게 하는 방법."
+   }
+  },
+  {
+   "id": "lab:limitation/true-distance-unknown",
+   "type": "Limitation",
+   "label": {
+    "ko": "실제 거리를 미리 알기 어렵다",
+    "en": "True distance is rarely known"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "길을 다 알아야 잴 수 있는 거리라 현실에서는 일부만 쓸 수 있다."
+   }
+  },
+  {
+   "id": "lab:analogy/river-shop",
+   "type": "Analogy",
+   "label": {
+    "ko": "강 건너 가게 비유",
+    "en": "Shop across the river analogy"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "직선으로 가깝다고 갈 수 있는 것은 아니다."
+   }
+  },
+  {
+   "id": "lab:claim/shaping-invariance",
+   "type": "Claim",
+   "label": {
+    "ko": "자리 값의 차이로 주는 상은 가장 좋은 행동을 바꾸지 않는다",
+    "en": "Potential-based shaping preserves the optimal policy"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv3",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "ng1999policy",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/honey-world",
+   "type": "Claim",
+   "label": {
+    "ko": "꿀 상자에서 표 방식 Q-러닝은 18걸음 길을 배운다",
+    "en": "Tabular Q-learning learns the 18-step path"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "ahn2026honey",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1c-t1",
+   "type": "Simulation",
+   "label": {
+    "ko": "꿀 상자 들여다보기",
+    "en": "꿀 상자 들여다보기"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1c-t2",
+   "type": "Simulation",
+   "label": {
+    "ko": "재촉의 크기",
+    "en": "재촉의 크기"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1c-t3",
+   "type": "Simulation",
+   "label": {
+    "ko": "칭찬하는 세 가지 방법",
+    "en": "칭찬하는 세 가지 방법"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl1c-t4",
+   "type": "Simulation",
+   "label": {
+    "ko": "작은 꿀과 처음의 기대",
+    "en": "작은 꿀과 처음의 기대"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1c-q1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "2단계 확인 퀴즈",
+    "en": "2단계 확인 퀴즈"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1c-q2",
+   "type": "QuizItem",
+   "label": {
+    "ko": "3단계 확인 퀴즈",
+    "en": "3단계 확인 퀴즈"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl1c-q3",
+   "type": "QuizItem",
+   "label": {
+    "ko": "4단계 확인 퀴즈",
+    "en": "4단계 확인 퀴즈"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/watkins1992q",
+   "type": "Work",
+   "label": {
+    "ko": "Watkins 외 (1992) Machine Learning",
+    "en": "Q-learning"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/ng1999policy",
+   "type": "Work",
+   "label": {
+    "ko": "Ng 외 (1999) ICML",
+    "en": "Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/sutton2018reinforcement",
+   "type": "Work",
+   "label": {
+    "ko": "Sutton 외 (2018) MIT Press",
+    "en": "Reinforcement Learning: An Introduction"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/ahn2026honey",
+   "type": "Work",
+   "label": {
+    "ko": "안 (2026) haru_3d_reinforcement_learning_01_lab",
+    "en": "하루의 실험실 EP.10: 정답 대신 꿀 한 방울 — 강화학습 다섯 장면"
+   },
+   "page": "01c_honey_box",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1c-t1",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/early-exit",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1c-t2",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/straight-distance-trap",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1c-t3",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/learning-failure",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl1c-t4",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1c-q1",
+   "p": "lab:assesses",
+   "o": "lab:concept/early-exit",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1c-q2",
+   "p": "lab:assesses",
+   "o": "lab:concept/straight-distance-trap",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl1c-q3",
+   "p": "lab:assesses",
+   "o": "lab:concept/learning-failure",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/shaping-invariance",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ng1999policy",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/honey-world",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahn2026honey",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/replication",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/early-exit",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/early-exit",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/straight-distance-trap",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/straight-distance-trap",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/potential-shaping",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/potential-shaping",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/true-distance-unknown",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/potential-shaping",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/learning-failure",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/learning-failure",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/optimistic-start",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/early-exit",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/learning-failure",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/river-shop",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/straight-distance-trap",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/shaping-invariance",
+   "p": "lab:supports",
+   "o": "lab:concept/potential-shaping",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/honey-world",
+   "p": "lab:supports",
+   "o": "lab:topic/q-learning",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:assertedIn",
+   "o": "lab:work/watkins1992q",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/optimistic-start",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sutton2018reinforcement",
+   "anchor": "#lv4",
+   "confidence": "high"
+  }
+ ]
+}

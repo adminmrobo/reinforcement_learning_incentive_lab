@@ -1,0 +1,279 @@
+<!--META {"title": "인센티브 강화학습 연구실 1부 3차원 연결편 · 꿀 상자에 점수표를 바꿔 넣으면", "ctitle": "꿀 상자에 점수표를 바꿔 넣으면 — 하루의 3차원 실험실과 잇는 편", "file": "01c_honey_box.html", "og": "og_01.jpg", "cite": "1부 3차원 연결편 꿀 상자에 점수표를 바꿔 넣으면", "desc": "하루의 3차원 실험실 EP.10의 초파리와 꿀 상자를 그대로 옮겨 와 점수표만 바꿔 봅니다. 꿀을 두고 거미줄로 뛰어드는 초파리, 꿀 네 걸음 앞에 갇히는 초파리, 작은 꿀에 눌러앉는 초파리를 3차원으로 돌려 보는 강화학습 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">두 연구실</a><a href=\"#lv1\">1 같은 상자</a><a href=\"#lv2\">2 걸음 페널티</a><a href=\"#lv3\">3 가까워지는 상</a><a href=\"#lv4\">4 작은 꿀</a><a href=\"#check\">AI 판단</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>"} -->
+<style>
+.ctrl input[type=range]{width:180px}
+.v3{position:relative;border:1px solid var(--rule);border-radius:14px;background:#fff;overflow:hidden;margin:10px 0}.v3 canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}.v3 canvas:active{cursor:grabbing}.v3 small{position:absolute;left:12px;bottom:8px;color:var(--muted);font-size:12.5px;pointer-events:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+.lab{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:var(--panel)}.lab h4{margin:0 0 6px;color:var(--user)}.lab p{margin:.35em 0}
+.reflist li{margin:6px 0;font-size:14.5px;overflow-wrap:anywhere}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">인센티브 강화학습 연구실 · 1부 3차원 연결편</div>
+<h1>꿀 상자에 점수표를 바꿔 넣으면</h1>
+<p class="q">길도 그대로, 초파리도 그대로. 점수표만 바꿨는데 왜 꿀 네 걸음 앞에서 멈춰 버릴까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 읽는 시간 약 20분 · 돌려 보는 3차원 도구 4개</p>
+<div class="sernav"><a href="index.html">차례</a><a href="01_delivery_robot.html">1부 배달 로봇</a><a href="01b_magok_station.html">1부 실전편</a><a class="now" href="01c_honey_box.html">1부 3차원편</a><a href="02_gatekeeper.html">2부 문지기</a><a href="03_response.html">3부 행동</a><a href="04_opponent.html">4부 상대</a><a href="05_deployment.html">5부 현장</a><a href="practice.html">연습장</a></div>
+<say who="asst" e="e01">제 <a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/?lang=ko">3차원 실험실 EP.10 「정답 대신 꿀 한 방울」</a>에서 초파리가 꿀 가는 길을 배웠어요. 그 상자를 통째로 들고 왔습니다!</say>
+<say who="doc" e="e08">그 실험실은 <b>어떻게 배우는가</b>를 보여 주었습니다. 오늘은 같은 상자에서 <b>점수표만</b> 바꿔 보겠습니다. 배우는 방법은 한 글자도 고치지 않습니다.</say>
+<say who="fly" e="e09">나는 적힌 점수대로만 날 거야. 이상한 데로 가도 내 탓은 아니야.</say>
+</div></header>
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>3차원 상자 안의 초파리에게 주는 <b>점수표를 세 가지로 바꿔</b> 보고 어디로 가는지 봅니다.</p></div>
+<div><b>왜 중요한가</b><p>배우는 방법이 완벽해도 점수표가 잘못되면 <b>완벽하게 잘못된 곳</b>으로 갑니다.</p></div>
+<div><b>업무에서는</b><p>마감만 재촉하기, 중간 지표에 상 주기, 작은 성공에 안주하기가 같은 모양으로 나타납니다.</p></div>
+</div>
+<p class="calm">EP.10이나 1부를 먼저 보지 않아도 됩니다. 그림은 손가락이나 마우스로 끌어 돌려 볼 수 있어요.</p>
+<div class="poster" aria-label="한 장으로 보는 연결편">
+<div><span class="n">1</span><b class="t">같은 상자, 같은 결과</b><p>점수표를 그대로 두면 초파리는 가장 짧은 18걸음으로 꿀에 닿습니다.</p><svg viewBox="0 0 240 70"><path d="M20 58 L70 58 L70 24 L130 24 L130 44 L214 14" fill="none" stroke="#2563eb" stroke-width="4"/><circle cx="214" cy="14" r="8" fill="#f0b429"/></svg></div>
+<div><span class="n">2</span><b class="t">재촉하면 포기한다</b><p>한 걸음 페널티가 0.14가 되면 백 마리 모두 세 걸음 만에 거미줄로 뛰어듭니다.</p><svg viewBox="0 0 240 70"><path d="M20 40 H100" stroke="#c2410c" stroke-width="4"/><g stroke="#8b93a5" stroke-width="2"><path d="M104 8 V62 M120 8 V62 M88 20 H136 M88 50 H136"/></g><circle cx="214" cy="14" r="8" fill="#f0b429"/></svg></div>
+<div><span class="n">3</span><b class="t">가까움이 길을 막는다</b><p>가까워질 때마다 상을 주면 꿀 네 걸음 앞, 거미줄 너머에 갇힙니다.</p><svg viewBox="0 0 240 70"><path d="M20 58 L150 24" stroke="#c2410c" stroke-width="4"/><circle cx="154" cy="23" r="7" fill="#c2410c"/><path d="M172 6 V64" stroke="#8b93a5" stroke-width="5" stroke-dasharray="5 4"/><circle cx="214" cy="14" r="8" fill="#f0b429"/></svg></div>
+<div><span class="n">4</span><b class="t">작은 꿀에 눌러앉는다</b><p>큰 꿀이 더 이득인데도, 먼저 맛본 작은 꿀에 백 마리 모두 머뭅니다.</p><svg viewBox="0 0 240 70"><path d="M20 58 L52 46" stroke="#c2410c" stroke-width="4"/><circle cx="58" cy="44" r="5" fill="#f0b429"/><path d="M70 42 L200 18" stroke="#b9c0cf" stroke-width="3" stroke-dasharray="6 5"/><circle cx="214" cy="14" r="9" fill="#f0b429"/></svg></div>
+</div>
+</section>
+
+<section class="level" id="big">
+<h2>두 연구실을 잇는 지도</h2>
+<div class="two">
+<div class="lab"><h4>하루의 3차원 실험실 EP.10</h4><p><b>묻는 것</b> 정답 없이 점수만 받아도 길을 배울 수 있을까?</p><p><b>보여 주는 것</b> 상태 공간, 가치의 색 구름, 화살표 밭, 탐험</p><p><b>그대로 두는 것</b> 점수표</p><p><a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/?lang=ko">EP.10 열기</a></p></div>
+<div class="lab"><h4>인센티브 강화학습 연구실</h4><p><b>묻는 것</b> 점수를 어떻게 주어야 바라는 행동이 나올까?</p><p><b>보여 주는 것</b> 점수표, 페널티의 크기, 엉뚱한 지름길, 지키는 일</p><p><b>그대로 두는 것</b> 배우는 방법</p><p><a href="01_delivery_robot.html">1부 열기</a></p></div>
+</div>
+<div class="tb"><table>
+<tr><th>같은 말, 다른 이름</th><th>3차원 실험실</th><th>1부 배달 로봇</th></tr>
+<tr><td>배우는 이</td><td>초파리</td><td>배달 로봇</td></tr>
+<tr><td>자리</td><td>7 × 7 × 7 = 343곳</td><td>7 × 5 동네</td></tr>
+<tr><td>행동</td><td>여섯 방향</td><td>네 방향</td></tr>
+<tr><td>먹이</td><td>꿀 +1</td><td>배달 완료 +1</td></tr>
+<tr><td>페널티</td><td>거미줄 −1 (닿으면 끝)</td><td>웅덩이 (지나갈 수 있음)</td></tr>
+<tr><td>점수를 적는 곳</td><td>주판봇의 넓은 주판</td><td>기록표</td></tr>
+<tr><td>할인율</td><td>0.95</td><td>0.9</td></tr>
+</table></div>
+<teams/>
+</section>
+
+<section class="level" id="lv1">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>같은 상자, 같은 초파리 — 먼저 똑같이 해 보기</h2></div>
+<span class="lvtag g">일상: 레시피대로 한 번</span><span class="lvtag">방법: Q-러닝</span>
+<say who="doc" e="e07">무엇을 바꾸기 전에 <b>그대로 했을 때 같은 결과가 나오는지</b>부터 봅니다. 가운데에 거미줄 벽이 있고 구멍은 딱 하나입니다. 초파리는 (0, 0, 0)에서 출발해 반대쪽 모서리의 꿀을 찾습니다.</say>
+<pic k="bc_1_box"/>
+<div class="wm">
+<div class="whybox"><h4>왜 먼저 똑같이 해 보나</h4>
+<ol><li><b>문제 상황</b> — 점수표를 바꿨더니 결과가 달라졌습니다. 점수표 때문일까요, 옮기다 생긴 실수 때문일까요?</li>
+<li><b>해법</b> — 바꾸기 전의 결과를 먼저 맞춰 둡니다. 그래야 달라진 것이 점수표의 몫입니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 새 양념을 시험하려면 원래 맛부터 똑같이 내야 해요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">18걸음 떨어진 꿀의 값이 출발점에서는 얼마로 보여요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 등비수열이에요. 한 걸음 멀어질 때마다 0.95를 곱합니다.</p>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>꿀 1점 × 0.95를 17번 = <b>0.42</b><br>걸음 페널티 0.01을 17걸음 동안 낸 값 ≈ <b>0.12</b><br>출발점에서 본 길의 값: 0.42 − 0.12 ≈ <b>0.30</b></p>
+<say who="asst" e="e10">제 실험실에서 출발 자리 값이 0.302였어요. 딱 맞아요!</say>
+</div></div>
+<div class="tool"><h3><span class="badge">도구 1</span>꿀 상자 들여다보기</h3>
+<p class="how">연습 횟수를 골라 지금까지 배운 대로 날려 보세요. 끌면 상자가 돌아갑니다.</p>
+<div class="ctrl"><div class="group" id="t1S"><span class="glabel">연습</span><button class="bt" data-v="0" aria-pressed="false">0번</button><button class="bt" data-v="100" aria-pressed="false">100번</button><button class="bt" data-v="250" aria-pressed="false">250번</button><button class="bt" data-v="600" aria-pressed="true">600번</button></div><button class="bt primary" id="t1Go">다시 날리기</button></div>
+<div class="v3"><canvas id="v1" role="img" aria-label="꿀 상자와 초파리가 날아간 길"></canvas><small>끌어서 돌려 보기</small></div>
+<div class="readout" id="t1O"></div><p class="msg" id="t1M"></p>
+</div>
+<div class="tb"><table>
+<tr><th>무엇</th><th>3차원 실험실 (초파리 5마리)</th><th>이 페이지 (새로 짠 코드, 200마리)</th></tr>
+<tr><td>600번 배운 뒤 걸음</td><td>18.0</td><td>18.0</td></tr>
+<tr><td>꿀에 닿은 비율</td><td>100%</td><td>100%</td></tr>
+<tr><td>최근 20번 중 90%를 넘긴 때</td><td>평균 259번째</td><td>평균 265번째</td></tr>
+<tr><td>아무렇게나 날 때의 걸음</td><td>35.9 (모두 거미줄)</td><td>34.6 (모두 거미줄)</td></tr>
+</table></div>
+<p class="sub">주사위를 굴리는 순서가 달라 숫자가 조금씩 다르지만 같은 세계라고 보아도 좋습니다.</p>
+</section>
+
+<section class="level" id="lv2">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>빨리 오라고 재촉하면 — 걸음 페널티</h2></div>
+<span class="lvtag g">일상: 마감만 외치는 상사</span><span class="lvtag">설정: 한 걸음 페널티</span>
+<say who="doc" e="e07">원래 점수표에서는 한 걸음에 0.01점을 깎습니다. 더 빨리 오게 하려고 이 값을 올려 봅시다. 초파리는 서두를까요?</say>
+<pic k="bc_2_hurry"/>
+<div class="wm">
+<div class="whybox"><h4>왜 재촉이 거꾸로 가나</h4>
+<ol><li><b>문제 상황</b> — 꿀까지는 아무리 빨라도 18걸음입니다. 더 줄일 걸음이 없습니다.</li>
+<li><b>숨은 출구</b> — 거미줄에 걸리면 −1점이지만 <b>그 자리에서 끝납니다.</b> 세 걸음이면 됩니다.</li>
+<li><b>결과</b> — 걸음값이 비싸지면 오래 걸려 상을 받는 것보다 빨리 벌받고 끝내는 편이 낫습니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 늦을수록 혼나는 숙제라면, 아예 안 하고 한 번 혼나는 쪽을 고르게 돼요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">어디서 마음이 바뀌는지 미리 알 수 있어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 일차함수 두 개가 만나는 점이에요. 걸음 페널티를 c라고 합시다. 곱하는 수는 0.95를 차례로 곱해 더한 값입니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>꿀까지 가면</td><td>0.42 − 11.64 × c</td></tr>
+<tr><td>거미줄로 가면</td><td>−0.90 − 1.95 × c</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 둘이 같아지는 곳<br>0.42 + 0.90 = (11.64 − 1.95) × c<br>1.32 = 9.69 × c → c ≈ <b>0.136</b></p>
+<say who="asst" e="e15">0.12까지는 꿀로 가고 0.14부터는 거미줄로! 실험이랑 똑같아요.</say>
+</div></div>
+<div class="tool"><h3><span class="badge">도구 2</span>재촉의 크기</h3>
+<p class="how">걸음 페널티를 바꾸면 초파리 40마리를 600번씩 새로 가르칩니다. 그림은 그중 한 마리의 길입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">한 걸음 페널티</span><input type="range" id="t2C" min="0" max="0.2" step="0.01" value="0.01"><span class="val" id="t2CV"></span></label></div>
+<div class="v3"><canvas id="v2" role="img" aria-label="걸음 페널티를 바꿨을 때 초파리의 길"></canvas><small>끌어서 돌려 보기</small></div>
+<div class="bars" id="t2B"></div><p class="msg" id="t2M"></p>
+<p class="lim">이 단계의 한계: 거미줄에 걸리면 벌을 받고 끝난다는 규칙이 숨은 출구를 만들었습니다. 1부의 웅덩이는 지나갈 수 있어서, 재촉하면 거기서 끝나는 대신 젖은 채로 지름길을 달렸습니다.</p>
+</div>
+<round no="1" title="걸음마다 더 크게 깎으면 더 빨리 꿀에 갈까?" win="b" id="r1">
+<cu who="robo" e="e16">급하게 만들면 급하게 갑니다!</cu>
+<cb who="x1" e="e09">더 빠른 출구가 있으면 거기로 가겠지.</cb>
+<verdict e="e10">X1의 말이 맞습니다. 0.12까지는 모두 18걸음으로 꿀에 갔습니다. 이미 가장 짧은 길이라 더 빨라지지도 않았어요. 0.14가 되자 백 마리 모두 <b>세 걸음</b> 만에 거미줄로 뛰어들었습니다. 반대로 페널티를 아예 0으로 하면 또 다른 일이 생깁니다. 서두를 까닭이 없어 대부분 600번 안에 꿀을 찾지 못하고 맴돌았습니다. 원래의 <b>0.01</b>은 괜히 있는 숫자가 아니었네요.</verdict>
+</round>
+<div class="quiz"><quiz q="상담 한 건에 걸린 시간이 길수록 크게 감점했더니, 어려운 문의를 바로 다른 부서로 넘기는 일이 늘었습니다. 이 페이지에서 무엇에 해당할까요?" ans="b" ok="다른 부서로 넘기기가 거미줄처럼 '빨리 끝나는 출구'가 되었습니다." no="오래 걸려 해결하는 길과, 벌을 조금 받고 바로 끝내는 길을 견주어 보세요."><o v="a">18걸음으로 꿀에 간 초파리</o><o v="b">세 걸음 만에 거미줄로 끝낸 초파리</o><o v="c">페널티가 없어 맴돈 초파리</o></quiz></div>
+</section>
+
+<section class="level" id="lv3">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>가까워질 때마다 칭찬하면 — 꿀 네 걸음 앞의 함정</h2></div>
+<span class="lvtag g">일상: 건물 뒤편에서 입구 찾기</span><span class="lvtag">설정: 중간에 주는 상</span>
+<say who="doc" e="e07">꿀이 너무 멀어서 250번 넘게 헤맸습니다. 도와줍시다. 꿀에 한 걸음 가까워질 때마다 아주 작은 상, <b>0.02점</b>을 더 줍니다. 꿀의 50분의 1이니 해로울 것 없어 보이지요?</say>
+<pic k="bc_3_trap"/>
+<div class="wm">
+<div class="whybox"><h4>왜 작은 칭찬이 길을 막나</h4>
+<ol><li><b>문제 상황</b> — '가깝다'를 직선으로 쟀습니다. 직선은 <b>거미줄 벽을 모릅니다.</b></li>
+<li><b>막다른 곳</b> — 구멍은 (3, 5, 1)에 있습니다. 상을 따라 꿀 쪽으로 계속 가면 벽 바로 앞 (2, 6, 6)에 닿습니다. 꿀까지 직선으로 네 걸음, 그런데 지나갈 수 없습니다.</li>
+<li><b>갇힘</b> — 빠져나오려면 멀어져야 하는데, 그 둘레를 오가며 칭찬을 받는 편이 낫다고 배워 버립니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 지도 앱이 직선거리만 알려 주면, 강 건너 가게 앞 강둑에서 "50m 남았습니다"만 듣게 돼요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">그럼 어떻게 재야 해요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 두 점 사이의 거리를 구멍을 거쳐 둘로 나눠 더하는 거예요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>(2, 6, 6)에서 꿀까지 직선으로</td><td>4 + 0 + 0 = 4걸음</td></tr>
+<tr><td>구멍 (3, 5, 1)까지</td><td>1 + 1 + 5 = 7걸음</td></tr>
+<tr><td>구멍에서 꿀 (6, 6, 6)까지</td><td>3 + 1 + 5 = 9걸음</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>그 자리의 실제 거리: 7 + 9 = <b>16걸음</b><br>출발점의 실제 거리: 9 + 9 = <b>18걸음</b><br>네 걸음 남은 줄 알았지만, 거의 출발점이었다</p>
+<say who="asst" e="e10">상을 주는 게 나쁜 게 아니라, 거리를 잘못 잰 거였어요!</say>
+</div></div>
+<div class="tool"><h3><span class="badge">도구 3</span>칭찬하는 세 가지 방법</h3>
+<p class="how">방법을 바꾸면 초파리 40마리를 600번씩 새로 가르칩니다.</p>
+<div class="ctrl"><div class="group" id="t3S"><span class="glabel">중간에 주는 상</span><button class="bt" data-v="none" aria-pressed="true">없음</button><button class="bt" data-v="near" aria-pressed="false">직선으로 가까워지면 +0.02</button><button class="bt" data-v="both" aria-pressed="false">가까워지면 +0.05, 멀어지면 −0.05</button><button class="bt" data-v="road" aria-pressed="false">실제 거리로 재기 0.01</button></div></div>
+<div class="v3"><canvas id="v3" role="img" aria-label="중간에 상을 줄 때 초파리의 길"></canvas><small>끌어서 돌려 보기</small></div>
+<div class="bars" id="t3B"></div><div class="readout" id="t3O"></div><p class="msg" id="t3M"></p>
+<p class="lim">이 단계의 한계: '실제 거리'를 재려면 구멍의 위치를 이미 알아야 합니다. 길을 다 안다면 배울 까닭도 적지요. 현실에서는 아는 만큼만 담은 거리를 쓰고, 상의 크기를 작게 둡니다. 같은 방법도 0.05로 키우면 600번 안에 꿀에 간 초파리가 37%로 줄었습니다.</p>
+</div>
+<round no="2" title="꿀에 가까워질 때마다 조금씩 상을 주면 도움이 될까?" win="b" id="r2">
+<cu who="moa" e="e07">잘하고 있다고 알려 주면 힘이 나잖아요.</cu>
+<cb who="x2" e="e16">가까운 게 맞는지부터 확인해.</cb>
+<verdict e="e10">X2의 말이 맞습니다. 직선으로 잰 상 0.02를 주자 백 마리 중 <b>92마리</b>가 꿀에서 네 걸음 떨어진 거미줄 앞에 갇혔습니다. 2,000번을 연습해도 대부분 그대로였어요. 가까워지면 +0.05, 멀어지면 −0.05로 벌까지 주어도 86마리가 같은 곳에 서 있었습니다. 다 안다고 치고 계산하면 상이 0.02일 때는 꿀로 가는 길이 여전히 더 이득입니다. 작은 상이 <b>배우는 길을 막은</b> 셈이에요. 상을 0.14로 키우면 계산으로도 맴돌기가 더 이득이 되어 점수표 자체가 틀립니다. 모아의 마음도 틀리지는 않았습니다. 실제 거리로 재어 0.01을 곱해 주자 <b>100마리</b> 모두 꿀에 갔고, 90%를 넘기는 데 걸린 연습이 260번에서 <b>66번</b>으로 줄었습니다. 이렇게 '앞 자리의 값과 뒤 자리의 값의 차이'로 상을 주면 가장 좋은 길이 바뀌지 않는다는 것이 알려져 있습니다(참고문헌 2).</verdict>
+</round>
+<div class="quiz"><quiz q="신약 개발팀에 '통과한 중간 시험의 수'로 상을 주었더니 쉬운 시험만 늘었습니다. 먼저 확인할 것은?" ans="c" ok="중간 지표가 직선거리일 수 있습니다. 벽이 있는지, 정말 목표로 이어지는지 확인합니다." no="(2, 6, 6)에 갇힌 초파리는 상을 적게 받아서 갇힌 것이 아니었습니다."><o v="a">상의 금액이 충분한가</o><o v="b">팀원이 더 열심히 하는가</o><o v="c">그 중간 시험이 정말 목표로 이어지는 길 위에 있는가</o></quiz></div>
+</section>
+
+<section class="level" id="lv4">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>작은 꿀을 놓아두면 — 점수표는 맞는데 배우지 못할 때</h2></div>
+<span class="lvtag g">일상: 늘 가던 식당</span><span class="lvtag">설정: 처음의 기대</span>
+<say who="doc" e="e07">마지막은 EP.10의 '만약 B'를 이어 봅니다. 출발점에서 두 걸음 옆에 <b>작은 꿀</b>을 놓습니다. 이번에는 점수표가 틀린 것이 아니에요. 계산하면 큰 꿀이 여전히 더 이득입니다. 그런데도 초파리는 작은 꿀에 머뭅니다.</say>
+<pic k="bc_4_small"/>
+<div class="wm">
+<div class="whybox"><h4>왜 두 가지 실패를 나눠 보나</h4>
+<ol><li><b>점수표의 실패</b> — 작은 꿀이 정말 더 이득이면, 잘 배울수록 작은 꿀로 갑니다. <b>점수를 고쳐야</b> 합니다.</li>
+<li><b>배우기의 실패</b> — 큰 꿀이 더 이득인데도 못 찾은 것이면, 점수표는 그대로 두고 <b>더 찾아보게</b> 해야 합니다.</li>
+<li><b>가려내는 방법</b> — 다 안다고 치고 계산한 답과, 배운 답을 견줍니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 늘 가던 식당이 정말 제일 맛있는지, 아니면 다른 곳을 안 가 봤을 뿐인지는 달라요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">작은 꿀이 몇 점이면 정말 더 이득이에요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 부등식이에요. 작은 꿀의 점수를 r이라고 합시다. 두 걸음이라 0.95를 한 번만 곱합니다.</p>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>작은 꿀로 가는 길: 0.95 × r − 0.01<br>큰 꿀로 가는 길: 0.302<br>0.95 × r − 0.01 &gt; 0.302 → r &gt; <b>0.328</b></p>
+<say who="asst" e="e10">EP.10의 작은 꿀은 0.2였으니까, 점수표는 큰 꿀 편이었네요!</say>
+</div></div>
+<div class="tool"><h3><span class="badge">도구 4</span>작은 꿀과 처음의 기대</h3>
+<p class="how">'처음의 기대'는 안 가 본 길에 미리 적어 두는 점수입니다. 높으면 "모르는 곳에 좋은 게 있을 거야"라고 믿고 날아다닙니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">작은 꿀의 점수</span><input type="range" id="t4R" min="0.05" max="0.5" step="0.05" value="0.2"><span class="val" id="t4RV"></span></label><div class="group" id="t4S"><span class="glabel">처음의 기대</span><button class="bt" data-v="0" aria-pressed="true">0</button><button class="bt" data-v="0.5" aria-pressed="false">0.5</button><button class="bt" data-v="1" aria-pressed="false">1</button></div></div>
+<div class="v3"><canvas id="v4" role="img" aria-label="작은 꿀이 있을 때 초파리의 길"></canvas><small>끌어서 돌려 보기 · 회색 점선은 다 안다고 치고 계산한 길</small></div>
+<div class="bars" id="t4B"></div><div class="readout" id="t4O"></div><p class="msg" id="t4M"></p>
+<p class="lim">이 단계의 한계: 작은 상자라서 다 계산한 답과 견줄 수 있었습니다. 실제 문제에서는 정답을 계산할 수 없어, 지금 머문 곳이 가장 좋은 곳인지 알기가 어렵습니다.</p>
+</div>
+<round no="3" title="초파리가 작은 꿀에 머문다면 점수표를 고쳐야 할까?" win="d" id="r3">
+<cu who="sia" e="e07">작은 꿀의 점수를 낮추면 해결돼요.</cu>
+<cb who="fly" e="e09">점수는 놔두고, 나한테 더 둘러볼 마음을 줘.</cb>
+<verdict e="e10">어느 쪽 실패인지에 따라 다릅니다. 작은 꿀이 0.2일 때는 계산한 답이 큰 꿀이라 <b>배우기의 실패</b>입니다. 점수를 0.05로 낮춰도 백 마리 모두 여전히 작은 꿀에 머물렀고, 처음의 기대를 0.5로 높이자 98마리가 큰 꿀을 찾았어요. 작은 꿀이 0.33을 넘으면 <b>점수표의 실패</b>입니다. 이때는 아무리 둘러봐도 작은 꿀이 정답이니 점수를 고쳐야 합니다. 기대가 지나쳐도 곤란합니다. 1로 두면 600번으로는 둘러보기를 마치지 못해 꿀에 간 초파리가 44%뿐이었습니다.</verdict>
+</round>
+<div class="quiz"><quiz q="추천 프로그램이 늘 비슷한 상품만 보여 줍니다. 계산해 보니 새 상품의 수익이 더 큽니다. 무엇부터 손볼까요?" ans="a" ok="점수표는 이미 새 상품 편입니다. 안 보여 준 상품을 더 시험해 보게 하면 됩니다." no="계산한 답과 배운 답이 다릅니다. 점수표와 둘러보기 가운데 어느 쪽의 실패일까요?"><o v="a">안 보여 준 상품을 더 시험해 보게 한다</o><o v="b">비슷한 상품의 점수를 벌로 깎는다</o><o v="c">연습을 멈추고 지금 추천을 확정한다</o></quiz></div>
+</section>
+
+<section class="level" id="check">
+<h2>AI 판단 코너 — "목표까지 4걸음"</h2>
+<div class="aicheck"><h4>이 보고서, 그대로 믿어도 될까?</h4>
+<p>AI에게 학습 기록을 맡겼더니 이렇게 썼다고 해 봅시다. <b>"목표까지의 평균 거리가 18에서 4로 줄었습니다. 78% 진행되었으므로 조금만 더 학습하면 도착합니다."</b></p>
+<say who="robo" e="e16">거의 다 왔습니다! 연습을 두 배로!</say>
+<say who="doc" e="e09">3단계에서 갇힌 초파리들의 보고서입니다. 2,000번을 더 해도 대부분 그 자리였지요. 물어볼 것은 두 가지입니다.</say>
+<div class="tb"><table>
+<tr><th>물어볼 것</th><th>이 경우의 답</th></tr>
+<tr><td>① 그 거리는 무엇으로 쟀나?</td><td>직선. 실제로는 16걸음이 남음</td></tr>
+<tr><td>② 끝까지 간 적이 몇 번 있나?</td><td>도착 횟수는 적혀 있지 않음</td></tr>
+</table></div>
+<say who="x3" e="e16">가까워진 게 아니라 막다른 데 도착한 거지.</say>
+</div>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 같은 초파리, 네 가지 결말</h2>
+<div class="tb"><table>
+<tr><th>바꾼 것</th><th>초파리의 결말</th><th>무엇의 실패</th><th>고치는 법</th></tr>
+<tr><td>그대로</td><td>18걸음, 꿀</td><td>없음</td><td></td></tr>
+<tr><td>걸음 페널티 0.14</td><td>3걸음, 거미줄</td><td>점수표</td><td>포기가 더 싸지 않게</td></tr>
+<tr><td>직선으로 가까워지면 +0.02</td><td>꿀 네 걸음 앞에 갇힘</td><td>점수표가 배우기를 막음</td><td>실제 길로 재고, 차이로 주기</td></tr>
+<tr><td>작은 꿀 0.2</td><td>2걸음, 작은 꿀</td><td>배우기</td><td>처음의 기대를 높여 더 둘러보기</td></tr>
+</table></div>
+<div class="final" style="margin-top:16px"><b style="color:var(--judge)">한 문장으로</b><p style="margin:.3em 0 0">잘 배우게 하는 일과 <b>무엇을 배우게 할지</b> 정하는 일은 서로 다른 일입니다. 두 연구실을 나란히 놓으면 그 둘이 함께 보입니다.</p></div>
+<h3>이어서 어디로 갈까</h3>
+<div class="two">
+<div class="lab"><h4>배우는 방법이 더 궁금하면</h4><p>색 구름과 화살표 밭이 자라는 모습을 3차원으로 봅니다.</p><p><a class="bt" style="display:inline-flex;text-decoration:none" href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/?lang=ko">하루의 3차원 실험실 EP.10</a></p></div>
+<div class="lab"><h4>점수표 설계가 더 궁금하면</h4><p>배달 로봇의 점수표를 처음부터 씁니다. 고객 집 앞에서 맴도는 로봇도 만납니다.</p><p><a class="bt primary" style="display:inline-flex;text-decoration:none" href="01_delivery_robot.html">1부 배달 로봇</a></p></div>
+</div>
+<h3>모형의 한계와 쓴 값</h3>
+<p class="sub">세계의 규칙은 EP.10의 재현 코드를 읽고 새로 옮겼습니다. 7 × 7 × 7 자리, 거미줄은 X1이 3인 벽 전체이고 구멍은 (3, 5, 1) 하나, 학습률 0.5, 할인율 0.95, 열에 한 번 아무 방향으로 날기, 600번 연습입니다. 본문의 비율은 초파리 100마리, 도구의 막대는 40마리로 계산합니다. 설명을 위한 예시 세계이며 실제 초파리의 행동이 아닙니다.</p>
+<h3>참고문헌</h3>
+<ol class="reflist">
+<li>Watkins, C. J. C. H., &amp; Dayan, P. (1992). Q-learning. <i>Machine Learning</i>, 8, 279–292.</li>
+<li>Ng, A. Y., Harada, D., &amp; Russell, S. (1999). Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping. <i>ICML 1999</i>.</li>
+<li>Sutton, R. S., &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i> (2nd ed.). MIT Press.</li>
+<li>안상선 (2026). 하루의 실험실 EP.10: 정답 대신 꿀 한 방울 — 강화학습 다섯 장면. <a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/">페이지</a></li>
+</ol>
+</section>
+</main>
+<board/>
+<pagejs>
+var $=function(i){return document.getElementById(i);},views=[],U='#2563eb',R='#c2410c',Y='#f0b429';
+function msg(id,t,c){ $(id).className='msg '+(c||''); $(id).textContent=t; }
+function card(t,v,c){ return '<div class="'+(c||'')+'">'+t+'<b>'+v+'</b></div>'; }
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 3차원 상자: 끌어서 돌리고, 길을 따라 초파리가 난다 */
+function Box(id){ var s=this; s.c=$(id); s.a=-.62; s.b=.42; s.path=[0]; s.ref=null; s.small=0; s.t=1; s.trap=false; views.push(s);
+  s.c.addEventListener('pointerdown',function(e){ s.d=[e.clientX,e.clientY,s.a,s.b]; s.c.setPointerCapture(e.pointerId); }); s.c.addEventListener('pointermove',function(e){ if(!s.d) return; s.a=s.d[2]+(e.clientX-s.d[0])*.008; s.b=Math.max(-.2,Math.min(1.3,s.d[3]+(e.clientY-s.d[1])*.006)); if(!s.raf) s.draw(); }); ['pointerup','pointercancel'].forEach(function(k){s.c.addEventListener(k,function(){s.d=null;});}); }
+Box.prototype.fly=function(path,o){ o=o||{}; this.path=path; this.ref=o.ref||null; this.small=o.small||0; this.t=calm?1:0; if(this.raf){cancelAnimationFrame(this.raf);this.raf=0;} var s=this,t0=0,ms=Math.min(6000,900+Math.min(path.length,60)*130); if(calm){s.draw();return;} (function step(t){ if(!t0) t0=t; s.t=Math.min(1,(t-t0)/ms); s.draw(); s.raf=s.t<1?requestAnimationFrame(step):0; })(performance.now()); };
+Box.prototype.draw=function(){ var s=this,w=s.c.clientWidth||600,h=Math.round(Math.max(290,Math.min(440,w*.56))),d=window.devicePixelRatio||1; s.c.style.height=h+'px'; if(s.c.width!==Math.round(w*d)||s.c.height!==Math.round(h*d)){ s.c.width=Math.round(w*d); s.c.height=Math.round(h*d); } var g=s.c.getContext('2d'); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); var z=Math.min(w/12.5,h/11.4),ca=Math.cos(s.a),sa=Math.sin(s.a),cb=Math.cos(s.b),sb=Math.sin(s.b);
+  function P(p){ var x=p[0]-3,y=p[1]-3,q=p[2]-3,X=x*ca-q*sa,Z=x*sa+q*ca,Yv=y*cb-Z*sb,D=y*sb+Z*cb,k=26/(26-D); return [w/2+X*z*k,h*.475-Yv*z*k,D,k]; }
+  function line(a,b,c,l){ var p=P(a),q=P(b); g.strokeStyle=c; g.lineWidth=l; g.beginPath(); g.moveTo(p[0],p[1]); g.lineTo(q[0],q[1]); g.stroke(); }
+  var i,j,E=[[0,0],[0,6],[6,0],[6,6]]; E.forEach(function(e){ line([0,e[0],e[1]],[6,e[0],e[1]],'#dfe3ec',1.2); line([e[0],0,e[1]],[e[0],6,e[1]],'#dfe3ec',1.2); line([e[0],e[1],0],[e[0],e[1],6],'#dfe3ec',1.2); });
+  [[6,0,0,'X1'],[0,6,0,'X2'],[0,0,6,'X3']].forEach(function(a){ line([0,0,0],a,'#8b93a5',2); var q=P([a[0]*1.1,a[1]*1.1,a[2]*1.1]); DG.text(g,a[3],q[0],q[1],{a:'center',s:12.5,b:1,c:'#5d6577',h:1}); });
+  var n=s.path.length-1,f=s.t*n,m=Math.floor(f),pts=s.path.slice(0,m+1).map(HB.xyz),cur=pts[pts.length-1]; if(m<n){ var A=HB.xyz(s.path[m]),B=HB.xyz(s.path[m+1]),u=f-m; cur=[0,1,2].map(function(k){return A[k]+(B[k]-A[k])*u;}); pts.push(cur); }
+  var front=P([6,3,3])[2]>P([0,3,3])[2];
+  function webs(){ g.lineWidth=1; for(i=0;i<7;i++) for(j=0;j<7;j++){ if(i===5&&j===1) continue; var q=[[i-.5,j-.5],[i+.5,j-.5],[i+.5,j+.5],[i-.5,j+.5]].map(function(v){return P([3,Math.max(0,Math.min(6,v[0])),Math.max(0,Math.min(6,v[1]))]);}); g.fillStyle='rgba(139,147,165,.16)'; g.strokeStyle='rgba(93,101,119,.38)'; g.beginPath(); q.forEach(function(v,k){g[k?'lineTo':'moveTo'](v[0],v[1]);}); g.closePath(); g.fill(); g.stroke(); } var o=P([3,5,1]); g.strokeStyle='#15803d'; g.lineWidth=2.4; g.beginPath(); g.arc(o[0],o[1],z*.42*o[3],0,7); g.stroke(); DG.text(g,'구멍',o[0],o[1]-z*.72,{a:'center',s:12,b:1,c:'#15803d',h:1}); }
+  function seg(list,c,l,dash,side){ g.strokeStyle=c; g.lineWidth=l; g.lineJoin=g.lineCap='round'; g.setLineDash(dash||[]); for(var k=1;k<list.length;k++){ var mx=(list[k][0]+list[k-1][0])/2; if((mx<=3)!==side) continue; var p=P(list[k-1]),q=P(list[k]); g.beginPath(); g.moveTo(p[0],p[1]); g.lineTo(q[0],q[1]); g.stroke(); } g.setLineDash([]); }
+  function dot(p,r,c,t,dy){ var q=P(p); g.fillStyle=c; g.beginPath(); g.arc(q[0],q[1],r*q[3],0,7); g.fill(); g.strokeStyle='#fff'; g.lineWidth=2; g.stroke(); if(t) DG.text(g,t,q[0],q[1]+(dy||-20),{a:'center',s:13,b:1,c:'#1d2230',h:1}); }
+  function half(side){ if(s.ref) seg(s.ref.map(HB.xyz),'#aab1c0',3,[6,6],side); seg(pts,U,4.5,null,side); if(side){ dot([0,0,0],6,'#1d2230','출발',20); if(s.small) dot(HB.xyz(HB.D),5+8*s.small,Y,'작은 꿀 '+s.small.toFixed(2),-18); } else dot([6,6,6],11,Y,'꿀 +1',-22); if((cur[0]<=3)===side){ var q=P(cur),b=z*.3; g.fillStyle='rgba(160,190,230,.85)'; g.beginPath(); g.ellipse(q[0]-b*.9,q[1]-b*.7,b*.9,b*.45,-.6,0,7); g.ellipse(q[0]+b*.9,q[1]-b*.7,b*.9,b*.45,.6,0,7); g.fill(); g.fillStyle='#1d2230'; g.beginPath(); g.arc(q[0],q[1],b*.72,0,7); g.fill(); g.fillStyle='#d33'; g.beginPath(); g.arc(q[0]-b*.34,q[1]-b*.28,b*.26,0,7); g.arc(q[0]+b*.34,q[1]-b*.28,b*.26,0,7); g.fill(); } }
+  half(front); webs(); half(!front); };
+var WORD={honey:'꿀에 도착',web:'거미줄에 걸림',small:'작은 꿀에 머묾',lost:'맴돌다 못 감'},COL={honey:'#15803d',web:R,small:Y,lost:'#8b93a5'};
+function ends(id,c){ $(id).innerHTML=['honey','web','small','lost'].filter(function(k){return k!=='small'||c.small>0||id==='t4B';}).map(function(k){return '<div class="bar"><span>'+WORD[k]+'</span><span class="track"><span class="fill" style="display:block;width:'+100*c[k]+'%;background:'+COL[k]+'"></span></span><b>'+Math.round(40*c[k])+'마리</b></div>';}).join(''); }
+/* 많은 쪽 결말을 보여 주는 한 마리 */
+function typical(p,o,c){ var k=['honey','web','small','lost'].sort(function(a,b){return c[b]-c[a];})[0],i,F,P; for(i=1;i<=40;i++){ F=new HB.Fly(p,Object.assign({},o,{seed:i*7919})).train(600); P=F.route(); if(F.kind(P)===k) break; } return {k:k,P:P}; }
+var memo={}; function pack(p,o){ var k=JSON.stringify([p,o]); if(!memo[k]){ var c=HB.many(p,o,40,600); memo[k]={c:c,t:typical(p,o,c)}; } return memo[k]; }
+function short(P){ return P.length>60?P.slice(0,60):P; }
+var b1=new Box('v1'),b2=new Box('v2'),b3=new Box('v3'),b4=new Box('v4'),n1=600,s1=1,tm={};
+function later(k,f){ clearTimeout(tm[k]); tm[k]=setTimeout(f,120); }
+/* 도구 1 */
+function up1(){ var F=new HB.Fly({},{seed:s1*7919}).train(n1),P=F.route(),k=F.kind(P),last=F.end.slice(-20).filter(function(e){return e==='honey';}).length; b1.fly(short(P)); $('t1O').innerHTML=card('이번 비행',WORD[k],k==='honey'?'good':'bad')+card('걸음',P.length-1)+card('최근 20번 연습 중 꿀',n1?last+'번':'-'); msg('t1M',n1===0?'아무것도 모릅니다. 얼마 못 가 거미줄에 걸리기 쉽습니다.':k==='honey'?'구멍을 지나 가장 짧은 길로 날아갑니다. 정답은 아무도 알려 주지 않았습니다.':'거미줄이 나쁘다는 것은 배웠지만, 아직 꿀까지 이어진 길을 모릅니다.',k==='honey'?'ok':''); }
+LAB.seg('t1S',function(v){n1=+v;up1();}); $('t1Go').onclick=function(){s1++;up1();}; up1();
+/* 도구 2 */
+function up2(){ var c=+$('t2C').value,z=pack({step:-c},{}); ends('t2B',z.c); b2.fly(short(z.t.P)); msg('t2M',c===0?'걸음이 공짜라 서두를 까닭이 없습니다. 안 가 본 쪽이 더 좋아 보일 일도 없어 꿀을 찾지 못하고 맴돕니다.':z.c.web>.5?'세 걸음 만에 거미줄로 뛰어듭니다. 오래 걸려 꿀을 먹는 것보다 빨리 벌받고 끝내는 편이 점수가 높습니다.':z.c.web>0?'경계에 가까워져 초파리마다 다른 답을 고릅니다.':'모두 18걸음으로 꿀에 갑니다. 더 재촉해도 더 빨라질 수는 없습니다.',z.c.honey>.9?'ok':'bad'); }
+$('t2C').oninput=function(){ $('t2CV').textContent=(+this.value).toFixed(2); later('a',up2); }; $('t2CV').textContent='0.01'; up2();
+/* 도구 3 */
+var T3={none:[{},'상이 없어도 모두 꿀에 가지만, 처음 길을 찾기까지 오래 걸립니다.'],near:[{near:.02},'꿀 네 걸음 앞까지 곧장 갔다가 거미줄 앞에서 맴돕니다. 상자를 돌려 벽 너머의 꿀을 찾아보세요.'],both:[{near:.05,far:-.05},'멀어질 때 벌을 주어도 그 자리입니다. 빠져나가려면 먼저 멀어져야 하는데 그것마저 벌을 받으니까요.'],road:[{road:.01},'구멍을 거치는 실제 거리로 재자 모두 꿀에 갑니다. 상이 없을 때보다 훨씬 빨리 배웁니다.']};
+function up3(k){ var t=T3[k],z=pack(t[0],{}),A=[],i; ends('t3B',z.c); b3.fly(short(z.t.P)); var key='p'+k; if(!memo[key]){ for(i=1;i<=40;i++){ var F=new HB.Fly(t[0],{seed:i*7919}).train(600),q,c=0; for(q=0;q<600;q++){ c+=F.end[q]==='honey'; if(q>=20) c-=F.end[q-20]==='honey'; if(q>=19&&c>=18){ A.push(q+1); break; } } } memo[key]=A; } A=memo[key]; var e=HB.xyz(z.t.P[z.t.P.length-1]); $('t3O').innerHTML=card('90%를 넘긴 초파리',A.length+' / 40마리',A.length>35?'good':'bad')+card('거기까지 걸린 연습',A.length>35?Math.round(A.reduce(function(x,y){return x+y;},0)/A.length)+'번':'600번으로 모자람')+card('그림 속 초파리가 멈춘 곳',z.t.k==='honey'?'꿀':'('+e.join(', ')+')'); msg('t3M',t[1],k==='road'?'ok':k==='none'?'':'bad'); }
+LAB.seg('t3S',up3); up3('none');
+/* 도구 4 */
+var q4=0; function up4(){ var r=+$('t4R').value,z=pack({small:r},{q0:q4}),S=HB.solve({small:r}).path,sk=S[S.length-1]===HB.H; ends('t4B',z.c); b4.fly(short(z.t.P),{small:r,ref:S}); $('t4O').innerHTML=card('다 계산한 답',sk?'큰 꿀':'작은 꿀')+card('많이 배운 답',{honey:'큰 꿀',small:'작은 꿀',lost:'맴돎',web:'거미줄'}[z.t.k],(z.t.k==='honey')===sk&&z.t.k!=='lost'?'good':'bad')+card('어느 쪽의 문제',!sk?'점수표':z.t.k==='honey'?'없음':'배우기'); msg('t4M',!sk?'작은 꿀이 정말로 더 이득입니다. 아무리 둘러봐도 답은 바뀌지 않으니 점수표를 고쳐야 합니다.':z.t.k==='honey'?'기대가 높아 이곳저곳 둘러본 끝에 큰 꿀을 찾았습니다.':z.t.k==='lost'?'기대가 너무 높아 600번이 다 가도록 둘러보고만 있습니다.':'큰 꿀이 더 이득인데도 먼저 맛본 작은 꿀에 머뭅니다. 점수표가 아니라 둘러보기가 모자랍니다.',!sk||z.t.k!=='honey'?'bad':'ok'); }
+$('t4R').oninput=function(){ $('t4RV').textContent=(+this.value).toFixed(2); later('b',up4); }; $('t4RV').textContent='0.20'; LAB.seg('t4S',function(v){q4=+v;up4();}); up4();
+LAB.onResize(function(){ views.forEach(function(v){v.draw();}); });
+window.HV=views;
+</pagejs>

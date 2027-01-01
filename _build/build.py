@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SPR = json.load(open(os.path.join(HERE, 'sprites.json')))
 CSS = open(os.path.join(HERE, 'lab.css'), encoding='utf-8').read()
 JS = ''.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('lab.js','rl.js','town.js','diagrams.js'))
-EXTRA = {'01b.html': ('magok.js','magok_view.js'), 'index.html': ('maze.js',), '02.html': ('gate.js','gate_view.js'), '03.html': ('ops.js','ops_view.js'), '04.html': ('game.js','game_view.js'), '05.html': ('field.js','field_view.js'), 'practice.html': ('gate.js','ops.js','game.js','field.js')}   # 편마다 쓰는 엔진은 그 편에만 싣는다
+EXTRA = {'01c.html': ('honey.js',), '01b.html': ('magok.js','magok_view.js'), 'index.html': ('maze.js',), '02.html': ('gate.js','gate_view.js'), '03.html': ('ops.js','ops_view.js'), '04.html': ('game.js','game_view.js'), '05.html': ('field.js','field_view.js'), 'practice.html': ('gate.js','ops.js','game.js','field.js')}   # 편마다 쓰는 엔진은 그 편에만 싣는다
 extra_js = '\n'.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in EXTRA.get(os.path.basename(sys.argv[1]), ()))
 WHO = {
  'doc': ('박사', 'j', '심판'), 'asst': ('조수(하루)', 'u', 'USER팀'), 'robo': ('주판봇', 'u', 'USER팀 주장'),

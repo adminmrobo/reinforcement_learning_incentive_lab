@@ -9,7 +9,7 @@ def ck(n,c,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=sys.argv[1])
     for w in (1280,390):
-        for f in sys.argv[3].split(',') if len(sys.argv)>3 else ('index.html','01_delivery_robot.html','01b_magok_station.html','02_gatekeeper.html','03_response.html','04_opponent.html','05_deployment.html','practice.html'):
+        for f in sys.argv[3].split(',') if len(sys.argv)>3 else ('index.html','01_delivery_robot.html','01b_magok_station.html','01c_honey_box.html','02_gatekeeper.html','03_response.html','04_opponent.html','05_deployment.html','practice.html'):
             c=b.new_context(viewport={'width':w,'height':900}); c.route('**/*',lambda r: r.continue_() if r.request.url.startswith(('file','data','blob')) else r.abort()); t=c.new_page(); er=[]
             t.on('pageerror',lambda e:er.append(str(e))); t.on('console',lambda m: er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
             t.goto('file://'+R+'/'+f); t.wait_for_timeout(700)
@@ -136,6 +136,21 @@ with sync_playwright() as p:
                 ck('4부 퀴즈 5',t.locator('.fb.ok').count()==5); ck(f'{w} 4부 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
                 if S:
                     for i in ('three','lv1','lv2','lv3','lv4','lv5','duel','check','field'): t.locator('#'+i).screenshot(path=f'{S}/g_{i}_{w}.png')
+            if f.startswith('01c'):
+                tx=lambda i:t.inner_text('#'+i).replace('\n',' ').replace('\t',' '); cl=lambda s:t.click(s); lost=lambda i:int(tx(i).split('못 감 ')[1].split('마리')[0])
+                setv=lambda i,v:(t.evaluate(f"(()=>{{var e=document.getElementById('{i}');e.value={v};e.dispatchEvent(new Event('input'))}})()"),t.wait_for_timeout(2500))
+                ck('꿀 상자 18걸음','꿀에 도착' in tx('t1O') and '18' in tx('t1O'),tx('t1O')); ck('꿀 출발 값 0.302',t.evaluate('HB.solve({}).V[0].toFixed(3)')=='0.302')
+                for v,e in ((.12,'꿀에 도착 40마리'),(.14,'거미줄에 걸림 40마리')): setv('t2C',v); ck(f'재촉 {v}',e in tx('t2B'),tx('t2B'))
+                setv('t2C',0); ck('재촉 0',lost('t2B')>30,tx('t2B'))
+                cl('#t3S [data-v="near"]'); ck('직선 상에 갇힘',lost('t3B')>33,tx('t3B')+tx('t3O')); t.evaluate("HV.forEach(v=>{v.t=1;v.draw()})"); S and t.locator('#lv3').screenshot(path=f'{S}/c_lv3_{w}.png')
+                cl('#t3S [data-v="both"]'); ck('벌까지 주어도 갇힘',lost('t3B')>30,tx('t3B')+tx('t3O'))
+                cl('#t3S [data-v="road"]'); ck('실제 거리','꿀에 도착 40마리' in tx('t3B'),tx('t3O'))
+                ck('작은 꿀 0.2','머묾 40마리' in tx('t4B') and '배우기' in tx('t4O'),tx('t4B')); cl('#t4S [data-v="0.5"]'); ck('기대 0.5','없음' in tx('t4O'),tx('t4B')); setv('t4R',.4); ck('작은 꿀 0.4는 점수표','점수표' in tx('t4O'),tx('t4O')); setv('t4R',.2); cl('#t4S [data-v="0"]')
+                for r in t.locator('.round').all(): r.locator('[data-v="b"]').first.click()
+                for q in t.locator('.qitem').all(): q.locator(f'[data-v="{q.get_attribute("data-ans")}"]').click()
+                ck('연결편 퀴즈 3',t.locator('.fb.ok').count()==3); ck(f'{w} 연결편 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w); t.wait_for_timeout(7000)
+                if S:
+                    for i in ('three','big','lv1','lv2','lv4','check','sum'): t.locator('#'+i).screenshot(path=f'{S}/c_{i}_{w}.png')
             if f.startswith('05') or f.startswith('practice'):
                 tx=lambda i:t.inner_text('#'+i).replace('\n',' ').replace('\t',' '); cl=lambda s:t.click(s)
                 setv=lambda i,v:t.evaluate(f"(()=>{{var e=document.getElementById('{i}');e.value={v};e.dispatchEvent(new Event('input'))}})()")

@@ -17,7 +17,7 @@
 <h1>배달 로봇에게 먹이를 주는 법 — 지시하지 않고 가르치는 강화학습</h1>
 <p class="q">길을 한 번도 알려 주지 않았는데, 로봇은 어떻게 배달을 배울까? 먹이를 잘못 주면 무슨 일이 생길까?</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 읽는 시간 약 35분 · 실험 도구 8개 · 움직이는 도해 6개</p>
-<div class="sernav"><a href="index.html">차례</a><a class="now" href="01_delivery_robot.html">1부 배달 로봇</a><a href="01b_magok_station.html">1부 실전편 마곡나루역</a><a href="02_gatekeeper.html">2부 문지기</a><a href="03_response.html">3부 행동</a><a href="04_opponent.html">4부 상대</a><a href="05_deployment.html">5부 현장</a><a href="practice.html">연습장</a></div>
+<div class="sernav"><a href="index.html">차례</a><a class="now" href="01_delivery_robot.html">1부 배달 로봇</a><a href="01b_magok_station.html">1부 실전편 마곡나루역</a><a href="01c_honey_box.html">1부 3차원편</a><a href="02_gatekeeper.html">2부 문지기</a><a href="03_response.html">3부 행동</a><a href="04_opponent.html">4부 상대</a><a href="05_deployment.html">5부 현장</a><a href="practice.html">연습장</a></div>
 <say who="doc" e="e08">오늘 우리는 배달 로봇에게 길을 가르치지 않습니다. 대신 점수를 설계합니다. 잘한 일에는 먹이를, 피했으면 하는 일에는 페널티를 주고, 나머지는 로봇이 직접 다니며 알아냅니다.</say>
 <say who="robo" e="e16">먹이는 많이 줄수록 좋죠! 고객에게 다가갈 때마다 듬뿍 주면 금방 배웁니다!</say>
 <say who="fly" e="e09">그 로봇, 고객 집 앞까지 가서 정말 초인종을 누를까? 돌려 보자고.</say>
@@ -230,6 +230,7 @@
 <cb who="x2" e="e13">아니. 고객 바로 앞자리 하나만 0.5가 돼.</cb>
 <verdict e="e10">X2의 말이 맞습니다. 이 방법은 한 걸음 앞만 보고 고치기 때문에, 첫 배달 뒤에는 <b>고객 바로 앞자리 하나</b>만 값이 생겨요. 여러 걸음에 한꺼번에 나눠 주는 방법도 있지만(여러 걸음 학습), 기본 Q-러닝은 한 자리씩 거꾸로 전합니다.</verdict>
 </round>
+<p class="calm">같은 Q-러닝을 입체로 보고 싶다면: <a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/?lang=ko">하루의 3차원 실험실 EP.10</a>에서 초파리가 꿀 가는 길을 배웁니다. 그 상자에 이 시리즈의 점수표를 넣어 본 <a href="01c_honey_box.html">3차원 연결편</a>도 있어요.</p>
 <div class="quiz"><quiz q="옛 Q가 0.4, 새로 알게 된 값이 0.8, 학습률이 0.5라면 새 Q는?" ans="b" ok="0.4 + 0.5 × (0.8 − 0.4) = 0.6. 두 값의 한가운데예요." no="차이 0.4의 절반인 0.2를 옛 값에 더해 보세요."><o v="a">0.4</o><o v="b">0.6</o><o v="c">0.8</o></quiz></div>
 <details class="code"><summary>파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>target = r + 0.9 * Q[s2].max()</code> — 받은 점수에 다음 자리의 가장 높은 값을 0.9배 해서 더합니다.</p><p><code>Q[s, a] += 0.5 * (target - Q[s, a])</code> — 옛 값에서 새 값 쪽으로 절반만 옮깁니다.</p><p>고객에게 도착한 걸음은 다음이 없으므로 <code>target = r</code>입니다.</p></details>
 </section>
@@ -487,6 +488,7 @@
 <say who="asst" e="e01">긴 식도 "절반만 옮긴다"로 읽으니까 괜찮았어요!</say>
 <say who="doc" e="e08">다음 편에서는 배달 로봇 대신 <b>문지기</b>를 만납니다. 접속 1,000건 가운데 공격이 10건이라면, 전부 막는 문지기는 좋은 문지기일까요? 오늘 배운 점수표를 들고 2부에서 만나요.</say>
 <p><a class="bt primary" style="display:inline-flex;text-decoration:none;align-items:center" href="02_gatekeeper.html">2부 · 이상한 접속을 알아보는 문지기 열기</a></p>
+<p>3차원으로 보기: <a href="01c_honey_box.html">1부 3차원 연결편 · 꿀 상자에 점수표를 바꿔 넣으면</a> · <a href="https://adminmrobo.github.io/haru_3d_reinforcement_learning_01_lab/?lang=ko">하루의 3차원 실험실 EP.10 정답 대신 꿀 한 방울</a></p>
 <p>이어서 읽기: <a href="https://adminmrobo.github.io/machine_learning_class_lab/">머신러닝 기본서 「하루봇 3 · 판단 편」</a> 15주에서는 절벽이 있는 공장 바닥에서 Q-러닝과 SARSA를 견줍니다.</p>
 </section>
 </main>
