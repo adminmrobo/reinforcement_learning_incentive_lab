@@ -46,7 +46,7 @@
 
 ## 함께 보는 게임
 
-[AI로 풀어보는 게임 시리즈 ⑥ 미로 탈출](https://adminmrobo.github.io/ai_game_lab/maze/) — 1부의 Q-러닝을 벽 짚기, 지도 보고 찾기와 같은 미로에서 비교합니다. 차례·1부·실전 연습장에서 이어집니다.
+[AI로 풀어보는 게임 시리즈 ⑥ 미로 탈출](https://adminmrobo.github.io/ai_game_lab/maze/) — 1부의 Q-러닝을 벽 짚기, 지도 보고 찾기와 같은 미로에서 비교합니다. 차례·1부·실전 연습장에서 이어집니다. 입체로 보기: [조수 하루의 3차원 실험실 EP.10](https://ahnboat.xyz/#/haru3d/haru_3d_reinforcement_learning_01_lab).
 
 ## 1부 3차원 연결편에서 확인하는 것
 
