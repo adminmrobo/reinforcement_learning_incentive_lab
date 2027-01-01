@@ -24,12 +24,18 @@
     "path": "02_gatekeeper.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "03_response.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": [
    "kg/01_delivery_robot/kg.json",
    "kg/01b_magok_station/kg.json",
-   "kg/02_gatekeeper/kg.json"
+   "kg/02_gatekeeper/kg.json",
+   "kg/03_response/kg.json"
   ]
  },
  "i18n": {
@@ -37,7 +43,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 4
+   "ko": 5
   },
   "readme_langs": [
    "ko"
@@ -150,10 +156,10 @@
     "asst"
    ],
    "characters_extra": [],
-   "status": "reserved",
+   "status": "active",
    "bytes": 195054,
    "received": "2027-01-01",
-   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl) · 준비 중인 편의 표지, 차례의 작은 그림으로만 사용"
+   "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl)"
   },
   {
    "id": "cover_04",

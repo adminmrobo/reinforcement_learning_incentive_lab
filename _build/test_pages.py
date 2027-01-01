@@ -9,7 +9,7 @@ def ck(n,c,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=sys.argv[1])
     for w in (1280,390):
-        for f in sys.argv[3].split(',') if len(sys.argv)>3 else ('index.html','01_delivery_robot.html','01b_magok_station.html','02_gatekeeper.html'):
+        for f in sys.argv[3].split(',') if len(sys.argv)>3 else ('index.html','01_delivery_robot.html','01b_magok_station.html','02_gatekeeper.html','03_response.html'):
             c=b.new_context(viewport={'width':w,'height':900}); c.route('**/*',lambda r: r.continue_() if r.request.url.startswith(('file','data','blob')) else r.abort()); t=c.new_page(); er=[]
             t.on('pageerror',lambda e:er.append(str(e))); t.on('console',lambda m: er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
             t.goto('file://'+R+'/'+f); t.wait_for_timeout(700)
@@ -87,6 +87,29 @@ with sync_playwright() as p:
                 ck('점수판 2부',True,tx('board'))
                 for q in t.locator('.qitem').all(): q.locator(f'[data-v="{q.get_attribute("data-ans")}"]').click()
                 ck('2부 퀴즈 5',t.locator('.fb.ok').count()==5); ck(f'{w} 2부 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
+                if S:
+                    for i in ('three','lv1','lv2','lv3','lv4','lv5','duel','check','field'): t.locator('#'+i).screenshot(path=f'{S}/g_{i}_{w}.png')
+            if f.startswith('03'):
+                tx=lambda i:t.inner_text('#'+i).replace('\n',' ').replace('\t',' '); cl=lambda s:t.click(s)
+                setv=lambda i,v:t.evaluate(f"(()=>{{var e=document.getElementById('{i}');e.value={v};e.dispatchEvent(new Event('input'))}})()")
+                wait=lambda b:t.wait_for_function(f"!document.querySelector('{b}').disabled",timeout=90000)
+                for i in ('dgChain','dgLook','dgHero','dgBayes','dgSpread'): ck('도해 '+i,t.locator(f'#{i} canvas').count()==1 and len(t.inner_text(f'#{i} .dgcap'))>10)
+                cl('#lv1 [data-a="0"]'); cl('#lv1 [data-a="2"]'); cl('#t1F'); ck('3부 도구1 30일','30일이 끝났' in tx('t1S'),tx('t1O'))
+                ck('30일 평균 56.6·15.9',t.evaluate("[[0,0,1],[0,2,2]].map(function(pi){var t=0,r=RL.rng(4);for(var k=0;k<20000;k++){var s=0;for(var d=0;d<30;d++){t-=OP.pay(s,pi[s],OP.DEF)/20000;s=OP.next(s,pi[s],OP.DEF,r);}}return t.toFixed(1);}).join()")=='56.6,15.9')
+                for g,e in ((.5,'3.00'),(.6,'0.63'),(.95,'0.55')): setv('t2G',g); ck(f'도구2 {g}',e in tx('t2O'),tx('t2O'))
+                cl('#lv2 [data-d="10000"]'); wait('#lv2 [data-d="10000"]'); ck('0.95 만일 167명','167명' in tx('t2X'),tx('t2X')); setv('t2G',.5); cl('#lv2 [data-d="300"]'); wait('#lv2 [data-d="300"]'); ck('0.5 300일 200명','200명이' in tx('t2X'),tx('t2X'))
+                setv('t3A',1); ck('도구3 상 1 → 7.4%','7.4%' in tx('t3P'),tx('t3P')+tx('t3R')); setv('t3A',5); ck('점수판 −0.26','−0.26' in tx('t3R'),tx('t3R')); setv('t3A',0); setv('t3B',7); ck('복구마다 7','정상이면 복구' in tx('t3P') and '6.00' in tx('t3R')); setv('t3B',6); ck('복구마다 6은 지킴','정상이면 지켜보기' in tx('t3P'))
+                for v,e in (('1','2.49'),('2','1.10'),('3','0.96'),('4','0.92')): cl(f'#t4S [data-v="{v}"]'); cl('#t4Go'); wait('#t4Go'); ck('도구4 기억 '+v,e in tx('t4O'),tx('t4O'))
+                cl('#t4V')
+                for v,e in (('none','29.00'),('first','6.32'),('top','0.99')): cl(f'#t5S [data-v="{v}"]'); ck('도구5 '+v,e in tx('t5O'),tx('t5O'))
+                cl('#t5S [data-v="learn"]'); cl('#t5L [data-d="30000"]'); wait('#t5L [data-d="30000"]'); ck('도구5 배움',float(tx('t5O').split('하루 손해')[1].split()[0])<1.15,tx('t5O')); cl('#t5P'); t.wait_for_timeout(2600); cl('#t5P'); ck('하루씩','일째' in tx('t5M'),tx('t5M'))
+                ck('본문 표 배움 1.04·1.41',t.evaluate("[OP.NET,Object.assign({},OP.NET,{in:.2,sp:.6})].map(function(N){var l=0;for(var s=1;s<=10;s++)l+=OP.nrun(new OP.NLearner(.95,null,{seed:s,N:N}).train(30000).rule(),30000,5,N).loss/10;return l.toFixed(2);}).join()")=='1.04,1.41')
+                for i,e in ((0,'14.23'),(1,'0.99'),(2,'1.05')): t.locator('#t6P .bt').nth(i).click(); t.wait_for_timeout(200); wait('#t6Go'); ck(f'3부 도구6 {i}',e in tx('t6O'),tx('t6O'))
+                setv('t6b',1); setv('t6d',.3); cl('#t6Go'); t.wait_for_timeout(200); wait('#t6Go'); ck('3부 과제 3개',t.locator('.mission.done').count()==3,tx('t6O'))
+                for r in t.locator('.round').all(): r.locator('[data-v="b"]').first.click()
+                ck('점수판 3부',True,tx('board'))
+                for q in t.locator('.qitem').all(): q.locator(f'[data-v="{q.get_attribute("data-ans")}"]').click()
+                ck('3부 퀴즈 5',t.locator('.fb.ok').count()==5); ck(f'{w} 3부 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
                 if S:
                     for i in ('three','lv1','lv2','lv3','lv4','lv5','duel','check','field'): t.locator('#'+i).screenshot(path=f'{S}/g_{i}_{w}.png')
             ck(f'{f} {w} 콘솔 오류',not er,er[:3]); c.close()

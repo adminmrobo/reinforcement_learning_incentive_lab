@@ -1,0 +1,1184 @@
+{
+ "version": "1.0",
+ "page": "03_response",
+ "nodes": [
+  {
+   "id": "lab:topic/reward",
+   "type": "Topic",
+   "label": {
+    "ko": "보상",
+    "en": "Reward"
+   },
+   "page": "03_response",
+   "anchor": "#big",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티."
+   }
+  },
+  {
+   "id": "lab:topic/q-learning",
+   "type": "Topic",
+   "label": {
+    "ko": "Q-러닝",
+    "en": "Q-learning"
+   },
+   "page": "03_response",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "상태와 행동마다 앞으로 받을 점수의 예상을 기록표에 적고 고쳐 가는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/mdp",
+   "type": "Concept",
+   "label": {
+    "ko": "이어지는 결정(마르코프 결정 과정)",
+    "en": "Markov decision process"
+   },
+   "page": "03_response",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "상태, 행동, 점수, 다음 상태로 이어지는 결정 문제."
+   }
+  },
+  {
+   "id": "lab:concept/state-transition",
+   "type": "Concept",
+   "label": {
+    "ko": "다음 상태",
+    "en": "State transition"
+   },
+   "page": "03_response",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "오늘의 상태와 행동에 따라 내일의 상태가 정해지는 일."
+   }
+  },
+  {
+   "id": "lab:concept/myopic-policy",
+   "type": "Concept",
+   "label": {
+    "ko": "오늘만 보는 담당",
+    "en": "Myopic policy"
+   },
+   "page": "03_response",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "그날의 손해만 견주어 고르는 방식."
+   }
+  },
+  {
+   "id": "lab:concept/discount-factor",
+   "type": "Concept",
+   "label": {
+    "ko": "할인율",
+    "en": "Discount factor"
+   },
+   "page": "03_response",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "하루 뒤의 점수에 곱하는 0과 1 사이의 값."
+   }
+  },
+  {
+   "id": "lab:concept/value-iteration",
+   "type": "Method",
+   "label": {
+    "ko": "가치 반복",
+    "en": "Value iteration"
+   },
+   "page": "03_response",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "상태의 값을 더 바뀌지 않을 때까지 고쳐 정답을 계산하는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/reward-hacking",
+   "type": "Concept",
+   "label": {
+    "ko": "보상 해킹",
+    "en": "Reward hacking"
+   },
+   "page": "03_response",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "점수는 많이 받지만 바란 일은 하지 않는 행동."
+   }
+  },
+  {
+   "id": "lab:concept/hero-bonus",
+   "type": "Concept",
+   "label": {
+    "ko": "사고가 있어야 받는 상",
+    "en": "Perverse bonus"
+   },
+   "page": "03_response",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "큰 사고를 해결할 때만 받아서 사고를 기다리게 만드는 상."
+   }
+  },
+  {
+   "id": "lab:concept/partial-observability",
+   "type": "Concept",
+   "label": {
+    "ko": "가려진 상태",
+    "en": "Partial observability"
+   },
+   "page": "03_response",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "진짜 상태 대신 경보 같은 실마리만 보이는 상황."
+   }
+  },
+  {
+   "id": "lab:concept/history-state",
+   "type": "Method",
+   "label": {
+    "ko": "지난 기록을 상태로 쓰기",
+    "en": "History as state"
+   },
+   "page": "03_response",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "최근 며칠의 경보를 기록표의 줄로 쓰는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/network-state",
+   "type": "Concept",
+   "label": {
+    "ko": "연결망의 상태",
+    "en": "Joint network state"
+   },
+   "page": "03_response",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "여러 컴퓨터의 형편을 한꺼번에 본 상태."
+   }
+  },
+  {
+   "id": "lab:concept/incentive-design",
+   "type": "Concept",
+   "label": {
+    "ko": "인센티브 설계",
+    "en": "Incentive design"
+   },
+   "page": "03_response",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "바라는 행동이 이득이 되도록 점수표를 짜는 일."
+   }
+  },
+  {
+   "id": "lab:limitation/long-learning",
+   "type": "Limitation",
+   "label": {
+    "ko": "먼 날의 점수는 배우는 데 오래 걸린다",
+    "en": "Long horizons learn slowly"
+   },
+   "page": "03_response",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "10,000일을 겪고도 200명 중 167명만 답을 찾았다."
+   }
+  },
+  {
+   "id": "lab:limitation/table-explosion",
+   "type": "Limitation",
+   "label": {
+    "ko": "컴퓨터가 늘면 표로 적을 수 없다",
+    "en": "State space explosion"
+   },
+   "page": "03_response",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "스무 대면 상태가 백만 가지를 넘는다."
+   }
+  },
+  {
+   "id": "lab:limitation/fixed-attacker",
+   "type": "Limitation",
+   "label": {
+    "ko": "상대가 정해진 확률로만 움직인다",
+    "en": "Non-adaptive attacker"
+   },
+   "page": "03_response",
+   "anchor": "#sum",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "담당을 보고 꾀를 내는 상대는 다루지 않았다."
+   }
+  },
+  {
+   "id": "lab:analogy/dripping-tap",
+   "type": "Analogy",
+   "label": {
+    "ko": "물 새는 수도꼭지 비유",
+    "en": "Dripping tap analogy"
+   },
+   "page": "03_response",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "내버려 두면 어느 날 바닥이 젖는다."
+   }
+  },
+  {
+   "id": "lab:analogy/dentist",
+   "type": "Analogy",
+   "label": {
+    "ko": "치과 미루기 비유",
+    "en": "Dentist analogy"
+   },
+   "page": "03_response",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "멀리 보는 사람만 오늘 예약한다."
+   }
+  },
+  {
+   "id": "lab:analogy/rat-tail",
+   "type": "Analogy",
+   "label": {
+    "ko": "쥐꼬리 비유",
+    "en": "Rat tail bounty analogy"
+   },
+   "page": "03_response",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "쥐꼬리에 돈을 주면 쥐를 기르는 사람이 나온다."
+   }
+  },
+  {
+   "id": "lab:analogy/cough",
+   "type": "Analogy",
+   "label": {
+    "ko": "사흘 기침 비유",
+    "en": "Persistent cough analogy"
+   },
+   "page": "03_response",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "이어지는 신호가 한 번의 신호보다 강하다."
+   }
+  },
+  {
+   "id": "lab:claim/cage-actions",
+   "type": "Claim",
+   "label": {
+    "ko": "방어 연습장에서 복구 행동에는 감점이 붙는다",
+    "en": "Restore is penalised in CAGE"
+   },
+   "page": "03_response",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "kiely2023autonomous",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sparse-aligned",
+   "type": "Claim",
+   "label": {
+    "ko": "목표에 맞고 자주 받는 단순한 점수가 더 믿을 만했다",
+    "en": "Goal-aligned sparse rewards were more reliable"
+   },
+   "page": "03_response",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "bates2026beyond",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/pomdp-belief",
+   "type": "Claim",
+   "label": {
+    "ko": "실마리만 보일 때의 결정을 다루는 틀이 정리되었다",
+    "en": "Planning under partial observability"
+   },
+   "page": "03_response",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "kaelbling1998planning",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/generalization-drop",
+   "type": "Claim",
+   "label": {
+    "ko": "배운 담당은 다른 연결망과 새 상대 앞에서 성적이 떨어졌다",
+    "en": "Performance dropped off-distribution"
+   },
+   "page": "03_response",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "wolk2022beyond",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:question/adaptive-attacker",
+   "type": "Question",
+   "label": {
+    "ko": "상대가 우리를 보고 배운다면",
+    "en": "What if the attacker learns"
+   },
+   "page": "03_response",
+   "anchor": "#outro",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl3-t1",
+   "type": "Simulation",
+   "label": {
+    "ko": "내가 맡은 서버의 30일",
+    "en": "내가 맡은 서버의 30일"
+   },
+   "page": "03_response",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl3-t2",
+   "type": "Simulation",
+   "label": {
+    "ko": "할인율 조절기",
+    "en": "할인율 조절기"
+   },
+   "page": "03_response",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl3-t3",
+   "type": "Simulation",
+   "label": {
+    "ko": "상을 거는 점수표",
+    "en": "상을 거는 점수표"
+   },
+   "page": "03_response",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl3-t4",
+   "type": "Simulation",
+   "label": {
+    "ko": "경보만 보고 일하는 담당",
+    "en": "경보만 보고 일하는 담당"
+   },
+   "page": "03_response",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl3-t5",
+   "type": "Simulation",
+   "label": {
+    "ko": "연결망 상황판",
+    "en": "연결망 상황판"
+   },
+   "page": "03_response",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl3-t6",
+   "type": "Simulation",
+   "label": {
+    "ko": "대응 담당 설계실",
+    "en": "대응 담당 설계실"
+   },
+   "page": "03_response",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl3-q1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "1단계 확인 퀴즈",
+    "en": "1단계 확인 퀴즈"
+   },
+   "page": "03_response",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl3-q2",
+   "type": "QuizItem",
+   "label": {
+    "ko": "2단계 확인 퀴즈",
+    "en": "2단계 확인 퀴즈"
+   },
+   "page": "03_response",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl3-q3",
+   "type": "QuizItem",
+   "label": {
+    "ko": "3단계 확인 퀴즈",
+    "en": "3단계 확인 퀴즈"
+   },
+   "page": "03_response",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl3-q4",
+   "type": "QuizItem",
+   "label": {
+    "ko": "4단계 확인 퀴즈",
+    "en": "4단계 확인 퀴즈"
+   },
+   "page": "03_response",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl3-q5",
+   "type": "QuizItem",
+   "label": {
+    "ko": "5단계 확인 퀴즈",
+    "en": "5단계 확인 퀴즈"
+   },
+   "page": "03_response",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/kiely2023autonomous",
+   "type": "Work",
+   "label": {
+    "ko": "Kiely 외 (2023) arXiv:2309.07388",
+    "en": "On Autonomous Agents in a Cyber Defence Environment"
+   },
+   "page": "03_response",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/bates2026beyond",
+   "type": "Work",
+   "label": {
+    "ko": "Bates 외 (2026) arXiv:2602.04809",
+    "en": "Beyond Rewards in Reinforcement Learning for Cyber Defence"
+   },
+   "page": "03_response",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/kaelbling1998planning",
+   "type": "Work",
+   "label": {
+    "ko": "Kaelbling 외 (1998) Artificial Intelligence",
+    "en": "Planning and acting in partially observable stochastic domains"
+   },
+   "page": "03_response",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/wolk2022beyond",
+   "type": "Work",
+   "label": {
+    "ko": "Wolk 외 (2022) arXiv:2211.15557",
+    "en": "Beyond CAGE: Investigating Generalization of Learned Autonomous Network Defense Policies"
+   },
+   "page": "03_response",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/watkins1992q",
+   "type": "Work",
+   "label": {
+    "ko": "Watkins 외 (1992) Machine Learning",
+    "en": "Q-learning"
+   },
+   "page": "03_response",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/sutton2018reinforcement",
+   "type": "Work",
+   "label": {
+    "ko": "Sutton 외 (2018) MIT Press",
+    "en": "Reinforcement Learning: An Introduction"
+   },
+   "page": "03_response",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/state-transition",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl3-t1",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/discount-factor",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl3-t2",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/hero-bonus",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl3-t3",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/history-state",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl3-t4",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/network-state",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl3-t5",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/incentive-design",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl3-t6",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl3-q1",
+   "p": "lab:assesses",
+   "o": "lab:concept/state-transition",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl3-q2",
+   "p": "lab:assesses",
+   "o": "lab:concept/discount-factor",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl3-q3",
+   "p": "lab:assesses",
+   "o": "lab:concept/hero-bonus",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl3-q4",
+   "p": "lab:assesses",
+   "o": "lab:concept/history-state",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl3-q5",
+   "p": "lab:assesses",
+   "o": "lab:concept/network-state",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/cage-actions",
+   "p": "lab:assertedIn",
+   "o": "lab:work/kiely2023autonomous",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sparse-aligned",
+   "p": "lab:assertedIn",
+   "o": "lab:work/bates2026beyond",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/pomdp-belief",
+   "p": "lab:assertedIn",
+   "o": "lab:work/kaelbling1998planning",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/generalization-drop",
+   "p": "lab:assertedIn",
+   "o": "lab:work/wolk2022beyond",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/myopic-policy",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/mdp",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/state-transition",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/mdp",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mdp",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/discount-factor",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/discount-factor",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:topic/q-learning",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/long-learning",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mdp",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/value-iteration",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/value-iteration",
+   "p": "lab:contrastsWith",
+   "o": "lab:topic/q-learning",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/hero-bonus",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/hero-bonus",
+   "p": "lab:broader",
+   "o": "lab:concept/reward-hacking",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reward-hacking",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/incentive-design",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mdp",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/partial-observability",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/partial-observability",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/history-state",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mdp",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/network-state",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/network-state",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/table-explosion",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/network-state",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/fixed-attacker",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/network-state",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/incentive-design",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/dripping-tap",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/state-transition",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/dentist",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/discount-factor",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/rat-tail",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/hero-bonus",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/cough",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/history-state",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/incentive-design",
+   "p": "lab:raises",
+   "o": "lab:question/adaptive-attacker",
+   "anchor": "#outro",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/cage-actions",
+   "p": "lab:supports",
+   "o": "lab:concept/network-state",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sparse-aligned",
+   "p": "lab:supports",
+   "o": "lab:concept/incentive-design",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/pomdp-belief",
+   "p": "lab:supports",
+   "o": "lab:concept/partial-observability",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/generalization-drop",
+   "p": "lab:supports",
+   "o": "lab:limitation/fixed-attacker",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/q-learning",
+   "p": "lab:assertedIn",
+   "o": "lab:work/watkins1992q",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mdp",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sutton2018reinforcement",
+   "anchor": "#lv1",
+   "confidence": "high"
+  }
+ ]
+}

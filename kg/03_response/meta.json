@@ -1,0 +1,40 @@
+{
+ "title": "문지기에게 행동을 맡기다 — 오늘의 행동이 내일을 바꾼다",
+ "number": "3부",
+ "series": "인센티브 강화학습 연구실",
+ "about": [
+  "lab:area/rl",
+  "lab:topic/reward",
+  "lab:topic/q-learning",
+  "lab:concept/mdp"
+ ],
+ "basedOn": [
+  "bates2026beyond",
+  "kiely2023autonomous",
+  "kaelbling1998planning"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2027-01-01",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/reinforcement_learning_incentive_lab/03_response.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2027). 문지기에게 행동을 맡기다 — 오늘의 행동이 내일을 바꾼다. 인센티브 강화학습 연구실 3부, v1.0."
+}
