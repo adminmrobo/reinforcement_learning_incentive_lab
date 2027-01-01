@@ -259,9 +259,11 @@ figure.pic{margin:14px 0 18px}figure.pic img{display:block;width:100%;height:aut
 <body>
 <div class="nojs" id="nojs" role="alert"><b>스크립트가 실행되지 않아 버튼·슬라이더·그림이 멈춰 있습니다.</b> 브라우저(크롬·사파리·엣지)로 <a href="https://adminmrobo.github.io/reinforcement_learning_incentive_lab/index.html">https://adminmrobo.github.io/reinforcement_learning_incentive_lab/index.html</a> 를 열어 주세요.</div><script>(function(){var n=document.getElementById('nojs');if(n)n.parentNode.removeChild(n)})();</script>
 <div id="prog"></div>
-<nav class="top" aria-label="페이지 이동"><a class="logo" href="index.html">인센티브 강화학습 연구실</a><a href="#list">차례</a><a href="#path">배우는 길</a><a href="#teams">두 팀</a></nav>
+<nav class="top" aria-label="페이지 이동"><a class="logo" href="index.html">인센티브 강화학습 연구실</a><a href="#maze">미로 달리기</a><a href="#list">차례</a><a href="#path">배우는 길</a><a href="#teams">두 팀</a></nav>
 <style>
 .serlist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.mz>div{border:1px solid var(--rule2);border-radius:14px;padding:10px 12px;background:#fff;min-width:0;transition:border-color .3s,background .3s}.mz>div.in{border-color:#86c79b;background:var(--okbg)}.mz h3{margin:0 0 6px;font-size:16px;color:var(--user)}.mz .st{margin:6px 0 0;font-size:15px;font-variant-numeric:tabular-nums;color:var(--muted)}.mz .st b{font-size:19px;color:var(--text)}
+.mzg h3{font-size:17px;margin:18px 0 8px}@media (min-width:900px){.mz{grid-template-columns:repeat(4,1fr);gap:10px}}@media (max-width:520px){.mz{gap:8px}.mz>div{padding:8px}.mz .st{font-size:13px}.mz .st b{font-size:16px}}
 .sercard{display:block;text-decoration:none;color:var(--text);border:1px solid var(--rule2);border-radius:16px;padding:16px;background:#fff}
 a.sercard{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center;border-color:#9dbcf7}a.sercard:hover{border-color:var(--user)}
 .sercard .no{font-size:13px;font-weight:700;color:var(--user)}.sercard h3{margin:.2em 0 .3em;font-size:20px}.sercard p{margin:.3em 0;font-size:15px;color:var(--muted)}
@@ -278,6 +280,19 @@ a.sercard{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minm
 <div class="say " data-team="j"><img class="who" data-s="doc_e08" alt="박사" width="62" height="62"><div><div class="name doc">박사<small class="j">심판</small></div><p>강화학습은 먹이와 페널티로 가르치는 방법입니다. 그래서 사람의 일은 지시가 아니라 <b>인센티브 설계</b>가 돼요. 작은 배달 로봇에서 시작해, 마지막에는 해킹을 막는 방어 에이전트까지 만들어 봅니다.</p></div></div>
 </div></header>
 <main class="wrap">
+<section class="level" id="maze" style="padding-top:44px">
+<h2>연습할수록 빨라지는 로봇 — 같은 미로, 같은 출발</h2>
+<p>네 로봇은 생김새도 빠르기도 똑같습니다. 다른 것은 <b>연습한 횟수</b>뿐이에요. 길을 알려 준 사람은 없습니다. 도착하면 +1점, 그것만 받고 배웠습니다.</p>
+<div class="mz" id="mzR">
+<div><h3>연습 0번</h3><canvas role="img" aria-label="연습하지 않은 로봇이 미로를 헤매는 모습"></canvas><p class="st"></p></div>
+<div><h3>연습 5번</h3><canvas role="img" aria-label="다섯 번 연습한 로봇이 미로를 달리는 모습"></canvas><p class="st"></p></div>
+<div><h3>연습 15번</h3><canvas role="img" aria-label="열다섯 번 연습한 로봇이 미로를 달리는 모습"></canvas><p class="st"></p></div>
+<div><h3>연습 50번</h3><canvas role="img" aria-label="쉰 번 연습한 로봇이 짧은 길로 달리는 모습"></canvas><p class="st"></p></div>
+</div>
+<div class="ctrl"><button class="bt primary" id="mzP">달리기</button><button class="bt" id="mzE">끝까지 건너뛰기</button><span class="glabel">파란 자리가 진할수록 "도착지에 가까운 좋은 자리"라고 배운 곳입니다. 70걸음이 지나면 네 대 모두 점점 빨리 돌려 보여 줍니다.</span></div>
+<div class="mzg"><h3>로봇 200대를 평균 내면</h3><div class="cwrap"><canvas id="mzG" role="img" aria-label="배달 횟수가 늘수록 걸음 수가 줄어드는 그래프"></canvas></div>
+<p class="sub" style="margin:8px 0 0">첫 배달은 평균 566걸음, 여섯 번째는 289걸음, 열여섯 번째는 38걸음, 쉰한 번째는 15걸음입니다. 가장 짧은 길은 13걸음이에요. 쉰 번 연습한 뒤에도 열에 한 번은 딴 길을 시험해 보기 때문에 13보다 조금 깁니다. 왜 이렇게 빨라지는지는 <a href="01_delivery_robot.html#lv3">1부 3단계</a>에서 손으로 따라가 봅니다.</p></div>
+</section>
 <section class="level" id="list" style="padding-top:48px">
 <h2>차례</h2>
 <div class="serlist">
@@ -312,6 +327,7 @@ a.sercard{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minm
 </div>
 <div class="judgecard"><img data-s="doc_e08" alt="박사"><div><b>심판 · 박사</b> — 라운드마다 두 팀의 주장을 듣고, 실험 도구로 확인한 뒤 판정합니다. 이긴 팀이 1점, 둘 다 반만 맞으면 0.5점씩입니다. 판정 전에 <b>여러분도 어느 팀이 맞을지 먼저 골라 보세요.</b> 왼쪽 아래 점수판에 내 예측 적중 수가 함께 쌓입니다.</div></div></section>
 </main>
+
 <footer id="foot"><div class="wrap">
 <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-01 · v1.1</p>
 <p>인용: 안상선 (2027). 차례. 인센티브 강화학습 연구실, v1.0. https://adminmrobo.github.io/reinforcement_learning_incentive_lab/index.html</p>
@@ -688,9 +704,30 @@ DG.make('dgScale',{alt:'페널티가 커지면 지름길과 돌아가는 길의 
 DG.make('dgRace',{alt:'들어가기 1.3점과 맴돌기 누적 점수의 경주',ms:9000,h:function(w){return w<520?250:270;},draw:function(g,w,h,p){ var n=16,st=p*n,k=Math.floor(st),S=function(m){return 1.421*(1-Math.pow(.81,m));},cur=S(st),x0=w<520?16:20,x1=w-(w<520?16:20),X=function(v){return x0+(x1-x0)*v/1.5;},y1=58,y2=146,s=w<520?13:15; T(g,'바로 들어가기: 1 + 0.3',x0,y1-22,{b:1,s:s,c:G}); DG.box(g,x0,y1,X(1.3)-x0,34,'#bfe8cb',G,6); T(g,'1.30',X(1.3)-10,y1+17,{a:'right',b:1,s:16,c:G}); T(g,'물러났다 돌아오기 '+Math.min(n,k)+'번',x0,y2-22,{b:1,s:s,c:R}); DG.box(g,x0,y2,Math.max(10,X(cur)-x0),34,'#ffd9c7',R,6); for(var j=1;j<=k;j++){ g.fillStyle='rgba(194,65,12,.5)'; g.fillRect(X(S(j))-1,y2+3,1.5,28); } T(g,cur.toFixed(2),Math.max(x0+44,X(cur)-10),y2+17,{a:'right',b:1,s:16,c:R}); g.setLineDash([5,5]); g.strokeStyle=G; g.lineWidth=1.5; g.beginPath(); g.moveTo(X(1.3),y1+34); g.lineTo(X(1.3),y2+48); g.stroke(); g.setLineDash([]); var wob=Math.abs((st*2)%2-1); DG.icon(g,'G',x0+96,h-58,44); DG.icon(g,'R',x0+6+wob*44,h-56,42); return cur<1.3?'한 번 되돌아올 때마다 먹이를 받지만, 뒤로 갈수록 0.81씩 곱해 조금씩 더해집니다.':'12번째에 역전합니다! 계속 맴돌면 1.42까지 쌓여서, 들어가는 1.30보다 이득이 됩니다.'; }});
 };
 })();
+/* 차례 첫 화면: 같은 미로를 연습량이 다른 로봇 네 대가 동시에 달린다. 모두 이 페이지에서 실제로 학습한다 */
+(function(G){
+'use strict';
+var MZ=G.MZ={SEED:384,MAP:['S.#...#..','..#.#.#.#','#...#....','..#.###.#','.##...#..','....#...G'],AT:[0,5,15,50],OPT:{gamma:.95,eps:.1,cap:3000}};
+MZ.agent=function(T,seed){ return new RL.Agent(T,{},{gamma:.95,eps:.1,cap:3000,seed:seed}); };
+/* 로봇 한 대를 이어서 연습시키며, 정한 횟수마다 그다음 배달을 통째로 기록한다 */
+MZ.runs=function(T,seed){ var A=MZ.agent(T,seed); return MZ.AT.map(function(n){ A.train(n-A.log.length); var v=[],i,p=[A.pos],z; for(i=0;i<T.n;i++) v.push(A.val(i)); do{ z=A.step(); p.push(z.to); }while(!z.done); return {n:n,val:v,path:p,steps:p.length-1}; }); };
+MZ.average=function(T,R,N){ var s=Array(N).fill(0),k,i; for(k=1;k<=R;k++){ var A=MZ.agent(T,k*7919).train(N); for(i=0;i<N;i++) s[i]+=A.log[i]/R; } return s; };
+MZ.start=function(){ var $=function(i){return document.getElementById(i);},T=new RL.Town(MZ.MAP),R=MZ.runs(T,MZ.SEED),C=document.querySelectorAll('#mzR canvas'),O=document.querySelectorAll('#mzR .st'),last=Math.max.apply(null,R.map(function(r){return r.steps;})),t=0,on=false,tm=0,avg=null;
+ var V=R.map(function(r,i){ var v=new TV.View(C[i],T,{max:60}); v.s.agent={val:function(j){return r.val[j];},Q:new Float64Array(T.n*4)}; v.s.scale=.5; return v; });
+ function draw(){ R.forEach(function(r,i){ var k=Math.min(Math.floor(t),r.steps),d=k>=r.steps; V[i].draw({pos:r.path[k],path:r.path.slice(Math.max(0,d&&r.steps<40?0:k-14),k+1)}); O[i].innerHTML=d?'<b>'+r.steps+'걸음</b> 도착!':'<b>'+k+'걸음</b> '+(k?'가는 중':'출발 준비'); O[i].parentNode.classList.toggle('in',d); }); }
+ function label(){ $('mzP').textContent=on?'멈추기':t>=last?'다시 달리기':'달리기'; }
+ function tick(n){ if(!on) return; if(tm){ var dt=Math.min(.1,(n-tm)/1000); t+=dt*(t<22?8:t<70?16:Math.min(110,16+(t-70)*.8)); } tm=n; if(t>=last){ t=last; on=false; label(); } draw(); if(on) requestAnimationFrame(tick); }
+ function go(){ if(t>=last) t=0; on=true; tm=0; label(); requestAnimationFrame(tick); }
+ $('mzP').onclick=function(){ if(on){ on=false; label(); } else go(); }; $('mzE').onclick=function(){ on=false; t=last; draw(); label(); };
+ function graph(){ if(!avg) avg=MZ.average(T,200,80); var P=new LAB.Plot($('mzG'),{x0:0,x1:80,y0:.55,y1:3,ratio:.24,minH:190,maxH:240,gx:10,gy:1,yfmt:function(v){return Math.round(Math.pow(10,v))+'';},xlab:'몇 번째 배달',ylab:'걸음 수 (한 눈금 = 10배)'}); P.clear(); P.hline(Math.log10(13),'#15803d',[5,4],'가장 짧은 길 13걸음'); P.line(avg.map(function(v,i){return [i+1,Math.log10(v)];}),'#2563eb',2.6); MZ.AT.forEach(function(n){ P.dot(n+1,Math.log10(avg[n]),'#f08a24',6); }); }
+ draw(); label(); graph(); if(LAB.reduced){ t=last; draw(); label(); } else if('IntersectionObserver' in window){ var ob=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ ob.disconnect(); setTimeout(go,500); } },{threshold:.35}); ob.observe($('mzR')); }
+ LAB.onResize(function(){ V.forEach(function(v){v.fit();}); draw(); graph(); }); MZ.R=R; MZ.avg=avg; };
+})(typeof window!=='undefined'?window:globalThis);
 
 </script>
 <script>
+
+MZ.start();
 
 LAB.init();
 </script>

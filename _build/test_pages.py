@@ -18,6 +18,10 @@ with sync_playwright() as p:
             ck(f'{f} {w} 장면 그림',t.evaluate("[...document.querySelectorAll('img[src^=assets]')].filter(i=>!i.naturalWidth).length")==0,t.evaluate("document.querySelectorAll('img[src^=assets]').length"))
             ck(f'{f} {w} 빈 그림',t.evaluate("[...document.images].filter(i=>!i.closest('.result')&&i.loading!=='lazy'&&!i.naturalWidth).length")==0)
             if S: t.screenshot(path=f'{S}/{f[:2]}_{w}_top.png')
+            if f=='index.html':
+                ck('미로 걸음 수',t.evaluate('MZ.R.map(r=>r.steps).join()')=='514,259,47,14'); ck('미로 평균',t.evaluate("(()=>{var a=MZ.average(new RL.Town(MZ.MAP),200,80);return [0,5,15,50].map(i=>Math.round(a[i])).join()})()")=='566,289,38,15')
+                t.click('#mzE'); ck('미로 도착',t.locator('.mz .in').count()==4,t.inner_text('#mzR').replace('\n',' ')); t.click('#mzP'); t.wait_for_timeout(3000); ck('미로 달리는 중',0<t.locator('.mz .in').count()<4,t.inner_text('#mzR').replace('\n',' '))
+                if S: t.locator('#maze').screenshot(path=f'{S}/maze_{w}.png')
             if f.startswith('01_'):
                 tx=lambda i:t.inner_text('#'+i); cl=lambda s:t.click(s)
                 cl('#t1Block'); cl('#t1Go'); t.wait_for_timeout(6500); ck('도구1 지시 로봇 멈춤','멈췄' in tx('t1Am'),tx('t1Bm'))
