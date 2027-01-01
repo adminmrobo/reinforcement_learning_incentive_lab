@@ -1,0 +1,489 @@
+<!--META {"title": "인센티브 강화학습 연구실 5부 · 방어 에이전트를 현장에 두려면", "ctitle": "방어 에이전트를 현장에 두려면 — 맡기되 지켜보는 법", "file": "05_deployment.html", "og": "og_05.jpg", "cite": "5부 방어 에이전트를 현장에 두려면", "desc": "시험에서 사고가 없었다면 믿고 맡겨도 될까요? 그림자 시험, 사람에게 묻는 선, 하루 한도, 기록 살피기, 조금씩 넓히기까지. 방어 담당을 회사에 두는 계획서를 직접 만들어 보는 비전공자용 강화학습 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">1 무사고의 뜻</a><a href=\"#lv2\">2 묻는 선</a><a href=\"#lv3\">3 하루 한도</a><a href=\"#lv4\">4 살피기</a><a href=\"#lv5\">5 넓히기</a><a href=\"#duel\">설계 대결</a><a href=\"#check\">AI 판단</a><a href=\"#field\">실제 연구</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_05", "coverCap": "5부 · 방어 에이전트를 현장에 두려면", "coverAlt": "표지: 회사 현관에서 열쇠 꾸러미를 쥔 박사가 문지기 로봇에게 작은 열쇠 하나만 건넨다. 박사 곁에는 빨간 멈춤 단추가 있고, 로봇은 확인 표시가 적힌 공책을 내밀며, 뒤에서 초파리 연구원과 주판봇이 지켜본다"} -->
+<style>
+.ctrl input[type=range]{width:170px}
+.mission{border:1px solid var(--rule2);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}.mission.done{border-color:var(--ok);background:var(--okbg)}
+.paper{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:var(--panel)}.paper h4{color:var(--user)}.paper p{margin:.35em 0;font-size:15px}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.papers{grid-template-columns:1fr}}
+.reflist li{margin:6px 0;font-size:14.5px;overflow-wrap:anywhere}
+.bots{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin:12px 0}.bots i{aspect-ratio:1;border-radius:5px;background:#f0a07c}.bots i.ok{background:#4cae78}@media (max-width:520px){.bots{grid-template-columns:repeat(20,1fr);gap:3px}}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:12px 0}@media (max-width:760px){.plan{grid-template-columns:1fr}}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">인센티브 강화학습 연구실 · 5부 (마지막 편)</div>
+<h1>방어 에이전트를 현장에 두려면 — 맡기되 지켜보는 법</h1>
+<p class="q">시험에서 사고가 한 번도 없었습니다. 이제 열쇠를 모두 넘겨도 될까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 읽는 시간 약 35분 · 실험 도구 6개 · 움직이는 도해 5개</p>
+<div class="sernav"><a href="index.html">차례</a><a href="01_delivery_robot.html">1부 배달 로봇</a><a href="01b_magok_station.html">1부 실전편</a><a href="02_gatekeeper.html">2부 문지기</a><a href="03_response.html">3부 행동</a><a href="04_opponent.html">4부 상대</a><a class="now" href="05_deployment.html">5부 현장</a><a href="practice.html">연습장</a></div>
+<say who="doc" e="e08">문지기는 알아보고, 행동하고, 상대를 헤아리게 되었습니다. 오늘은 로봇을 더 똑똑하게 만들지 않습니다. 대신 <b>우리가 무엇을 준비해야 하는지</b>를 정합니다.</say>
+<say who="robo" e="e16">시험 백 번에 사고가 없었습니다! 열쇠를 전부 주세요!</say>
+<say who="fly" e="e09">열쇠는 하나부터. 그리고 멈춤 단추는 우리가 갖고 있을게.</say>
+</div></header>
+
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>배운 담당을 회사에 들일 때 <b>얼마나 맡기고, 언제 묻게 하고, 어떻게 멈출지</b>를 정합니다.</p></div>
+<div><b>왜 중요한가</b><p>좋은 담당도 세상이 바뀌면 틀립니다. 그때의 피해는 <b>미리 정해 둔 장치</b>가 정합니다.</p></div>
+<div><b>업무에서는</b><p>신입 사원의 결재 한도, 새 거래처의 첫 주문량, AI 비서의 권한을 정하는 일과 같습니다.</p></div>
+</div>
+<p class="calm">앞 편을 읽지 않아도 됩니다. 곱셈과 평균으로 시작합니다. 침입하는 방법은 다루지 않습니다.</p>
+<div class="poster" aria-label="한 장으로 보는 5부">
+<div><span class="n">1</span><b class="t">무사고는 0%가 아니다</b><p>백 번에 한 번 틀리는 담당도 백 번 시험을 무사고로 마칠 가능성이 37%입니다.</p><svg viewBox="0 0 240 70"><g fill="#f0a07c"><rect x="16" y="14" width="18" height="18" rx="4"/><rect x="38" y="14" width="18" height="18" rx="4"/><rect x="60" y="14" width="18" height="18" rx="4"/><rect x="82" y="14" width="18" height="18" rx="4"/><rect x="104" y="14" width="18" height="18" rx="4"/><rect x="16" y="38" width="18" height="18" rx="4"/></g><g fill="#4cae78"><rect x="38" y="38" width="18" height="18" rx="4"/><rect x="60" y="38" width="18" height="18" rx="4"/><rect x="82" y="38" width="18" height="18" rx="4"/></g><text x="136" y="46" font-size="24" font-weight="700" fill="#15803d">37%</text></svg></div>
+<div><span class="n">2</span><b class="t">자신 없을 때만 묻는다</b><p>100건 중 10건만 물으면 오판이 1.15건. 전부 물으면 사람이 지쳐 2.40건입니다.</p><svg viewBox="0 0 240 70"><path d="M12 30 Q34 62 62 56 T228 12" fill="none" stroke="#1d2230" stroke-width="4"/><circle cx="52" cy="56" r="7" fill="#2563eb"/></svg></div>
+<div><span class="n">3</span><b class="t">하루 한도를 둔다</b><p>평소 20번 행동하는 담당이라면 30번에서 멈추게 합니다. 고장난 날의 피해가 절반 아래로 줍니다.</p><svg viewBox="0 0 240 70"><rect x="10" y="12" width="220" height="18" rx="6" fill="#f0a07c"/><rect x="10" y="40" width="82" height="18" rx="6" fill="#7ea2ee"/><path d="M96 34 V64" stroke="#c2410c" stroke-width="4"/><text x="106" y="55" font-size="14" font-weight="700" fill="#c2410c">멈춤</text></svg></div>
+<div><span class="n">4</span><b class="t">하루와 일주일을 함께 본다</b><p>큰 고장은 하루 기록이, 스며드는 변화는 7일 합이 먼저 알아챕니다.</p><svg viewBox="0 0 240 70"><g fill="#b9c6e6"><rect x="12" y="44" width="14" height="18"/><rect x="32" y="50" width="14" height="12"/><rect x="52" y="40" width="14" height="22"/><rect x="72" y="46" width="14" height="16"/><rect x="92" y="36" width="14" height="26"/><rect x="112" y="40" width="14" height="22"/></g><path d="M12 54 C90 54 120 46 228 14" fill="none" stroke="#2563eb" stroke-width="4"/><path d="M8 24 H232" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4"/></svg></div>
+<div><span class="n">5</span><b class="t">천천히는 공짜가 아니다</b><p>틀린 판단 하나의 손해가 10이면 한 번에, 100이면 천천히가 낫습니다.</p><svg viewBox="0 0 240 70"><path d="M10 60 H90 V42 H160 V12 H230" fill="none" stroke="#15803d" stroke-width="4"/><path d="M10 12 H230" stroke="#8b93a5" stroke-width="2" stroke-dasharray="5 4"/></svg></div>
+<div><span class="n">6</span><b class="t">평온한 해에는 티가 안 난다</b><p>아무 장치 없는 계획과 장치를 갖춘 계획은 잘못 배운 해에 109,397 대 11,315로 갈립니다.</p><svg viewBox="0 0 240 70"><rect x="8" y="12" width="224" height="18" rx="9" fill="#c2410c"/><text x="18" y="26" font-size="13" font-weight="700" fill="#fff">장치 없음</text><rect x="8" y="40" width="24" height="18" rx="9" fill="#15803d"/><text x="40" y="54" font-size="13" font-weight="700" fill="#15803d">장치를 갖춤</text></svg></div>
+</div>
+<details class="abbr"><summary>이 페이지에 나오는 말 풀이 (눌러서 펼치기)</summary>
+<div class="tb"><table>
+<tr><th>말</th><th>영어</th><th>뜻</th></tr>
+<tr><td>그림자 시험</td><td>Shadow mode</td><td>담당이 판단만 적고 실제로는 행동하지 않게 하는 시험</td></tr>
+<tr><td>사람에게 넘기기</td><td>Deferral</td><td>자신 없는 판단을 사람에게 묻는 것</td></tr>
+<tr><td>최소 권한</td><td>Least privilege</td><td>일에 꼭 필요한 권한만 주는 원칙</td></tr>
+<tr><td>자동화 편향</td><td>Automation bias</td><td>기계의 제안을 꼼꼼히 보지 않고 따르게 되는 경향</td></tr>
+<tr><td>살피기</td><td>Monitoring</td><td>맡긴 뒤에도 성적을 계속 재는 일</td></tr>
+<tr><td>단계 배포</td><td>Staged rollout</td><td>맡기는 몫을 조금씩 넓히는 방법</td></tr>
+</table></div></details>
+</section>
+
+<section class="level" id="big">
+<h2>큰 그림 — 로봇의 실력에서 우리의 준비로</h2>
+<say who="doc" e="e07">새로 온 사람에게 첫날부터 회사 도장을 맡기지는 않습니다. 못 믿어서가 아니라, <b>아직 모르기 때문</b>이죠. 담당 로봇도 같습니다. 다섯 가지를 차례로 정해 봅시다.</say>
+<div class="tb"><table>
+<tr><th>정할 것</th><th>신입 사원이라면</th><th>방어 담당이라면</th></tr>
+<tr><td>1 시험</td><td>수습 기간</td><td>판단만 적게 하고 사람과 견준다</td></tr>
+<tr><td>2 묻는 선</td><td>애매하면 선배에게</td><td>틀릴 가능성이 선을 넘으면 사람에게</td></tr>
+<tr><td>3 권한</td><td>결재 한도</td><td>하루 행동 횟수, 되돌릴 수 있는 행동</td></tr>
+<tr><td>4 살피기</td><td>업무 일지</td><td>기록을 남기고 기준선을 본다</td></tr>
+<tr><td>5 넓히기</td><td>맡는 일을 조금씩</td><td>10%, 30%, 100%</td></tr>
+</table></div>
+<p>오늘의 회사에서는 하루에 판단할 일이 <b>100건</b> 들어옵니다. 사람이 한 건을 보면 품이 <b>1</b> 들고, 판단이 틀리면 <b>10</b>을 잃습니다. 사람은 100번에 1번, 잘 배운 담당은 100번에 3번 틀립니다. 모두 사람이 보면 하루에 100 + 10 = 110, 모두 담당에게 맡기면 30입니다.</p>
+<div class="map"><span>1부 배달 로봇</span><i>→</i><span>2부 이상한 접속을 알아보는 문지기</span><i>→</i><span>3부 문지기에게 행동을 맡기다</span><i>→</i><span>4부 상대가 배우기 시작하면</span><i>→</i><span class="now">5부 현장에 두려면</span></div>
+<teams/>
+</section>
+
+<section class="level" id="lv1">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>무사고의 뜻 — 백 번 괜찮았으면 괜찮은 걸까</h2></div>
+<span class="lvtag g">일상: 새 우산과 아직 안 온 비</span><span class="lvtag">방법: 그림자 시험</span>
+<say who="doc" e="e07">먼저 담당에게 판단만 적게 합니다. 행동은 사람이 그대로 하고요. 이것을 <b>그림자 시험</b>이라고 합니다. 백 번을 견주어 보니 큰 사고로 이어질 판단이 한 번도 없었습니다. 합격일까요?</say>
+<pic k="b5_1_shadow"/>
+<div class="wm">
+<div class="whybox"><h4>왜 '사고 0건'을 다시 읽어야 하나</h4>
+<ol><li><b>문제 상황</b> — 드문 사고는 짧은 시험에 잘 나타나지 않습니다.</li>
+<li><b>앞 방법의 한계</b> — 4부에서는 <b>누구와</b> 시험했는지를 물었습니다. 상대를 잘 골라도 <b>몇 번</b> 시험했는지가 남습니다.</li>
+<li><b>해법</b> — 0건이라는 결과를 "0%"가 아니라 "<b>많아야 몇 %</b>"로 바꿔 읽습니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 사흘 동안 비가 안 왔다고 우산이 새지 않는 것은 아니에요. 비를 맞아 본 횟수를 세야 합니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">백 번에 한 번 틀리면, 백 번 시험하면 꼭 한 번 나오는 것 아니에요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 독립시행이에요. 한 번 무사할 가능성이 0.99라면, 두 번 연달아 무사할 가능성은 0.99 × 0.99입니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>0.99를 100번 곱하면</td><td>0.37 → 37%는 무사고로 끝남</td></tr>
+<tr><td>0.99를 300번 곱하면</td><td>0.05 → 5%만 무사고</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 0건일 때 쓰는 간단한 셈<br>의심해야 할 사고율의 위쪽 끝 ≈ <b>3 ÷ 시험 횟수</b><br>100번 무사고: 3 ÷ 100 = <b>많아야 3%</b><br>300번 무사고: 3 ÷ 300 = <b>많아야 1%</b></p>
+<say who="asst" e="e10">백 번 무사고는 "사고율이 3%보다 낮은 것 같다"까지만 말해 주네요!</say>
+</div></div>
+<div class="dg" id="dgClean"><h4>움직이는 도해 · 실력이 똑같은 담당 20대의 시험</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>운전 첫 달에 사고가 없었다고 보험을 해지하지는 않습니다. 사고는 드물어서 무서운 일이니까요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>"석 달 동안 사고 없음"이라는 보고에는 <b>그동안 몇 건을 처리했는지</b>를 나란히 적게 합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">시험 횟수를 바꾸며, 같은 실력의 담당 백 대 가운데 몇 대가 무사고로 합격하는지 보세요.</say>
+<say who="robo" e="e16">백 번이면 충분합니다! 어림수가 딱 좋습니다!</say>
+<say who="sia" e="e07">사고가 천 번에 한 번이라면 몇 번을 해야 할까요?</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 1</span>몇 번 시험해야 할까</h3>
+<p class="how">네모 하나가 담당 한 대입니다. 초록은 시험을 무사고로 마친 담당, 주황은 한 번이라도 사고가 난 담당이에요.</p>
+<div class="ctrl"><div class="group" id="t1S"><span class="glabel">진짜 사고율</span><button class="bt" data-v="0.1" aria-pressed="false">10번에 1번</button><button class="bt" data-v="0.01" aria-pressed="true">100번에 1번</button><button class="bt" data-v="0.001" aria-pressed="false">1,000번에 1번</button></div><label class="group"><span class="glabel">시험 횟수</span><input type="range" id="t1N" min="0" max="8" step="1" value="3"><span class="val" id="t1NV"></span></label></div>
+<div class="readout" id="t1O"></div>
+<div class="bots" id="t1B" role="img" aria-label="담당 100대의 시험 결과"></div>
+<p class="msg" id="t1M"></p>
+<p class="lim">이 단계의 한계: 시험과 실전이 같은 조건이라고 보았습니다. 4부처럼 상대가 달라지거나 4단계처럼 세상이 바뀌면, 아무리 많이 시험해도 그 결과를 그대로 쓸 수 없습니다.</p>
+</div>
+<round no="1" title="백 번 시험해 사고가 없었다면 사고율은 0%일까?" win="b" id="r1">
+<cu who="robo" e="e16">0 나누기 100은 0입니다! 사고율 0%!</cu>
+<cb who="x1" e="e09">아직 안 본 거랑 없는 거는 달라.</cb>
+<verdict e="e10">X1의 말이 맞습니다. 백 번에 한 번 사고를 내는 담당도 <b>37%</b>는 시험 백 번을 무사고로 마칩니다. 삼백 번이면 <b>5%</b>로 줄어요. 그래서 무사고 보고서는 "사고율 0%"가 아니라 <b>"많아야 3 ÷ 횟수"</b>로 읽습니다. 천 번에 한 번 나는 사고를 걸러 내려면 삼천 번쯤 견주어야 합니다.</verdict>
+</round>
+<div class="quiz"><quiz q="그림자 시험 600번에서 큰 사고로 이어질 판단이 없었습니다. 보고서에 적기에 알맞은 문장은?" ans="b" ok="3 ÷ 600 = 0.5%입니다. 횟수와 함께 적으면 읽는 사람이 판단할 수 있어요." no="0건이라는 결과를 '3 ÷ 횟수'로 바꿔 읽어 보세요."><o v="a">사고율은 0%입니다</o><o v="b">600번 가운데 0건이며, 사고율은 많아야 0.5%쯤으로 봅니다</o><o v="c">600번이나 했으니 앞으로도 사고가 없습니다</o></quiz></div>
+</section>
+
+<section class="level" id="lv2">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>묻는 선 — 언제 사람을 부를까</h2></div>
+<span class="lvtag g">일상: 애매한 택배를 경비실에 물어보기</span><span class="lvtag">방법: 사람에게 넘기기</span>
+<say who="doc" e="e07">담당은 판단마다 자신 있는 정도가 다릅니다. 뻔한 접속도 있고 헷갈리는 접속도 있죠. 헷갈릴 때만 사람에게 묻게 하고 싶은데, 그 선을 어디에 그을까요?</say>
+<pic k="b5_2_ask"/>
+<div class="wm">
+<div class="whybox"><h4>왜 '전부 승인받기'로는 모자라나</h4>
+<ol><li><b>문제 상황</b> — 담당은 100건 중 3건을 틀리는데, 틀리는 일은 자신 없는 쪽에 몰려 있습니다.</li>
+<li><b>떠오르는 방법의 한계</b> — 전부 물으면 안전할 것 같지만, 사람이 하루에 꼼꼼히 볼 수 있는 것은 서른 건쯤입니다. 나머지는 <b>읽지 않고 승인</b>하게 됩니다.</li>
+<li><b>해법</b> — 묻는 값과 묻지 않아서 잃을 값을 견주어, 잃을 값이 클 때만 묻습니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 하루에 알림이 백 번 울리는 전화는 결국 아무도 보지 않아요. 꼭 필요한 알림만 울려야 봅니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">얼마나 헷갈리면 물어야 해요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 기댓값 두 개를 견주는 부등식이에요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>사람에게 물으면</td><td>품 1 + 사람이 틀릴 몫 0.01 × 10 = 1.1</td></tr>
+<tr><td>묻지 않으면</td><td>틀릴 가능성 × 10</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>틀릴 가능성 5%: 0.05 × 10 = 0.5 &lt; 1.1 → 맡긴다<br>틀릴 가능성 20%: 0.2 × 10 = 2 &gt; 1.1 → 묻는다<br>갈림길: 1.1 ÷ 10 = <b>11%</b></p>
+<say who="asst" e="e10">2부의 경계선이랑 똑같은 생각이에요. 잃을 값을 견주어 선을 긋는 거네요!</say>
+</div></div>
+<div class="dg" id="dgAsk"><h4>움직이는 도해 · 자신 없는 순서로 늘어놓은 판단</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>요리를 배울 때 소금 한 꼬집마다 묻지는 않지만, 처음 보는 버섯은 꼭 물어봅니다. 틀렸을 때 잃는 것이 다르니까요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>승인 단계를 늘리기 전에 <b>승인하는 사람이 하루에 몇 건을 읽을 수 있는지</b>부터 셉니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">묻는 비율을 0에서 100%까지 움직여 보세요. 오판이 가장 적은 곳과 하루 손해가 가장 작은 곳을 찾아봅시다.</say>
+<say who="moa" e="e07">전부 사람이 확인하는 게 제일 안심돼요.</say>
+<say who="x2" e="e16">그 사람이 몇 시간째 승인을 누르고 있는지도 봐.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 2</span>묻는 선 긋기</h3>
+<p class="how">담당은 자신 없는 판단부터 차례로 묻습니다. 사람이 꼼꼼히 볼 수 있는 한도를 넘으면 나머지는 그대로 승인된다고 보았습니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">사람에게 묻는 비율</span><input type="range" id="t2A" min="0" max="1" step="0.05" value="0"><span class="val" id="t2AV"></span></label><label class="group"><span class="glabel">사람이 꼼꼼히 볼 수 있는 수</span><input type="range" id="t2C" min="10" max="100" step="10" value="30"><span class="val" id="t2CV"></span></label></div>
+<div class="readout" id="t2O"></div>
+<div class="cwrap"><canvas id="t2K" role="img" aria-label="묻는 비율에 따른 하루 손해"></canvas></div>
+<p class="msg" id="t2M"></p>
+<p class="lim">이 단계의 한계: 담당이 스스로 얼마나 헷갈리는지 정확히 안다고 보았습니다. 실제로는 틀리면서도 자신만만한 경우가 있어서, 자신감이 맞는지도 기록으로 확인해야 합니다.</p>
+</div>
+<round no="2" title="모든 판단을 사람이 승인하면 가장 안전할까?" win="b" id="r2">
+<cu who="moa" e="e07">사람이 다 보면 틀린 걸 모두 잡아낼 수 있어요.</cu>
+<cb who="x2" e="e16">백 건을 다 읽는 사람은 없어. 누르는 사람만 있지.</cb>
+<verdict e="e10">X2의 말이 맞습니다. 전부 물으면 사람이 꼼꼼히 본 30건만 제대로 걸러져 하루 오판이 <b>2.40건</b>입니다. 하나도 묻지 않을 때의 3.00건과 큰 차이가 없어요. 자신 없는 10%만 물으면 <b>1.15건</b>으로 줄고, 하루 손해도 124에서 <b>21.5</b>로 내려갑니다. 모아의 바람대로 되려면 사람이 백 건을 모두 꼼꼼히 볼 수 있어야 합니다. 그때는 오판이 1.00건으로 가장 적지만, 그러려면 담당을 둘 까닭도 사라집니다.</verdict>
+</round>
+<div class="quiz"><quiz q="틀렸을 때의 손해가 10에서 100으로 커졌습니다. 사람에게 물어야 할 선은 어떻게 바뀔까요?" ans="a" ok="묻는 값은 1 + 0.01 × 100 = 2이고, 2 ÷ 100 = 2%입니다. 조금만 헷갈려도 물어야 합니다." no="묻는 값 '1 + 사람이 틀릴 몫'을 손해 100으로 나눠 보세요."><o v="a">11%에서 2%로 내려가, 더 자주 묻는다</o><o v="b">그대로 11%다</o><o v="c">올라가서, 덜 묻는다</o></quiz></div>
+</section>
+
+<section class="level" id="lv3">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>하루 한도 — 고장난 날을 위한 멈춤 단추</h2></div>
+<span class="lvtag g">일상: 카드의 하루 결제 한도</span><span class="lvtag">방법: 최소 권한과 한도</span>
+<say who="doc" e="e07">담당은 평소 하루에 20번쯤 행동합니다. 그런데 어느 날 고장이 나서 80번 행동하고, 그중 60번이 틀렸다고 합시다. 우리가 알아채는 데는 사흘이 걸립니다. 그 사흘을 무엇이 지켜 줄까요?</say>
+<pic k="b5_3_limit"/>
+<div class="wm">
+<div class="whybox"><h4>왜 똑똑한 담당에게도 한도가 필요한가</h4>
+<ol><li><b>문제 상황</b> — 고장난 담당은 자기가 고장난 줄 모릅니다. 그래서 2단계처럼 물어보지도 않습니다.</li>
+<li><b>앞 방법의 한계</b> — 묻는 선은 담당이 <b>스스로 헷갈릴 때</b>만 작동합니다.</li>
+<li><b>해법</b> — 담당의 생각과 상관없이 <b>밖에서 세는 한도</b>를 둡니다. 넘으면 멈추고 나머지를 사람에게 넘깁니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 집 안의 누전 차단기는 어떤 기계가 잘못했는지 묻지 않아요. 전기가 너무 많이 흐르면 그냥 내려갑니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">한도를 20번으로 딱 맞추면 되지 않아요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 평균과 흩어짐이에요. 평균이 20번이어도 날마다 20번은 아닙니다. 이런 횟수는 제곱근만큼 흩어져요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>흩어진 정도</td><td>√20 ≈ 4.5번</td></tr>
+<tr><td>평균 + 흩어짐의 두 배</td><td>20 + 9 = 29번</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 고장난 사흘의 손해<br>한도 없음: 80번 × 0.75 × 10 × 3일 = <b>1,800</b><br>한도 30번: 30번 × 0.75 × 10 × 3일 = <b>675</b>, 여기에 사람이 넘겨받은 50번 × 3일 = 150 → <b>825</b></p>
+<say who="asst" e="e10">평소에는 거의 걸리지 않고, 고장난 날에만 걸리는 자리를 고르는 거예요!</say>
+</div></div>
+<div class="dg" id="dgBrake"><h4>움직이는 도해 · 고장난 하루, 한도가 있을 때와 없을 때</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>카드의 하루 한도는 평소 씀씀이보다 조금 넉넉하게 정합니다. 너무 빠듯하면 장을 보다가 멈추고, 너무 크면 잃어버린 날 소용이 없습니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>되돌릴 수 있는 일부터 맡깁니다. <b>접속 잠시 막기</b>는 맡기고, <b>서버 지우기</b>는 사람이 합니다.</p></div></div>
+<div class="tb"><table>
+<tr><th>행동</th><th>되돌리기</th><th>누가 정하나 (예시)</th></tr>
+<tr><td>지켜보기, 기록하기</td><td>되돌릴 것 없음</td><td>담당이 늘</td></tr>
+<tr><td>접속 잠시 막기</td><td>몇 분이면 풀림</td><td>담당이 한도 안에서</td></tr>
+<tr><td>컴퓨터를 연결망에서 떼어 내기</td><td>몇 시간의 일이 멈춤</td><td>담당이 제안, 사람이 승인</td></tr>
+<tr><td>서버를 지우고 새로 깔기</td><td>되돌리기 어려움</td><td>사람만</td></tr>
+</table></div>
+<div class="talk">
+<say who="doc" e="e09">한도를 낮추면 평온한 날 사람이 떠안는 일이 늘고, 높이면 고장난 날의 피해가 커집니다. 둘을 합친 값이 가장 작은 곳을 찾아보세요.</say>
+<say who="x3" e="e13">일 잘하는 애를 왜 묶어 둬? 한도 같은 건 없애자.</say>
+<say who="sia" e="e07">고장은 한 해에 한 번이라고 해도, 한 번이면 충분히 커요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 3</span>하루 한도 정하기</h3>
+<p class="how">한 해에 한 번 고장이 난다고 보고, 한 해 동안 드는 값을 더했습니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">하루 행동 한도</span><input type="range" id="t3L" min="5" max="80" step="1" value="80"><span class="val" id="t3LV"></span></label><label class="group"><span class="glabel">고장을 알아채는 데</span><input type="range" id="t3D" min="1" max="14" step="1" value="3"><span class="val" id="t3DV"></span></label><div class="group" id="t3S"><span class="glabel">맡기는 행동</span><button class="bt" data-v="10" aria-pressed="true">되돌리기 어려움 (10)</button><button class="bt" data-v="2" aria-pressed="false">되돌릴 수 있음 (2)</button></div></div>
+<div class="readout" id="t3O"></div>
+<div class="cwrap"><canvas id="t3K" role="img" aria-label="하루 한도에 따른 한 해 손해"></canvas></div>
+<p class="msg" id="t3M"></p>
+<p class="lim">이 단계의 한계: 평소의 행동 횟수가 늘 평균 20번이라고 보았습니다. 진짜 공격이 몰린 날에도 한도에 걸릴 수 있으니, 걸렸을 때 사람이 바로 이어받을 준비가 함께 있어야 합니다.</p>
+</div>
+<round no="3" title="일 잘하는 담당에게도 하루 한도가 필요할까?" win="u" id="r3">
+<cu who="sia" e="e07">필요해요. 평소보다 조금 높은 30번쯤이 좋겠어요.</cu>
+<cb who="x3" e="e13">잘하고 있는데 발목만 잡는 거잖아.</cb>
+<verdict e="e10">시아의 말이 맞습니다. 한도가 없으면 한 해에 <b>1,800</b>을 잃고, 30번으로 두면 <b>837</b>로 줄어듭니다. 다만 X3의 걱정에도 들을 점이 있어요. 한도를 10번으로 바짝 낮추면 평온한 날마다 일이 사람에게 넘어가 <b>4,088</b>, 한도가 없을 때보다 나빠집니다. 좋은 한도는 <b>평소에는 있는 줄도 모르는 한도</b>입니다. 되돌릴 수 있는 행동만 맡기면 같은 30번에서도 297까지 내려갑니다.</verdict>
+</round>
+<div class="quiz"><quiz q="AI 비서에게 고객 메일 발송을 맡기려고 합니다. 평소 하루 40통을 보냅니다. 오늘 배운 것에 비추어 알맞은 첫 설정은?" ans="c" ok="평소보다 조금 넉넉한 한도와 되돌릴 틈을 함께 두었습니다." no="평소에는 걸리지 않고 고장난 날에는 걸리는 숫자, 그리고 되돌릴 방법이 함께 있는지 보세요."><o v="a">한도 없이 바로 보내기</o><o v="b">하루 10통까지만 보내기</o><o v="c">하루 55통까지, 보내기 전 10분 동안 취소할 수 있게 하기</o></quiz></div>
+</section>
+
+<section class="level" id="lv4">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>기록하고 살피기 — 스며드는 변화를 알아채기</h2></div>
+<span class="lvtag g">일상: 체온계와 가계부</span><span class="lvtag">방법: 기준선으로 살피기</span>
+<say who="doc" e="e07">하루아침에 무너지는 고장은 눈에 띕니다. 무서운 것은 <b>조금씩 나빠지는 일</b>이에요. 2부에서 회사의 평소가 바뀌었던 것, 기억하시나요? 하루 오판이 3건에서 6건으로 늘었다면 며칠 만에 알아챌 수 있을까요?</say>
+<pic k="b5_4_watch"/>
+<div class="wm">
+<div class="whybox"><h4>왜 하루 기록만으로는 모자라나</h4>
+<ol><li><b>문제 상황</b> — 오판 수는 평온한 때에도 날마다 들쭉날쭉합니다.</li>
+<li><b>앞 방법의 한계</b> — 3단계의 한도는 크게 날뛰는 고장을 막습니다. 조금 나빠진 담당은 한도 아래에서 <b>조용히</b> 틀립니다.</li>
+<li><b>해법</b> — 며칠을 더해서 봅니다. 운은 더할수록 서로 지워지고, 변화는 더할수록 쌓입니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 하루 몸무게는 물 한 잔에도 바뀌지만, 일주일 평균은 거짓말을 잘 하지 않아요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">기준선은 어디에 그어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 평균에 흩어짐의 세 배를 더합니다. 횟수의 흩어짐은 제곱근이었죠.</p>
+<div class="tb"><table class="ftab">
+<tr><td>하루 (평균 3)</td><td>3 + 3 × √3 ≈ 8.2 → 9건부터 경보</td></tr>
+<tr><td>7일 합 (평균 21)</td><td>21 + 3 × √21 ≈ 34.7 → 35건부터 경보</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 오판이 하루 6건으로 늘면<br>7일 합은 날마다 3씩 늘어난다: 21 → 24 → 27 → 30 → 33 → <b>36</b><br>다섯째 날에 35를 넘는다</p>
+<say who="asst" e="e10">하루만 보면 6건은 기준선 9 아래라서 그냥 지나치기 쉬워요!</say>
+</div></div>
+<div class="dg" id="dgDrift"><h4>움직이는 도해 · 같은 기록을 두 가지로 읽기</h4></div>
+<div class="tb"><table>
+<tr><th>기록 한 줄에 남길 것</th><th>왜</th></tr>
+<tr><td>무엇을 보았나 (의심 점수와 까닭)</td><td>나중에 같은 장면을 다시 돌려 볼 수 있게</td></tr>
+<tr><td>무엇을 했고, 얼마나 자신 있었나</td><td>2단계의 묻는 선이 맞는지 확인하게</td></tr>
+<tr><td>누가 승인했고 몇 초를 보았나</td><td>읽지 않고 누른 승인을 가려내게</td></tr>
+<tr><td>어느 점수표로 배운 몇 번째 담당인가</td><td>나빠지면 앞의 담당으로 되돌릴 수 있게</td></tr>
+<tr><td>나중에 드러난 결과</td><td>오판을 세어 기준선과 견주게</td></tr>
+</table></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>전기 요금은 하루치로는 모르지만, 지난달과 견주면 냉장고가 고장난 것을 알려 줍니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>경보가 울렸을 때 <b>누가, 무엇을, 몇 분 안에</b> 할지까지 적어 두어야 살피기가 끝납니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">변화의 크기를 바꿔 가며 어느 쪽이 먼저 알아채는지 겨뤄 보세요.</say>
+<say who="sia" e="e07">7일을 더하면 작은 변화가 잘 보여요.</say>
+<say who="x1" e="e09">큰 사고가 났는데 일주일 평균을 기다릴 거야?</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 4</span>누가 먼저 알아챌까</h3>
+<p class="how">31일째부터 오판이 늘어납니다. 빨간 막대는 하루 기준을, 빨간 선은 7일 기준을 넘은 날입니다.</p>
+<div class="ctrl"><div class="group" id="t4S"><span class="glabel">하루 오판 3건이</span><button class="bt" data-v="4.5" aria-pressed="false">4.5건으로</button><button class="bt" data-v="6" aria-pressed="true">6건으로</button><button class="bt" data-v="12" aria-pressed="false">12건으로</button></div><button class="bt primary" id="t4N">다른 회사로</button></div>
+<div class="cwrap"><canvas id="t4K" role="img" aria-label="날짜별 오판 수와 7일 합"></canvas></div>
+<div class="bars" id="t4B"></div>
+<p class="msg" id="t4M"></p>
+<p class="lim">이 단계의 한계: 오판이 그날 바로 드러난다고 보았습니다. 2부에서 보았듯이 막은 접속은 확인해 보지 않으면 오판인지도 모릅니다. 막은 것 가운데 일부를 꼭 확인해야 이 기준선이 살아 있습니다.</p>
+</div>
+<round no="4" title="하루 기록과 일주일 합, 어느 쪽을 봐야 할까?" win="d" id="r4">
+<cu who="sia" e="e07">일주일을 더해야 흔들림에 속지 않아요.</cu>
+<cb who="x1" e="e09">하루라도 빨리 봐야지.</cb>
+<verdict e="e10">반씩 맞았습니다. 3건이 4.5건으로 스며들 때는 7일 합이 평균 <b>14일</b>, 하루 기록이 <b>25일</b> 만에 알아챘습니다. 12건으로 뛰었을 때는 거꾸로 하루 기록이 <b>1.2일</b>, 7일 합이 <b>2.1일</b>이었어요. 둘을 함께 보면 어느 쪽이든 늦지 않습니다. 대신 아무 일도 없는 해에 울리는 헛경보가 하루 기록 1.4번, 7일 합 0.6번에서 함께 볼 때 <b>1.7번</b>으로 늘어납니다. 한 해에 두 번이 안 되니 치를 만한 값입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="담당의 하루 오판이 평소 3건인데, 이번 주는 5, 4, 6, 5, 6, 5, 6건이었습니다. 어떻게 읽을까요?" ans="b" ok="더하면 37건입니다. 기준선 35를 넘었으니 하루하루는 괜찮아 보여도 살펴볼 때입니다." no="일곱 날을 더해 기준선 35와 견주어 보세요."><o v="a">9건을 넘은 날이 없으니 괜찮다</o><o v="b">7일을 더하면 기준선을 넘으니 까닭을 찾아본다</o><o v="c">하루가 모자라 아직 아무 말도 할 수 없다</o></quiz></div>
+</section>
+
+<section class="level" id="lv5">
+<div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>조금씩 넓히기 — 천천히 가는 데에도 값이 든다</h2></div>
+<span class="lvtag g">일상: 뜨거운 국을 한 숟갈 먼저</span><span class="lvtag">방법: 단계 배포</span>
+<say who="doc" e="e07">마지막 질문입니다. 시험도 했고 장치도 갖췄습니다. 내일부터 100건을 모두 맡길까요, 10건부터 맡길까요? 늘 천천히가 답일 것 같지만, 이번에는 계산이 조금 다르게 말합니다.</say>
+<pic k="b5_5_widen"/>
+<div class="wm">
+<div class="whybox"><h4>왜 몫을 나눠 맡기나</h4>
+<ol><li><b>문제 상황</b> — 다섯에 하나는 시험에서 드러나지 않은 잘못을 품고 있다고 합시다. 오판은 사흘 뒤에야 드러납니다.</li>
+<li><b>앞 방법의 한계</b> — 살피기는 오판이 <b>드러난 뒤에</b> 울립니다. 드러나기 전 며칠의 피해는 막지 못합니다.</li>
+<li><b>해법</b> — 모르는 며칠 동안 맡겨 둔 양을 줄입니다. 대신 잘 배운 담당이 일할 기회도 함께 줄어듭니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 뜨거운지 모르는 국은 한 숟갈만 먼저 먹어요. 미지근한 국이라면 그럴 필요가 없고요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">천천히 하면 손해 볼 일은 없지 않아요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 가능성을 곱해 더하는 기댓값이에요. 90일 동안의 손해(모의실험 평균)로 셈합니다.</p>
+<div class="tb"><table class="ftab">
+<tr><th></th><th>잘 배운 담당</th><th>잘못 배운 담당</th></tr>
+<tr><td>한 번에</td><td>1,968</td><td>10,581</td></tr>
+<tr><td>10 → 30 → 100%</td><td>2,977</td><td>9,986</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 다섯에 하나가 잘못 배웠다면<br>한 번에: 0.8 × 1,968 + 0.2 × 10,581 ≈ <b>3,691</b><br>천천히: 0.8 × 2,977 + 0.2 × 9,986 ≈ <b>4,379</b></p>
+<say who="asst" e="e15">어? 한 번에 맡기는 쪽이 더 낫게 나왔어요!</say>
+</div></div>
+<div class="dg" id="dgRoll"><h4>움직이는 도해 · 잘못 배운 담당의 첫 8일</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>새 문구점은 그냥 들어가 보지만, 새 병원은 작은 일로 먼저 가 봅니다. 틀렸을 때 잃는 것이 다르니까요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>되돌릴 수 있고 손해가 작은 일은 <b>빨리</b> 맡기고, 한 번의 잘못이 큰 일은 <b>작게</b> 시작합니다. 모든 일에 같은 절차를 쓰지 않습니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">틀린 판단 하나의 손해를 10에서 100까지 올려 보세요. 어디에서 답이 뒤집히나요?</say>
+<say who="robo" e="e16">한 번에 갑시다! 이번에는 계산도 제 편입니다!</say>
+<say who="fly" e="e09">그 계산, 손해가 10일 때 얘기잖아.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 5</span>얼마나 빨리 넓힐까</h3>
+<p class="how">세 가지 방법을 1,000번씩 겪게 한 90일 평균 손해입니다. 막대가 짧을수록 좋습니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">틀린 판단 1건의 손해</span><input type="range" id="t5W" min="10" max="100" step="10" value="10"><span class="val" id="t5WV"></span></label><label class="group"><span class="glabel">잘못 배웠을 가능성</span><input type="range" id="t5Q" min="0" max="0.5" step="0.05" value="0.2"><span class="val" id="t5QV"></span></label></div>
+<div class="bars" id="t5B"></div>
+<div class="readout" id="t5O"></div>
+<p class="msg" id="t5M"></p>
+<p class="lim">이 단계의 한계: 잘못 배웠을 가능성을 안다고 보았습니다. 1단계의 그림자 시험을 오래 할수록 이 가능성이 내려가고, 그만큼 빨리 넓혀도 됩니다. 시험과 넓히기는 서로 바꿔 쓸 수 있는 보험입니다.</p>
+</div>
+<round no="5" title="맡기는 몫은 언제나 천천히 넓혀야 할까?" win="d" id="r5">
+<cu who="robo" e="e16">한 번에 맡기는 편이 이득입니다!</cu>
+<cb who="fly" e="e09">천천히 가야 크게 안 다쳐.</cb>
+<verdict e="e10">이번에는 주판봇도 반은 맞았습니다. 틀린 판단 하나의 손해가 10인 이 회사에서는 한 번에 맡기는 쪽이 평균 <b>3,691</b>, 천천히가 <b>4,379</b>예요. 손해가 100인 곳에서는 <b>14,615</b> 대 <b>13,542</b>로 뒤집힙니다. 갈림길은 50 언저리였습니다. 초파리 연구원의 말은 <b>가장 나쁜 경우</b>에서 늘 맞습니다. 잘못 배운 담당이 들어왔을 때는 손해가 10이든 100이든 천천히 쪽이 덜 잃었어요. 평균을 볼지 가장 나쁜 경우를 볼지는, 그 손해를 감당할 수 있는지에 달렸습니다.</verdict>
+</round>
+<div class="quiz"><quiz q="다음 가운데 '작게 시작해 천천히 넓히기'가 가장 어울리는 일은?" ans="c" ok="한 번의 잘못이 크고 되돌리기 어렵습니다. 모르는 며칠 동안 맡긴 양을 줄이는 값을 치를 만해요." no="틀렸을 때 잃는 것이 가장 크고 되돌리기 어려운 일을 찾아보세요."><o v="a">사내 게시판 글에 꼬리표 붙이기</o><o v="b">회의실 예약 시간 추천하기</o><o v="c">병원 연결망에서 의심스러운 장비를 떼어 내기</o></quiz></div>
+</section>
+
+<section class="level" id="duel">
+<h2>마지막 대결 — 배치 계획서 설계실</h2>
+<pic k="b5_6_plan"/>
+<say who="doc" e="e08">다섯 가지를 한 장에 모읍니다. 계획서를 쓰면 회사의 세 가지 해를 200번씩 겪어 봅니다. 어떤 해가 올지는 미리 알 수 없습니다.</say>
+<div class="tb"><table>
+<tr><th>어떤 해</th><th>무슨 일이 있나</th></tr>
+<tr><td>평온한 해</td><td>잘 배운 담당이 한 해 내내 잘 일함</td></tr>
+<tr><td>잘못 배운 해</td><td>처음부터 100번에 30번 틀리는 담당이 들어옴</td></tr>
+<tr><td>평소가 바뀐 해</td><td>잘 일하다가 중간의 어느 날부터 30번 틀림</td></tr>
+</table></div>
+<p class="sub">문제를 알아채면 14일 동안 사람이 대신하고, 담당을 고쳐서 다시 들입니다. 모두 사람이 하면 어느 해든 한 해 손해는 40,150입니다(틀린 판단 1건의 손해가 10일 때).</p>
+<div class="talk">
+<say who="robo" e="e16">시험은 이미 봤습니다! 묻지 않고, 한도 없이, 첫날부터 <b>전부</b> 맡깁니다! 평온한 해에는 이게 제일 쌉니다!</say>
+<say who="fly" e="e09">일주일 그림자 시험, 자신 없는 10%는 묻기, 하루 30번 한도, 두 가지 살피기, 10%부터 넓히기.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 6</span>배치 계획서</h3>
+<p class="how">두 팀의 계획서를 불러온 뒤, 장치를 하나씩 켜고 끄며 어느 장치가 제값을 하는지 찾아보세요.</p>
+<div class="ctrl" id="t6P"><button class="bt" data-v="0,0,0,none,all,10">USER팀 계획서</button><button class="bt dark" data-v="7,0.1,30,both,slow,10">초파리와 features팀 계획서</button></div>
+<div class="plan">
+<label class="group"><span class="glabel">1 그림자 시험</span><input type="range" id="p_shadow" min="0" max="30" step="1" value="0"><span class="val" id="p_shadowV"></span></label>
+<label class="group"><span class="glabel">2 사람에게 묻는 비율</span><input type="range" id="p_ask" min="0" max="0.5" step="0.05" value="0"><span class="val" id="p_askV"></span></label>
+<div class="group" id="p_limit"><span class="glabel">3 하루 한도</span><button class="bt" data-v="0" aria-pressed="true">없음</button><button class="bt" data-v="30" aria-pressed="false">30번</button></div>
+<div class="group" id="p_watch"><span class="glabel">4 살피기</span><button class="bt" data-v="none" aria-pressed="true">안 함</button><button class="bt" data-v="day" aria-pressed="false">하루</button><button class="bt" data-v="week" aria-pressed="false">7일 합</button><button class="bt" data-v="both" aria-pressed="false">둘 다</button></div>
+<div class="group" id="p_roll"><span class="glabel">5 넓히기</span><button class="bt" data-v="all" aria-pressed="true">한 번에</button><button class="bt" data-v="slow" aria-pressed="false">10→30→100%</button></div>
+<div class="group" id="p_w"><span class="glabel">틀린 판단 1건의 손해</span><button class="bt" data-v="10" aria-pressed="true">10 사무실</button><button class="bt" data-v="100" aria-pressed="false">100 병원</button></div>
+</div>
+<div class="ctrl"><button class="bt primary" id="t6Go">세 가지 해 겪어 보기</button></div>
+<div class="bars" id="t6B"></div>
+<div class="readout" id="t6O"></div>
+<div class="cwrap"><canvas id="t6K" role="img" aria-label="세 가지 해의 손해가 쌓이는 모습"></canvas></div>
+<p class="msg" id="t6M">두 팀의 계획서를 차례로 불러와 비교해 보세요.</p>
+<h4 style="margin-top:16px">설계 과제 3개</h4>
+<div class="mission" id="m1"><b>과제 1</b> 사무실(손해 10)에서 세 가지 해 모두 10,000을 넘지 않는 계획서를 만드세요. 초파리 팀보다 더 아껴야 합니다. <span class="res"></span></div>
+<div class="mission" id="m2"><b>과제 2</b> 잘못 배운 해는 15,000 아래로 막으면서 평소가 바뀐 해에는 30,000 넘게 잃는 계획서를 찾으세요. 시험만 믿은 회사입니다. <span class="res"></span></div>
+<div class="mission" id="m3"><b>과제 3</b> 병원(손해 100)에서 가장 나쁜 해를 35,000 아래로 막으세요. 힌트는 2단계 퀴즈에 있습니다. <span class="res"></span></div>
+</div>
+<div class="tb"><table>
+<tr><th>계획서 (손해 10)</th><th>평온한 해</th><th>잘못 배운 해</th><th>평소가 바뀐 해</th></tr>
+<tr><td style="color:var(--user);font-weight:700">USER팀: 장치 없이 전부</td><td>10,935</td><td><b style="color:#c2410c">109,397</b></td><td>61,625</td></tr>
+<tr><td style="font-weight:700">초파리와 features팀: 다섯 장치</td><td><b>9,450</b></td><td><b>11,315</b></td><td><b>12,912</b></td></tr>
+<tr><td>다섯 장치에서 살피기만 뺌</td><td>9,436</td><td>11,300</td><td><b style="color:#c2410c">35,808</b></td></tr>
+<tr><td>다섯 장치에서 시험과 천천히 넓히기를 뺌</td><td>7,826</td><td>9,697</td><td>9,686</td></tr>
+</table></div>
+<p class="sub">세 가지 해를 200번씩 겪은 평균입니다.</p>
+<round no="6" title="성적이 좋은 담당이라면 처음부터 전부 맡겨도 될까?" win="b" id="r6">
+<cu who="robo" e="e16">평온한 해에는 장치가 다 낭비입니다!</cu>
+<cb who="fly" e="e09">평온한 해인지는 해가 끝나야 알아.</cb>
+<verdict e="e10">초파리 연구원의 말이 맞습니다. 장치 없이 전부 맡기면 잘못 배운 해에 <b>109,397</b>, 사람이 모두 할 때의 두 배가 넘습니다. 다섯 장치를 갖추면 <b>11,315</b>예요. 평온한 해에도 자신 없는 10%를 물어본 덕에 오히려 덜 잃었습니다(9,450 대 10,935). 하지만 장치마다 값은 다릅니다. 살피기를 빼면 평소가 바뀐 해에 35,808로 뛰고, 이 사무실에서는 그림자 시험과 천천히 넓히기를 빼도 9,697로 더 낫습니다. 병원처럼 손해가 100인 곳에서 그림자 시험을 빼면 잘못 배운 해의 손해가 47,553에서 50,904로 늘어납니다. <b>무엇을 켤지는 틀렸을 때의 값이 정합니다.</b></verdict>
+</round>
+</section>
+
+<section class="level" id="check">
+<h2>AI 판단 코너 — "승인율 99%"</h2>
+<div class="aicheck"><h4>이 보고서, 그대로 믿어도 될까?</h4>
+<p>AI에게 석 달 동안의 승인 기록을 맡겼더니 이렇게 썼다고 해 봅시다. <b>"담당자는 AI가 올린 9,000건 가운데 99%를 그대로 승인했습니다. 사람과 AI의 판단이 거의 같으므로 승인 절차를 없애도 됩니다."</b></p>
+<say who="robo" e="e16">99%면 거의 만점입니다! 도장은 이제 필요 없습니다!</say>
+<say who="doc" e="e09">99%는 두 가지로 읽을 수 있습니다. AI가 정말 잘했거나, <b>사람이 읽지 않고 눌렀거나.</b> 숫자만으로는 어느 쪽인지 알 수 없어요.</say>
+<div class="tb"><table>
+<tr><th>물어볼 것</th><th>알 수 있는 것</th></tr>
+<tr><td>① 한 건을 몇 초 동안 보았나?</td><td>9,000건을 90일로 나누면 하루 100건. 2단계에서 꼼꼼히 볼 수 있던 수는 30건</td></tr>
+<tr><td>② 일부러 넣은 틀린 판단을 잡아냈나?</td><td>가끔 정답을 아는 문제를 섞어, 승인하는 사람이 깨어 있는지 확인</td></tr>
+<tr><td>③ 승인한 것 가운데 나중에 틀린 것은?</td><td>결과를 되짚지 않은 승인율은 성적이 아니라 습관의 기록</td></tr>
+</table></div>
+<say who="x2" e="e16">승인율이 높다는 건 사람이 필요 없다는 증거가 아니야. 사람이 지쳤다는 증거일 수도 있지.</say>
+<say who="doc" e="e10">사람을 끼워 넣는 것으로 안전이 끝나지 않습니다. <b>그 사람이 정말 볼 수 있게</b> 해 주어야 합니다.</say>
+</div>
+</section>
+
+<section class="level" id="field">
+<h2>실제 연구에서는 — 오래된 지혜와 새로운 기준</h2>
+<say who="doc" e="e08">오늘의 다섯 가지는 새로 지어낸 것이 아닙니다. 의학, 항공, 컴퓨터 보안이 먼저 겪고 남긴 것들입니다.</say>
+<div class="papers">
+<div class="paper"><h4>아무 일도 없었다면 괜찮은가 (1983)</h4><p>핸리와 리프먼핸드는 의학 학술지에서 <b>사고 0건을 어떻게 읽을지</b> 다루었습니다. 시험 횟수로 3을 나누는 간단한 셈이 여기서 널리 퍼졌습니다.</p><p class="glabel">1단계 · 참고문헌 1</p></div>
+<div class="paper"><h4>사람은 기계를 얼마나 꼼꼼히 볼까 (2010)</h4><p>파라슈라만과 만자이는 자동화를 믿고 덜 살피게 되는 현상을 정리했습니다. 초보자뿐 아니라 <b>전문가에게도</b> 나타나고, 단순한 연습으로는 사라지지 않는다고 보았습니다.</p><p class="glabel">2단계와 AI 판단 코너 · 참고문헌 2</p></div>
+<div class="paper"><h4>넘길 줄 아는 모델 (2018)</h4><p>매드러스 외 연구진은 모델이 혼자 답하는 대신 <b>뒤에 있는 사람의 실력까지 헤아려</b> 넘길지 정하도록 배우게 했습니다.</p><p class="glabel">2단계 · 참고문헌 3</p></div>
+<div class="paper"><h4>꼭 필요한 권한만 (1975)</h4><p>솔처와 슈뢰더가 정리한 컴퓨터 보호의 설계 원칙 가운데 하나가 <b>최소 권한</b>입니다. 일을 마치는 데 필요한 만큼만 권한을 준다는 생각으로, 지금도 보안의 기본입니다.</p><p class="glabel">3단계 · 참고문헌 4</p></div>
+</div>
+<details class="more"><summary>더 알아보기 — 기관의 기준은 어떻게 생겼나</summary>
+<p>미국 표준기술연구소(NIST)의 AI 위험 관리 틀은 할 일을 <b>다스리기, 파악하기, 재기, 관리하기</b> 네 가지로 나눕니다(참고문헌 5). 이 페이지의 시험과 살피기는 '재기'에, 한도와 되돌리기는 '관리하기'에 가깝습니다. 2023년에 나온 첫 판이며, 누리집에는 개정 작업이 진행 중이라고 적혀 있습니다.</p>
+<p>이 페이지의 다섯 장치는 이 기준을 옮긴 것이 아니라 이해를 돕는 단순한 모형입니다. 실제로 적용할 때는 여러분의 나라와 업종의 법과 기준을 먼저 확인하세요.</p></details>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 배치 계획서 한 장</h2>
+<div class="tb"><table>
+<tr><th>단계</th><th>계획서에 적을 문장</th><th>흔한 실수</th></tr>
+<tr><td>1 시험</td><td>몇 건을 견주었고, 사고율은 많아야 몇 %인가</td><td>0건을 0%로 읽는다</td></tr>
+<tr><td>2 묻는 선</td><td>틀릴 가능성이 몇 %를 넘으면 누구에게 묻는가</td><td>전부 묻고, 아무도 읽지 않는다</td></tr>
+<tr><td>3 한도</td><td>하루 몇 번까지, 어떤 행동까지 맡기는가</td><td>너무 빠듯해서 결국 꺼 버린다</td></tr>
+<tr><td>4 살피기</td><td>무엇을 세고, 몇을 넘으면 누가 멈추는가</td><td>하루 숫자만 본다</td></tr>
+<tr><td>5 넓히기</td><td>지금 몇 %를 맡겼고, 다음으로 넘어갈 조건은</td><td>모든 일에 같은 속도를 쓴다</td></tr>
+</table></div>
+<h3>다섯 편을 마치며</h3>
+<div class="tb"><table>
+<tr><th>편</th><th>한 줄로</th></tr>
+<tr><td>1부 배달 로봇</td><td>시키지 말고 점수를 설계한다</td></tr>
+<tr><td>2부 문지기</td><td>놓침과 헛차단의 값이 경계선을 정한다</td></tr>
+<tr><td>3부 행동</td><td>오늘의 행동이 내일의 상황을 만든다</td></tr>
+<tr><td>4부 상대</td><td>들켜도 무너지지 않는 방어를 고른다</td></tr>
+<tr><td>5부 현장</td><td>틀렸을 때의 값이 맡기는 방법을 정한다</td></tr>
+</table></div>
+<div class="final" style="margin-top:16px"><b style="color:var(--judge)">한 문장으로</b><p style="margin:.3em 0 0">믿고 맡긴다는 것은 지켜보지 않는다는 뜻이 아니라, <b>틀려도 괜찮도록 준비해 두었다</b>는 뜻입니다.</p></div>
+<h3>모형의 한계</h3>
+<p class="sub">이 페이지의 회사는 단순한 모형이고 값은 모두 가정입니다. 담당의 실력을 '100번에 3번'과 '100번에 30번' 두 가지로만 나누었고, 사람의 피로도 한도 하나로 줄였습니다. 실제 배치의 근거로 쓰지 마세요.</p>
+<h3>이 모의실험에 쓴 값</h3>
+<div class="tb"><table>
+<tr><th>항목</th><th>값 (모두 가정)</th></tr>
+<tr><td>하루 판단</td><td>100건. 사람이 보는 품 1, 틀린 판단 1건의 손해 10</td></tr>
+<tr><td>틀리는 비율</td><td>사람 1%, 잘 배운 담당 3%, 잘못 배운 담당 30%</td></tr>
+<tr><td>자신 없는 정도</td><td>자신 없는 쪽부터 줄 세웠을 때 틀릴 가능성이 30%에서 0%로 빠르게 줄어듦</td></tr>
+<tr><td>사람이 꼼꼼히 보는 한도</td><td>하루 30건</td></tr>
+<tr><td>행동 횟수</td><td>평소 하루 평균 20번, 고장난 날 80번(그 가운데 60번이 틀림)</td></tr>
+<tr><td>오판이 드러나는 때</td><td>5단계와 마지막 대결에서는 사흘 뒤</td></tr>
+<tr><td>고치는 기간</td><td>14일, 그동안은 사람이 모두 봄</td></tr>
+</table></div>
+<h3>참고문헌</h3>
+<ol class="reflist">
+<li>Hanley, J. A., &amp; Lippman-Hand, A. (1983). If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators. <i>JAMA</i>, 249(13), 1743–1745. <a href="https://doi.org/10.1001/jama.1983.03330370053031">doi:10.1001/jama.1983.03330370053031</a></li>
+<li>Parasuraman, R., &amp; Manzey, D. H. (2010). Complacency and Bias in Human Use of Automation: An Attentional Integration. <i>Human Factors</i>, 52(3), 381–410. <a href="https://doi.org/10.1177/0018720810376055">doi:10.1177/0018720810376055</a></li>
+<li>Madras, D., Pitassi, T., &amp; Zemel, R. (2018). Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer. <i>NeurIPS 2018</i>. <a href="https://arxiv.org/abs/1711.06664">arXiv:1711.06664</a></li>
+<li>Saltzer, J. H., &amp; Schroeder, M. D. (1975). The Protection of Information in Computer Systems. <i>Proceedings of the IEEE</i>, 63(9), 1278–1308. <a href="https://web.mit.edu/Saltzer/www/publications/protection/">저자 공개본</a></li>
+<li>National Institute of Standards and Technology (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). NIST AI 100-1. <a href="https://doi.org/10.6028/NIST.AI.100-1">doi:10.6028/NIST.AI.100-1</a></li>
+</ol>
+</section>
+
+<section class="level" id="outro" style="border-bottom:0">
+<h2>연구실을 나서며</h2>
+<pic k="b5_7_outro"/>
+<say who="robo" e="e20">열쇠를 하나만 받았을 때는 서운했습니다. 그런데 하나라서… 틀려도 혼나지 않았습니다.</say>
+<say who="fly" e="e16">다음 달에 하나 더 줄게. 기록 보고.</say>
+<say who="asst" e="e01">점수를 정하는 일로 시작해서, 맡기는 방법을 정하는 일로 끝났네요!</say>
+<say who="x3" e="e16">난 계속 올 거야. 심심하지 않게.</say>
+<say who="doc" e="e08">로봇에게 길을 알려 주지 않고 점수만 주었던 첫날을 기억하시나요? 다섯 편 내내 우리가 설계한 것은 로봇이 아니라 <b>로봇이 놓인 자리</b>였습니다. 긴 길을 함께 와 주셔서 고맙습니다. 이제 연습장에서 직접 운영해 보세요.</say>
+<p><a class="bt primary" style="display:inline-flex;text-decoration:none;align-items:center" href="practice.html">마지막 장 · 실전 연습장 열기</a></p>
+<p>이어서 읽기: <a href="index.html">시리즈 차례</a> · <a href="04_opponent.html">4부 상대가 배우기 시작하면</a></p>
+</section>
+</main>
+<board/>
+<pagejs>
+var $=function(i){return document.getElementById(i);}, redraw=[];
+function msg(id,t,c){ $(id).className='msg '+(c||''); $(id).textContent=t; }
+function busy(b,fn){ b.disabled=true; setTimeout(function(){ fn(); b.disabled=false; },30); }
+function card(t,v,c){ return '<div class="'+(c||'')+'">'+t+'<b>'+v+'</b></div>'; }
+function bar(n,v,mx,c,t){ return '<div class="bar"><span>'+n+'</span><span class="track"><span class="fill" style="display:block;width:'+Math.max(0,Math.min(100,100*v/mx))+'%;background:'+c+'"></span></span><b>'+t+'</b></div>'; }
+function win(i,t){ $(i).classList.add('done'); $(i).querySelector('.res').innerHTML='<b style="color:var(--ok)">'+t+'</b>'; }
+var pc=function(v){return Math.round(v*100)+'%';}, nf=function(v){return Math.round(v).toLocaleString('ko-KR');};
+/* 도구 1 */
+var p1=.01,NS=[10,30,50,100,200,300,600,1000,3000];
+function up1(){ var n=NS[+$('t1N').value],q=FD.clean(p1,n),r=RL.rng(n+7),h='',ok=0,i; for(i=0;i<100;i++){ var k=r()<q; if(k) ok++; h+='<i class="'+(k?'ok':'')+'"></i>'; } $('t1B').innerHTML=h; $('t1NV').textContent=n.toLocaleString()+'번'; $('t1O').innerHTML=card('무사고로 마칠 가능성',q<.001?'0.1% 미만':(100*q).toFixed(q<.1?1:0)+'%',q>.2?'bad':q<.06?'good':'')+card('100대 가운데 무사고',ok+'대')+card('0건일 때 읽는 법','많아야 '+(300/n>=1?+(300/n).toFixed(1):(300/n).toFixed(1))+'%'); msg('t1M',q>.2?'사고를 내는 담당인데도 합격하는 일이 잦습니다. 이 사고율을 가려내기에는 시험이 짧아요.':q>.06?'많이 걸러지지만 아직 새어 나가는 담당이 있습니다.':'이만큼 시험하면 이런 담당은 대부분 걸립니다. 3 ÷ '+n.toLocaleString()+'이 진짜 사고율 언저리거나 그보다 작아졌어요.',q>.2?'bad':q<.06?'ok':''); }
+LAB.seg('t1S',function(v){p1=+v;up1();}); $('t1N').oninput=up1; up1();
+/* 도구 2 */
+function up2(){ var a=+$('t2A').value,c=+$('t2C').value,z=FD.ask(a,c),m={cost:1e9},i,L=[]; for(i=0;i<=100;i++){ var q=FD.ask(i/100,c); L.push([i/100,q.cost]); if(q.cost<m.cost) m={cost:q.cost,a:i/100}; } $('t2AV').textContent=pc(a); $('t2CV').textContent=c+'건'; $('t2O').innerHTML=card('사람이 넘겨받은 일',Math.round(z.asked)+'건')+card('읽지 않고 승인',Math.round(z.asked-z.seen)+'건',z.asked-z.seen>.5?'bad':'')+card('하루 오판',z.wrong.toFixed(2)+'건')+card('하루 손해',z.cost.toFixed(1),z.cost<m.cost*1.06?'good':z.cost>50?'bad':''); var P=new LAB.Plot($('t2K'),{x0:0,x1:1.03,y0:0,y1:130,ratio:.36,minH:210,maxH:290,gx:.25,xfmt:pc,xlab:'묻는 비율',ylab:'하루 손해'}); P.clear(); P.line(L,'#1d2230',3); P.vline(Math.min(1,c/100),'#8b93a5',[5,4],''); P.dot(a,z.cost,'#2563eb',7); msg('t2M',a===0?'담당이 혼자 정합니다. 헷갈리는 판단까지 그대로 나갑니다.':z.asked>z.seen+.5?'사람의 한도를 넘었습니다. 넘은 만큼은 읽지 않고 승인되어, 오판이 다시 늘어납니다.':z.cost<m.cost*1.06?'가장 나은 자리 근처입니다. 틀리기 쉬운 판단만 사람에게 갔어요.':a<m.a?'조금 더 물어보면 오판이 크게 줄어듭니다.':'오판은 줄지만, 맡겨도 될 일에 사람의 품이 들어갑니다.',z.asked>z.seen+.5?'bad':z.cost<m.cost*1.06?'ok':''); }
+['t2A','t2C'].forEach(function(i){$(i).oninput=up2;}); up2(); redraw.push(up2);
+/* 도구 3 */
+var w3=10;
+function up3(){ var L=+$('t3L').value,d=+$('t3D').value,z=FD.limit(L,w3,d),pt=[],b={total:1e9},i; for(i=5;i<=80;i++){ var q=FD.limit(i,w3,d); pt.push([i,q.total]); if(q.total<b.total) b={total:q.total,L:i}; } $('t3LV').textContent=L===80?'사실상 없음':L+'번'; $('t3DV').textContent=d+'일'; $('t3O').innerHTML=card('평온한 날 떠안는 값(한 해)',nf(z.calm))+card('고장난 '+d+'일의 손해',nf(z.brk))+card('한 해 합계',nf(z.total),z.total<b.total*1.05?'good':z.total>b.total*2?'bad':'')+card('가장 나은 한도',b.L+'번'); var mx=Math.max(1500,Math.min(pt[75][1]*1.35,12000)),P=new LAB.Plot($('t3K'),{x0:5,x1:80,y0:0,y1:mx,ratio:.36,minH:210,maxH:290,gx:15,xlab:'하루 한도',ylab:'한 해 손해'}); P.clear(); P.line(pt.filter(function(q){return q[1]<=mx;}),'#1d2230',3); P.vline(20,'#8b93a5',[5,4],'평소 20번'); if(z.total<=mx) P.dot(L,z.total,'#2563eb',7); msg('t3M',L<23&&z.total>b.total*1.05?'평온한 날에도 자주 걸려 일이 사람에게 넘어갑니다. 이런 한도는 결국 누군가 꺼 버리기 쉽습니다.':z.total<b.total*1.05?'평소에는 거의 걸리지 않고, 고장난 날에는 확실히 멈추는 자리입니다.':'고장난 날 멈추는 때가 늦습니다. 평소의 20번에 조금 더 가까이 내려 보세요.',z.total<b.total*1.05?'ok':'bad'); }
+['t3L','t3D'].forEach(function(i){$(i).oninput=up3;}); LAB.seg('t3S',function(v){w3=+v;up3();}); up3(); redraw.push(up3);
+/* 도구 4 */
+var m4=6,s4=2,dl={};
+function up4(){ var x=FD.watch(RL.rng(s4),3,m4,30,80),a=[],b=[],hd=-1,hw=-1,i,k,S; for(i=0;i<80;i++){ S=0; for(k=0;k<7&&i>=k;k++) S+=x[i-k]; if(i>=6) a.push([i+1,S/7]); if(i>=30){ if(hd<0&&x[i]>=9) hd=i-29; if(hw<0&&S>=35) hw=i-29; } } var P=new LAB.Plot($('t4K'),{x0:0,x1:81,y0:0,y1:Math.max(14,m4*1.9),ratio:.36,minH:220,maxH:300,gx:10,xlab:'날짜',ylab:'하루 오판(막대) · 7일 평균(선)'}); P.clear(); var c=P.ctx; for(i=0;i<80;i++){ c.fillStyle=x[i]>=9?'#e0703f':'#c5d0ea'; c.fillRect(P.X(i+.62),P.Y(x[i]),Math.max(2,P.X(1)-P.X(.24)),P.Y(0)-P.Y(x[i])); } P.hline(9,'#c2410c',[6,4],'하루 기준 9'); P.hline(5,'#2563eb',[6,4],'7일 기준 (합 35 = 평균 5)'); P.vline(30.5,'#f08a24',[4,4],''); P.line(a,'#2563eb',2.8); var d=dl[m4]||(dl[m4]=['day','week','both'].map(function(h){return FD.delay(m4,h,2000).days;})),mx=Math.max.apply(null,d); $('t4B').innerHTML=bar('하루 기록',d[0],mx,'#e0703f',d[0].toFixed(1)+'일')+bar('7일 합',d[1],mx,'#2563eb',d[1].toFixed(1)+'일')+bar('둘 다',d[2],mx,'#15803d',d[2].toFixed(1)+'일'); var f=function(v){return v<0?'50일 안에 못 알아챔':v+'일 만에';}; msg('t4M','이 회사에서는 하루 기록이 '+f(hd)+', 7일 합이 '+f(hw)+(hw<0?'했습니다':' 알아챘습니다')+'. 막대는 회사 2,000곳의 평균입니다.'); }
+LAB.seg('t4S',function(v){m4=+v;up4();}); $('t4N').onclick=function(){s4++;up4();}; up4(); redraw.push(up4);
+/* 도구 5 */
+var PL=[['한 번에 100%',[[1,999]]],['30 → 100%',[[.3,7],[1,999]]],['10 → 30 → 100%',[[.1,7],[.3,7],[1,999]]]],mem={};
+function roll(i,bad,w){ var k=[i,bad,w].join(); if(mem[k]) return mem[k]; var l=0,s; for(s=1;s<=1000;s++) l+=FD.roll(PL[i][1],bad,w,s).loss/1000; return mem[k]=l; }
+function up5(){ var w=+$('t5W').value,q=+$('t5Q').value,L=PL.map(function(_,i){var a=roll(i,false,w),b=roll(i,true,w);return {g:a,b:b,e:(1-q)*a+q*b};}),hum=90*(100+w),mx=Math.max.apply(null,L.map(function(z){return z.e;}).concat([hum])),bi=0; L.forEach(function(z,i){if(z.e<L[bi].e) bi=i;}); $('t5WV').textContent=w; $('t5QV').textContent=pc(q); $('t5B').innerHTML=PL.map(function(z,i){return bar(z[0],L[i].e,mx,i===bi?'#15803d':'#8b93a5',nf(L[i].e));}).join('')+bar('모두 사람이',hum,mx,'#c5d0ea',nf(hum)); $('t5O').innerHTML=card('잘못 배웠을 때 · 한 번에',nf(L[0].b),'bad')+card('잘못 배웠을 때 · 10%부터',nf(L[2].b))+card('잘 배웠을 때 · 천천히 간 값','+'+nf(L[2].g-L[0].g)); msg('t5M',bi===0?'평균으로는 한 번에 맡기는 쪽이 낫습니다. 천천히 가는 동안 놓친 일이 더 아까운 경우예요.':'평균으로도 나눠 맡기는 쪽이 낫습니다. 한 번의 잘못이 비싸지자 답이 뒤집혔어요.',bi===0?'':'ok'); }
+$('t5W').oninput=$('t5Q').oninput=up5; up5();
+/* 도구 6 */
+var o6={shadow:0,ask:0,limit:0,watch:'none',roll:'all',w:10},YR=[['calm','평온한 해','#15803d'],['bad','잘못 배운 해','#c2410c'],['change','평소가 바뀐 해','#f08a24']],last6=null;
+function lab6(){ $('p_shadowV').textContent=o6.shadow?o6.shadow+'일':'없음'; $('p_askV').textContent=pc(o6.ask); }
+function press(id,v){ $(id).querySelectorAll('.bt').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===String(v));}); }
+$('p_shadow').oninput=function(){o6.shadow=+this.value;lab6();}; $('p_ask').oninput=function(){o6.ask=+this.value;lab6();};
+LAB.seg('p_limit',function(v){o6.limit=+v;}); LAB.seg('p_watch',function(v){o6.watch=v;}); LAB.seg('p_roll',function(v){o6.roll=v;}); LAB.seg('p_w',function(v){o6.w=+v;}); lab6();
+$('t6P').querySelectorAll('.bt').forEach(function(b){ b.onclick=function(){ var q=b.getAttribute('data-v').split(','); o6={shadow:+q[0],ask:+q[1],limit:+q[2],watch:q[3],roll:q[4],w:+q[5]}; $('p_shadow').value=o6.shadow; $('p_ask').value=o6.ask; press('p_limit',o6.limit); press('p_watch',o6.watch); press('p_roll',o6.roll); press('p_w',o6.w); lab6(); run6(); }; });
+function draw6(){ if(!last6) return; var C=YR.map(function(y){return FD.year(last6,y[0],303).L;}),hum=365*(100+last6.w),mx=Math.min(hum*1.6,Math.max(hum,Math.max.apply(null,C.map(function(L){return L[364].cum;})))*1.05),P=new LAB.Plot($('t6K'),{x0:0,x1:365,y0:0,y1:mx,ratio:.38,minH:220,maxH:310,gx:60,yfmt:function(v){return v>=10000?+(v/10000).toFixed(1)+'만':v>=1000?+(v/1000).toFixed(1)+'천':v;},xlab:'날짜',ylab:'쌓인 손해'}); P.clear(); P.line([[0,0],[365,hum]],'#b9c0cf',2,[6,5]); C.forEach(function(L,i){ P.line(L.map(function(z,d){return [d+1,z.cum];}).filter(function(q){return q[1]<=mx;}),YR[i][2],2.8); }); P.text(14,mx*.9,'회색 점선: 모두 사람이 할 때','#5d6577','left',12.5); }
+function run6(){ msg('t6M','세 가지 해를 200번씩 겪는 중…'); busy($('t6Go'),function(){ var o=last6=JSON.parse(JSON.stringify(o6)),F=YR.map(function(y){return FD.years(o,y[0],200);}),L=F.map(function(z){return z.loss;}),w=Math.max.apply(null,L),hum=365*(100+o.w),mx=Math.max(hum,w); $('t6B').innerHTML=YR.map(function(y,i){return bar(y[1],L[i],mx,L[i]>hum?'#c2410c':L[i]>hum*.5?'#f08a24':'#15803d',nf(L[i]));}).join('')+bar('모두 사람이',hum,mx,'#c5d0ea',nf(hum)); $('t6O').innerHTML=card('가장 나쁜 해',nf(w),w>hum?'bad':w<hum*.5?'good':'')+card('사람이 모두 할 때보다',w>hum?'더 잃음':'덜 잃음',w>hum?'bad':'good')+card('평온한 해의 오판',Math.round(F[0].wrong)+'건'); draw6();
+  var a=o.w===10&&w<=10000,b=o.w===10&&L[1]<15000&&L[2]>30000,c=o.w===100&&w<=35000; if(a) win('m1','통과했어요. 살피기와 묻기가 제값을 하고, 이 사무실에서는 오래 기다리는 장치가 오히려 비쌌습니다.'); if(b) win('m2','통과했어요. 들어올 때는 잘 걸렀지만, 들어온 뒤에 바뀐 것은 아무도 보지 않았네요.'); if(c) win('m3','통과했어요. 틀린 판단이 비싼 곳에서는 더 자주 물어야 합니다.');
+  msg('t6M',c?'병원에서는 묻는 비율을 올린 것이 가장 크게 들었습니다.':a?'다섯 장치를 모두 켠 계획보다 가볍고 튼튼합니다.':b?'첫 시험은 훌륭했습니다. 주황 선이 꺾여 올라가는 날을 보세요.':w>hum?'차라리 사람이 모두 하는 편이 나은 해가 있습니다. 어느 장치가 그 해를 막아 줄까요?':'세 가지 해 모두 사람이 다 하는 것보다 낫습니다. 장치를 하나씩 꺼 보며 어느 것이 제값을 하는지 찾아보세요.',w>hum||b?'bad':'ok'); }); }
+$('t6Go').onclick=run6; redraw.push(draw6);
+DG.part5();
+LAB.onResize(function(){ DG.redraw(); redraw.forEach(function(f){f();}); });
+</pagejs>

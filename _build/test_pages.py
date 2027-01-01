@@ -9,7 +9,7 @@ def ck(n,c,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=sys.argv[1])
     for w in (1280,390):
-        for f in sys.argv[3].split(',') if len(sys.argv)>3 else ('index.html','01_delivery_robot.html','01b_magok_station.html','02_gatekeeper.html','03_response.html','04_opponent.html'):
+        for f in sys.argv[3].split(',') if len(sys.argv)>3 else ('index.html','01_delivery_robot.html','01b_magok_station.html','02_gatekeeper.html','03_response.html','04_opponent.html','05_deployment.html','practice.html'):
             c=b.new_context(viewport={'width':w,'height':900}); c.route('**/*',lambda r: r.continue_() if r.request.url.startswith(('file','data','blob')) else r.abort()); t=c.new_page(); er=[]
             t.on('pageerror',lambda e:er.append(str(e))); t.on('console',lambda m: er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
             t.goto('file://'+R+'/'+f); t.wait_for_timeout(700)
@@ -136,6 +136,42 @@ with sync_playwright() as p:
                 ck('4부 퀴즈 5',t.locator('.fb.ok').count()==5); ck(f'{w} 4부 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
                 if S:
                     for i in ('three','lv1','lv2','lv3','lv4','lv5','duel','check','field'): t.locator('#'+i).screenshot(path=f'{S}/g_{i}_{w}.png')
+            if f.startswith('05') or f.startswith('practice'):
+                tx=lambda i:t.inner_text('#'+i).replace('\n',' ').replace('\t',' '); cl=lambda s:t.click(s)
+                setv=lambda i,v:t.evaluate(f"(()=>{{var e=document.getElementById('{i}');e.value={v};e.dispatchEvent(new Event('input'))}})()")
+                wait=lambda b:t.wait_for_function(f"!document.querySelector('{b}').disabled",timeout=90000)
+            if f.startswith('05'):
+                for i in ('dgClean','dgAsk','dgBrake','dgDrift','dgRoll'): ck('도해 '+i,t.locator(f'#{i} canvas').count()==1 and len(t.inner_text(f'#{i} .dgcap'))>10)
+                ck('1%·100번 37%','37%' in tx('t1O') and '3%' in tx('t1O'),tx('t1O')); setv('t1N',5); ck('300번 5%','4.9%' in tx('t1O'),tx('t1O'))
+                for a,e in ((0,('3.00건','30.0')),(.1,('1.15건','21.5')),(1,('2.40건','124.0'))): setv('t2A',a); ck(f'묻기 {a}',all(x in tx('t2O') for x in e),tx('t2O'))
+                setv('t2C',100); ck('사람이 다 보면 1.00','1.00건' in tx('t2O'))
+                for l,e in ((80,'1,800'),(30,'837'),(10,'4,088')): setv('t3L',l); ck(f'한도 {l}',e in tx('t3O'),tx('t3O'))
+                setv('t3L',30); cl('#t3S [data-v="2"]'); ck('되돌릴 수 있음 297','297' in tx('t3O'),tx('t3O'))
+                for m,e in (('4.5',('24.9일','14.0일')),('12',('1.2일','2.1일')),('6',('6.7일','5.3일'))): cl(f'#t4S [data-v="{m}"]'); ck('살피기 '+m,all(x in tx('t4B') for x in e),tx('t4B'))
+                ck('넓히기 10',all(x in tx('t5B') for x in ('3,691','4,379')),tx('t5B')); setv('t5W',50); ck('넓히기 50',True,tx('t5B')); setv('t5W',100); ck('넓히기 100',all(x in tx('t5B') for x in ('14,615','13,542')),tx('t5B'))
+                for i,e in ((0,('10,935','109,397','61,625')),(1,('9,450','11,315','12,912'))): t.locator('#t6P .bt').nth(i).click(); t.wait_for_timeout(150); wait('#t6Go'); ck(f'5부 도구6 {i}',all(x in tx('t6B') for x in e),tx('t6B'))
+                go=lambda:(cl('#t6Go'),t.wait_for_timeout(150),wait('#t6Go'))
+                cl('#p_watch [data-v="none"]'); go(); ck('살피기 뺌',all(x in tx('t6B') for x in ('9,436','11,300','35,808')),tx('t6B'))
+                cl('#p_watch [data-v="both"]'); setv('p_shadow',0); cl('#p_roll [data-v="all"]'); go(); ck('가벼운 계획',all(x in tx('t6B') for x in ('7,826','9,697','9,686')),tx('t6B'))
+                cl('#p_w [data-v="100"]'); go(); ck('병원 50,904','50,904' in tx('t6B'),tx('t6B')); setv('p_shadow',7); go(); ck('병원 47,553','47,553' in tx('t6B')); setv('p_shadow',0); setv('p_ask',.3); go(); ck('5부 과제 3개',t.locator('.mission.done').count()==3,tx('t6B'))
+                for r in t.locator('.round').all(): r.locator('[data-v="b"]').first.click()
+                ck('점수판 5부',True,tx('board'))
+                for q in t.locator('.qitem').all(): q.locator(f'[data-v="{q.get_attribute("data-ans")}"]').click()
+                ck('5부 퀴즈 5',t.locator('.fb.ok').count()==5); ck(f'{w} 5부 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
+                if S:
+                    for i in ('three','lv1','lv2','lv3','lv4','lv5','duel','check','field'): t.locator('#'+i).screenshot(path=f'{S}/h_{i}_{w}.png')
+            if f.startswith('practice'):
+                ck('연습장 처음 0',t.locator('.mission.done').count()==0)
+                PL=[[dict(pud=.5),dict(pud=0,near=.3),dict(near=0,pud=.5,step=.2)],[dict(cut=3.2),dict(cut=.5),dict(shift=8,cut=4.1)],[dict(g=.95),dict(core=60),dict([('in',.3),('core',0)])],[dict(c0=.8,c1=.6,c2=.6),dict(c0=.4,c1=.4,c2=.4,c3=.4,c4=.4),dict(c3=0,c4=0,v=20,c0=.9,c1=.55,c2=.55)],[dict(ask=.1,limit=1,watch=1),dict(ask=.5),dict(w=100,ask=.3)]]
+                for i,ms in enumerate(PL):
+                    t.locator('#tabs button').nth(i).click(); ck(f'연습장 {i} 손대기 전',t.locator('.mission.done').count()==0)
+                    if S: t.locator('#work').screenshot(path=f'{S}/p_{i}_{w}a.png')
+                    for k,m in enumerate(ms):
+                        for a,v in m.items(): setv('k_'+a,v)
+                        t.wait_for_timeout(900); ck(f'연습장 {i} 과제 {k+1}','done' in t.locator('.mission').nth(k).get_attribute('class'),tx('sO'))
+                    if S: t.locator('#work').screenshot(path=f'{S}/p_{i}_{w}.png')
+                    ck(f'연습장 {i} {w} 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
+                ck('연습장 15개','15 / 15' in tx('sC'),tx('sC'))
             ck(f'{f} {w} 콘솔 오류',not er,er[:3]); c.close()
     b.close()
 print('실패',bad)

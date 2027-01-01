@@ -1,0 +1,121 @@
+<!--META {"title": "인센티브 강화학습 연구실 마지막 장 · 실전 연습장", "ctitle": "실전 연습장 — 점수표를 쥐고 직접 운영해 보기", "file": "practice.html", "og": "og_index.jpg", "cite": "마지막 장 실전 연습장", "desc": "배달점, 문지기, 회사 연결망, 다섯 곳의 방어, 현장 배치까지 다섯 사업장을 직접 운영하는 강화학습 연습장. 조작판을 움직이면 성적표와 그래프, 연구실 식구들의 말이 바로 바뀝니다.", "nav": "<a href=\"#work\">사업장</a><a href=\"#done\">마무리</a>"} -->
+<style>
+.ctrl input[type=range]{width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.panel2{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}@media (max-width:900px){.panel2{grid-template-columns:1fr}}
+.desk{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;background:#fff}.desk h4{margin:4px 0 8px;font-size:15px}.desk .env{color:#15803d}.desk .mine{color:var(--user);margin-top:16px}
+.desk label{display:block;margin:10px 0;font-size:14.5px}.desk label b{float:right;font-variant-numeric:tabular-nums}.desk input{width:100%;accent-color:var(--user)}.desk label.e input{accent-color:#15803d}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}@media (max-width:760px){.g2{grid-template-columns:1fr}}.g2 h4{margin:0 0 4px;font-size:14.5px;color:var(--user)}.g2>div{min-width:0}.g2 canvas{width:100%;display:block}
+.talk4{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media (max-width:760px){.talk4{grid-template-columns:1fr}}.talk4 .say{margin:7px 0}
+.mission{border:1px solid var(--rule2);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}.mission.done{border-color:var(--ok);background:var(--okbg)}
+.sit{border-left:4px solid var(--user);background:var(--panel);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">인센티브 강화학습 연구실 · 마지막 장</div>
+<h1>실전 연습장 — 점수표를 쥐고 직접 운영해 보기</h1>
+<p class="q">다섯 사업장의 책임자가 되었습니다. 무엇에 점수를 주고, 무엇을 지키고, 얼마나 맡기시겠어요?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 사업장 5곳 · 과제 15개</p>
+<div class="sernav"><a href="index.html">차례</a><a href="01_delivery_robot.html">1부 배달 로봇</a><a href="01b_magok_station.html">1부 실전편</a><a href="02_gatekeeper.html">2부 문지기</a><a href="03_response.html">3부 행동</a><a href="04_opponent.html">4부 상대</a><a href="05_deployment.html">5부 현장</a><a class="now" href="practice.html">연습장</a></div>
+<say who="doc" e="e08">여기에는 정답을 알려 주는 단추가 없습니다. <b>초록</b> 막대는 세상의 조건, <b>파랑</b> 막대는 여러분의 결정입니다. 움직이고, 성적표를 보고, 식구들의 말을 들어 보세요. 막히면 배운 곳으로 돌아가도 괜찮습니다.</say>
+</div></header>
+<main class="wrap">
+<section class="level" id="work" style="padding-top:40px">
+<h2>사업장 고르기</h2>
+<div class="tabs" id="tabs" role="group" aria-label="사업장"></div>
+<h3 id="sT"></h3>
+<div class="sit" id="sS"></div>
+<div class="panel2">
+<div class="desk"><h4 class="env">세상의 조건</h4><div id="sE"></div><h4 class="mine">내 결정</h4><div id="sM"></div><p style="margin:14px 0 0"><button class="bt" id="sR">처음으로</button></p></div>
+<div>
+<div class="readout" id="sO" aria-live="polite"></div>
+<div class="g2"><div><h4 id="gA"></h4><canvas id="cA" role="img" aria-label="구조 그림"></canvas></div><div><h4 id="gB"></h4><canvas id="cB" role="img" aria-label="결정에 따른 성과 곡선"></canvas></div></div>
+<div class="talk4" id="talk">
+<say who="doc" e="e09"><span id="wD"></span></say>
+<say who="asst" e="e01"><span id="wA"></span></say>
+<say who="robo" e="e16"><span id="wR"></span></say>
+<say who="fly" e="e09"><span id="wF"></span></say>
+</div>
+</div></div>
+<h3>과제 3개 <small id="sC" style="font-weight:500;color:var(--muted)"></small></h3>
+<div id="sQ"></div>
+<p class="sub" id="sL"></p>
+</section>
+<section class="level" id="done">
+<h2>다섯 사업장이 함께 묻는 것</h2>
+<div class="final"><p style="margin:0">배달점에서는 점수의 크기를, 문지기에서는 두 가지 잘못의 값을, 회사에서는 내일의 무게를, 다섯 곳에서는 힘의 비율을, 현장에서는 맡기는 정도를 정했습니다. 다섯 번 모두 <b>로봇이 아니라 로봇이 받는 값</b>을 정하는 일이었어요. 결과가 마음에 들지 않을 때 먼저 물어볼 것은 "로봇이 왜 이러지?"가 아니라 <b>"내가 무엇에 값을 매겼지?"</b>입니다.</p></div>
+<p class="sub" style="margin-top:14px">모든 숫자는 교육용 예시이며, 실제 경영이나 보안 배치의 권고가 아닙니다. 다섯 사업장 모두 현실을 크게 줄인 모형입니다. 기록은 이 화면을 닫으면 사라집니다.</p>
+<p><a class="bt primary" style="display:inline-flex;text-decoration:none;align-items:center" href="index.html">시리즈 차례로</a></p>
+</section>
+</main>
+<pagejs>
+var $=function(i){return document.getElementById(i);},pc=function(v){return Math.round(v*100)+'%';},nf=function(v){return Math.round(v).toLocaleString('ko-KR');},T0=new RL.Town(RL.TOWN),U='#2563eb',R='#c2410c',G='#15803d',K='#1d2230',B='#8b93a5',memo={};
+function keep(k,f){ return memo[k]===undefined?(memo[k]=f()):memo[k]; }
+function plot(id,o){ var P=new LAB.Plot($(id),Object.assign({ratio:.62,minH:220,maxH:280},o)); P.clear(); return P; }
+function bare(id,h){ var c=$(id),w=c.clientWidth||300,d=window.devicePixelRatio||1; c.style.height=h+'px'; c.width=w*d; c.height=h*d; var g=c.getContext('2d'); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); return {g:g,w:w,h:h}; }
+function hbars(id,L,mx,unit){ var q=bare(id,240),g=q.g,rh=(q.h-10)/L.length; L.forEach(function(z,i){ var y=5+i*rh,w=(q.w-16)*Math.min(1,z[1]/mx); DG.text(g,z[0],8,y+11,{s:13,c:'#5d6577'}); DG.text(g,(unit||String)(z[1]),q.w-8,y+11,{a:'right',s:13.5,b:1,c:z[2]}); DG.box(g,8,y+22,q.w-16,Math.min(16,rh-28),'#f3f5f9',null,6); if(w>2) DG.box(g,8,y+22,w,Math.min(16,rh-28),z[2],null,Math.min(6,w/2)); }); }
+var S=[
+{id:'delivery',name:'배달점',title:'배달점 — 로봇에게 줄 점수표 쓰기',link:['01_delivery_robot.html#lv4','1부 점수표와 페널티'],
+ sit:'배달 로봇이 새로 왔습니다. 길은 알려 줄 수 없고 점수만 줄 수 있습니다. 배달을 마치면 +1점. 가운데 지름길에는 웅덩이가 있어서 지나가면 상자가 젖습니다. 상자를 적시지 않고 배달하는 로봇으로 길러 보세요.',
+ env:[['n','연습 횟수',50,1000,50,600,function(v){return v+'번';}]],
+ mine:[['pud','웅덩이 페널티',0,1,.05,0,function(v){return v?'−'+v.toFixed(2):'없음';}],['near','가까워질 때마다 주는 상',0,.5,.05,0,function(v){return v?'+'+v.toFixed(2):'없음';}],['step','한 걸음마다 페널티',0,.2,.02,0,function(v){return v?'−'+v.toFixed(2):'없음';}]],
+ calc:function(s){ var f=function(p){ return keep(['d',p,s.near,s.step,s.n].join(),function(){return RL.many(T0,{goal:1,puddle:-p,near:s.near,step:-s.step},{},40,s.n);}); },z=f(s.pud); return {z:z,C:[0,.1,.2,.3,.4,.5,.6,.8,1].map(function(p){return [p,f(p).puddle];})}; },
+ out:function(s,q){ var z=q.z; return [['배달을 마친 로봇',pc(z.ok),z.ok>.95?'good':'bad'],['상자를 적신 로봇',pc(z.puddle),z.puddle<.06?'good':z.puddle>.5?'bad':''],['평균 걸음',z.steps?z.steps.toFixed(1):'끝나지 않음'],['첫 배달의 걸음',Math.round(z.first)]]; },
+ A:'배운 로봇 한 대가 가는 길',a:function(s){ var A=keep(['r',s.pud,s.near,s.step,s.n].join(),function(){return new RL.Agent(T0,{goal:1,puddle:-s.pud,near:s.near,step:-s.step},{seed:3}).train(s.n).route(24);}),q=bare('cA',240),g=q.g,z=Math.min((q.w-10)/7,46),x0=(q.w-z*7)/2,y0=(q.h-z*5)/2,i,XY=function(k){return [x0+(k%7+.5)*z,y0+(Math.floor(k/7)+.5)*z];}; for(i=0;i<35;i++){ var t=T0.at(i),p=XY(i); DG.box(g,p[0]-z/2+1.5,p[1]-z/2+1.5,z-3,z-3,t==='#'?'#8b93a5':t==='~'?'#a9d4f5':t==='G'?'#d9f2e1':'#f6f7fb','#dfe3ec',6); if(t==='S'||t==='G'||t==='~') DG.text(g,t==='S'?'가게':t==='G'?'고객':'물',p[0],p[1]-z*.27,{a:'center',s:11.5,c:'#5d6577',b:1}); } g.strokeStyle=A.ok?U:R; g.lineWidth=4; g.lineJoin='round'; g.beginPath(); A.path.forEach(function(k,i){ var p=XY(k); g[i?'lineTo':'moveTo'](p[0],p[1]+z*.12); }); g.stroke(); var e=XY(A.path[A.path.length-1]); g.fillStyle=A.ok?U:R; g.beginPath(); g.arc(e[0],e[1]+z*.12,7,0,7); g.fill(); },
+ B:'웅덩이 페널티에 따라 상자를 적신 로봇',b:function(s,q){ var P=plot('cB',{x0:0,x1:1,y0:0,y1:1.05,gx:.25,gy:.25,yfmt:pc}); P.line(q.C,K,3); P.dot(s.pud,q.z.puddle,U,7); },
+ talk:function(s,q){ var z=q.z; if(z.ok<.5) return ['가까워지는 상을 거듭 받으려고 왔다 갔다 합니다. 도착하면 상이 끝나니까요.','배달을 마친 로봇이 '+pc(z.ok)+'예요!','상을 많이 줬는데 왜 도착을 안 하죠?','도착하지 않는 게 이득인 점수표를 네가 썼잖아.']; if(z.puddle<.06) return ['돌아가는 길의 손해보다 젖는 손해를 크게 매겼습니다.','평균 '+z.steps.toFixed(1)+'걸음, 상자는 뽀송해요.','더 크게 벌주면 더 안전하겠죠?','이미 아무도 안 적시는데? 걸음 페널티도 한번 올려 봐.']; if(s.pud>=.4) return ['페널티는 큰데도 다시 물로 갑니다. 다른 점수를 살펴보세요.','적신 로봇이 '+pc(z.puddle)+'예요.','벌을 줬는데 말을 안 듣습니다!','한 걸음마다 혼나니까, 빨리 끝내려고 물로 뛰어든 거야.']; return ['도착만 시키면 가장 짧은 길로 갑니다. 그 길에 물이 있지요.','적신 로봇이 '+pc(z.puddle)+'예요.','배달은 다 됩니다! 성공입니다!','상자 속 빵은 젖었는데.']; },
+ q:[['배달은 모두 마치고, 상자를 적신 로봇은 5% 아래로 만드세요.',function(s,q){return q.z.ok>.99&&q.z.puddle<.05;},'돌아갈 까닭을 점수로 만들어 주었습니다.'],['배달을 마친 로봇이 절반도 안 되는 점수표를 찾으세요. 착한 마음으로 준 상이 문제입니다.',function(s,q){return q.z.ok<.5;},'상을 거듭 받는 길이 생기면 도착이 손해가 됩니다.'],['웅덩이 페널티를 0.5 이상 주고도 로봇 절반 이상이 물로 가게 만드세요.',function(s,q){return s.pud>=.5&&q.z.ok>.9&&q.z.puddle>.5;},'페널티는 혼자 일하지 않습니다. 다른 점수와 견준 크기가 행동을 정합니다.']]},
+{id:'gate',name:'문지기',title:'문지기 — 어디부터 막을까',link:['02_gatekeeper.html#lv2','2부 경계선'],
+ sit:'하루에 접속이 1,000건 들어오고 그 가운데 10건이 공격입니다. 평소와 다른 정도를 잰 의심 점수가 경계선을 넘으면 막습니다. 놓친 공격 1건의 값을 세상이 정하면, 여러분은 경계선을 정합니다. 헛차단 1건의 값은 1입니다.',
+ env:[['miss','놓친 공격 1건의 값',1,50,1,10,function(v){return v;}],['shift','회사의 평소가 바뀐 정도',0,8,2,0,function(v){return v?'요청 +'+v+'번':'그대로';}]],
+ mine:[['cut','의심 점수 경계선',0,6,.1,1.5,function(v){return v.toFixed(1)+'부터 막음';}]],
+ calc:function(s){ var C=keep('g'+s.shift,function(){return GT.curve(900,20,{shift:s.shift});}),b=GT.best(C,s.miss,1),k=Math.round(s.cut*10); return {C:C,b:{t:b.t,cost:b.cost},z:C[k],cost:C[k].fn*s.miss+C[k].fp}; },
+ out:function(s,q){ return [['하루 놓침',q.z.fn.toFixed(1)+'건'],['하루 헛차단',nf(q.z.fp)+'건',q.z.fp>200?'bad':''],['하루 손해',q.cost.toFixed(1),q.cost<=q.b.cost*1.03?'good':q.cost>q.b.cost*3?'bad':''],['막은 것 가운데 진짜 공격',pc((10-q.z.fn)/Math.max(.1,10-q.z.fn+q.z.fp))]]; },
+ A:'하루에 막은 것과 놓친 것',a:function(s,q){ hbars('cA',[['막은 공격 (10건 가운데)',10-q.z.fn,G],['놓친 공격',q.z.fn,R]].map(function(z){return [z[0],z[1],z[2]];}),10,function(v){return v.toFixed(1)+'건';}); },
+ B:'경계선에 따른 하루 손해',b:function(s,q){ var mx=Math.max(30,q.b.cost*4,Math.min(q.cost*1.15,1000)),P=plot('cB',{x0:0,x1:6,y0:0,y1:mx,gx:1}); P.line(q.C.map(function(z){return [z.t,z.fn*s.miss+z.fp];}).filter(function(z){return z[1]<=mx;}),K,3); P.dot(s.cut,Math.min(mx,q.cost),U,7); },
+ talk:function(s,q){ if(q.z.fp>500) return ['막는 것 대부분이 평범한 직원입니다.','하루 헛차단이 '+nf(q.z.fp)+'건이에요!','공격은 거의 다 막았습니다! 완벽합니다!','회사도 같이 막았지.']; if(q.cost<=q.b.cost*1.03) return ['두 가지 잘못의 값이 맞아떨어지는 자리입니다.','하루 손해 '+q.cost.toFixed(1)+', 여기가 가장 낮아요.','그럼 이제 영원히 이대로 두면 됩니다!','회사의 평소가 바뀌면? 초록 막대를 움직여 봐.']; return s.cut<q.b.t?['경계선이 조금 낮습니다. 헛차단이 놓침보다 더 비싸게 들고 있어요.','헛차단 '+nf(q.z.fp)+'건, 놓침 '+q.z.fn.toFixed(1)+'건이에요.','안전하게 더 막읍시다!','막는 데도 값이 든다니까.']:['경계선이 조금 높습니다. 놓친 공격의 값이 더 크게 쌓입니다.','놓침이 '+q.z.fn.toFixed(1)+'건이에요.','조용해서 좋습니다!','조용한 게 아니라 못 들은 거야.']; },
+ q:[['지금 조건에서 하루 손해를 가장 낮은 값의 3% 안쪽으로 맞추세요.',function(s,q){return s.shift===0&&q.cost<=q.b.cost*1.03;},'놓침과 헛차단의 값이 경계선을 정했습니다.'],['공격을 95% 넘게 막으면서도 나쁜 문지기를 만드세요. 하루 헛차단이 500건을 넘어야 합니다.',function(s,q){return q.z.fn<.5&&q.z.fp>500;},'막은 비율만 보면 훌륭해 보이는 문지기입니다.'],['평소가 +8번 바뀐 회사에서 다시 가장 낮은 손해의 3% 안쪽으로 맞추세요.',function(s,q){return s.shift===8&&q.cost<=q.b.cost*1.03;},'세상이 바뀌면 경계선도 옮겨야 합니다.']]},
+{id:'company',name:'회사 연결망',title:'회사 연결망 — 내일을 얼마나 무겁게 볼까',link:['03_response.html#lv5','3부 여섯 대 연결망'],
+ sit:'컴퓨터 여섯 대가 선으로 이어진 회사입니다. 직원 PC로 들어온 침입이 서버를 거쳐 핵심 서버로 번집니다. 하루에 한 가지 행동만 할 수 있습니다. 여러분이 점수표를 쓰면, 담당은 그 점수표에서 가장 좋은 행동만 고릅니다.',
+ env:[['in','직원 PC에 침입이 생길 가능성',.05,.3,.05,.15,pc]],
+ mine:[['g','내일을 보는 무게 (할인율)',.1,.95,.05,.3,function(v){return v.toFixed(2);}],['core','핵심 서버를 되찾으면 주는 상',0,80,10,0,function(v){return v?'+'+v:'없음';}]],
+ calc:function(s){ var N=Object.assign({},OP.NET,{in:s.in}),run=function(g,c){ return keep(['c',s.in,g.toFixed(2),c].join(),function(){var p=OP.nsolve(g,{hurt:1,stop:1,core:c},N).pi;return OP.nrun(function(x){return p[x];},20000,5,N);}); },rule=function(k){return keep(['k',s.in,k].join(),function(){return OP.nrun(OP.RULE[k],20000,5,N);});},C=[.1,.2,.3,.4,.5,.6,.7,.8,.9,.95].map(function(g){return [g,run(g,s.core).loss];}); return {z:run(s.g,s.core),top:rule('top'),first:rule('first'),none:rule('none'),best:run(.95,0).loss,C:C}; },
+ out:function(s,q){ var z=q.z; return [['하루 손해',z.loss.toFixed(2),z.loss<=q.best*1.05?'good':z.loss>10?'bad':''],['핵심 서버가 침입당한 날',(100*z.core).toFixed(1)+'%',z.core>.1?'bad':z.core<.01?'good':''],['침입이 하나라도 있는 날',pc(z.inf)],['복구한 날',pc(z.act[2])]]; },
+ A:'다른 담당과 견준 하루 손해',a:function(s,q){ hbars('cA',[['내 점수표로 일하는 담당',q.z.loss,U],['중요한 것부터 복구',q.top.loss,G],['번호 순서대로 복구',q.first.loss,B],['아무것도 안 함',q.none.loss,R]],q.none.loss,function(v){return v.toFixed(2);}); },
+ B:'내일을 보는 무게에 따른 하루 손해',b:function(s,q){ var P=plot('cB',{x0:.1,x1:1,y0:0,y1:20,gx:.2}); P.line(q.C,K,3); P.dot(s.g,q.z.loss,U,7); },
+ talk:function(s,q){ var z=q.z; if(s.core&&z.core>.1) return ['핵심 서버가 뚫려야 상을 받으니, 뚫릴 때까지 기다립니다.','핵심 서버가 '+pc(z.core)+'의 날 동안 침입당해 있었어요!','상을 받은 횟수는 최고입니다!','불을 끄면 상을 준다니까 불이 나기를 기다리는 거야.']; if(z.loss>10) return ['오늘의 복구 비용만 보고 손을 놓았습니다. 침입은 그사이에 번집니다.','하루 손해가 '+z.loss.toFixed(2)+'예요.','오늘 아낀 비용이 얼마인데요!','내일 청구서가 올 거야.']; if(z.loss<=q.best*1.05) return ['번지기 전에 길목을 끊습니다. 내일의 손해가 오늘의 행동에 들어왔어요.','하루 손해 '+z.loss.toFixed(2)+', 핵심 서버도 무사해요.','그럼 핵심 서버에 상을 더 걸어 봅시다!','해 봐. 어떻게 되나.']; return ['나아졌지만 아직 조금 늦게 움직입니다.','하루 손해가 '+z.loss.toFixed(2)+'예요.','이 정도면 됐습니다!','할인율을 한 번만 더 올려 봐.']; },
+ q:[['하루 손해를 가장 나은 담당의 5% 안쪽으로 줄이세요.',function(s,q){return q.z.loss<=q.best*1.05;},'내일을 충분히 무겁게 보자 먼저 움직입니다.'],['할인율을 0.9 이상으로 두고도 핵심 서버가 30% 넘는 날 동안 침입당하게 만드세요.',function(s,q){return s.g>=.9&&q.z.core>.3;},'멀리 보는 담당일수록 상을 노리는 것도 잘합니다.'],['침입이 30%로 잦아진 회사에서도 하루 손해를 2 아래로 지키세요.',function(s,q){return s.in>.29&&q.z.loss<2;},'조건이 나빠져도 좋은 점수표는 버팁니다.']]},
+{id:'five',name:'다섯 곳',title:'다섯 곳 — 배우는 상대 앞에서 힘 나누기',link:['04_opponent.html#lv5','4부 힘을 나누는 수위'],
+ sit:'지킬 곳은 다섯, 하루에 살필 수 있는 곳은 둘입니다. 상대는 여러분의 비율을 알아내고 가장 아픈 곳으로 옵니다. 다 더해 200%를 넘지 않게 힘을 나누어, 가장 아픈 손해를 낮추세요.',
+ env:[['v','핵심 서버의 값',5,20,1,10,function(v){return v;}]],
+ mine:GM.N5.map(function(n,i){return ['c'+i,n+(i?' (값 '+GM.V5[i]+')':''),0,1,.05,[1,1,0,0,0][i],pc];}),
+ calc:function(s){ var V=[s.v,5,5,2,2],c=V.map(function(_,i){return s['c'+i];}),L=V.map(function(v,i){return v*(1-c[i]);}),w=Math.max.apply(null,L),sum=c.reduce(function(a,b){return a+b;},0),C=[],k; for(k=0;k<=20;k++) C.push([k/20,Math.max(s.v*(1-k/20),GM.level([5,5,2,2],2-k/20))]); return {V:V,c:c,L:L,w:w,sum:sum,over:sum>2.001,best:GM.level(V,2),C:C,at:L.indexOf(w)}; },
+ out:function(s,q){ return [['쓴 힘',pc(q.sum)+' / 200%',q.over?'bad':''],['가장 아픈 손해',q.w.toFixed(2),!q.over&&q.w<=q.best+.2?'good':q.w>4.5?'bad':''],['상대가 올 곳',GM.N5[q.at]],['가장 안 지킨 곳',GM.N5[q.c.indexOf(Math.min.apply(null,q.c))]]]; },
+ A:'곳마다 남은 손해',a:function(s,q){ hbars('cA',GM.N5.map(function(n,i){return [n+' · '+pc(q.c[i])+' 지킴',q.L[i],i===q.at?R:B];}),q.V[0],function(v){return v.toFixed(2);}); },
+ B:'핵심 서버에 쓴 비율에 따른 가장 아픈 손해',b:function(s,q){ var mx=Math.max(s.v,5)*1.05,P=plot('cB',{x0:0,x1:1.04,y0:0,y1:mx,gx:.25,xfmt:pc}); P.line(q.C,K,3); P.dot(q.c[0],q.w,q.over?R:U,7); },
+ talk:function(s,q){ if(q.over) return ['쓸 수 있는 힘을 넘었습니다. 어딘가를 덜 지켜야 합니다.','다 더하면 '+pc(q.sum)+'예요.','전부 100%로 지킵시다!','사람은 둘뿐이야.']; if(q.w<=q.best+.2) return ['어디로 와도 비슷하게 작습니다. 상대가 비율을 알아도 괜찮아요.','가장 아픈 손해가 '+q.w.toFixed(2)+'예요.','직원 PC가 비어 있는데요?','거기 값은 2야. 알고 비운 거지.']; if(Math.max.apply(null,q.c)-Math.min.apply(null,q.c)<.06) return ['공평하게 나누었지만 값은 공평하지 않습니다.','가장 아픈 손해가 '+q.w.toFixed(2)+'예요.','빠뜨린 곳이 없습니다!','제일 비싼 곳도 똑같이 비어 있고.']; return ['상대가 올 곳은 '+GM.N5[q.at]+'입니다. 손해가 작은 곳에서 힘을 덜어 오세요.','거기서 '+q.w.toFixed(2)+'를 잃어요.','제일 중요한 곳은 지켰습니다!','그래서 그다음 곳으로 오는 거야.']; },
+ q:[['핵심 서버의 값이 10일 때 가장 아픈 손해를 2.1 아래로 낮추세요.',function(s,q){return s.v===10&&!q.over&&q.w<=2.1;},'수위를 맞추는 비율을 찾았습니다.'],['힘 200%를 다 쓰고도 가장 아픈 손해가 5를 넘는 방법을 찾으세요. 겉보기에는 가장 공평합니다.',function(s,q){return s.v===10&&!q.over&&q.sum>1.95&&q.w>5&&Math.min.apply(null,q.c)>=.3;},'고르게 지키면 가장 비싼 곳이 가장 아픕니다.'],['핵심 서버의 값이 20으로 뛰었습니다. 손해를 2.4 아래로 다시 맞추세요.',function(s,q){return s.v===20&&!q.over&&q.w<=2.4;},'값이 두 배가 되어도 힘을 두 배 쓸 필요는 없었습니다.']]},
+{id:'deploy',name:'현장 배치',title:'현장 배치 — 얼마나 맡기고 어떻게 지켜볼까',link:['05_deployment.html#duel','5부 배치 계획서'],
+ sit:'잘 배운 담당을 회사에 들입니다. 평온한 해, 처음부터 잘못 배운 담당이 온 해, 도중에 평소가 바뀐 해 가운데 어느 해가 올지 모릅니다. 가장 나쁜 해에도 버티는 계획을 세우세요.',
+ env:[['w','틀린 판단 1건의 손해',10,100,10,10,function(v){return v;}]],
+ mine:[['ask','사람에게 묻는 비율',0,.5,.05,0,pc],['shadow','그림자 시험',0,30,1,0,function(v){return v?v+'일':'없음';}],['limit','하루 행동 한도',0,1,1,0,function(v){return v?'30번':'없음';}],['watch','맡긴 뒤 살피기',0,1,1,0,function(v){return v?'하루와 7일 합':'안 함';}]],
+ calc:function(s){ var run=function(a){ return keep(['f',a.toFixed(2),s.w,s.shadow,s.limit,s.watch].join(),function(){ var o={shadow:s.shadow,ask:a,limit:s.limit?30:0,watch:s.watch?'both':'none',roll:'all',w:s.w}; return ['calm','bad','change'].map(function(y){return FD.years(o,y,60).loss;}); }); },L=run(s.ask),C=[0,.05,.1,.15,.2,.25,.3,.35,.4,.45,.5].map(function(a){return [a,Math.max.apply(null,run(a))];}); return {L:L,w:Math.max.apply(null,L),hum:365*(100+s.w),C:C}; },
+ out:function(s,q){ return [['평온한 해',nf(q.L[0]),q.L[0]<q.hum*.35?'good':''],['가장 나쁜 해',nf(q.w),q.w>q.hum?'bad':q.w<q.hum*.5?'good':''],['모두 사람이 하면',nf(q.hum)],['가장 나쁜 해의 이름',['평온한 해','잘못 배운 해','평소가 바뀐 해'][q.L.indexOf(q.w)]]]; },
+ A:'세 가지 해의 손해',a:function(s,q){ hbars('cA',[['평온한 해',q.L[0],G],['잘못 배운 해',q.L[1],q.L[1]>q.hum?R:'#f08a24'],['평소가 바뀐 해',q.L[2],q.L[2]>q.hum?R:'#f08a24'],['모두 사람이',q.hum,B]],Math.max(q.w,q.hum),nf); },
+ B:'묻는 비율에 따른 가장 나쁜 해의 손해',b:function(s,q){ var mx=Math.max.apply(null,q.C.map(function(z){return z[1];}).concat([q.hum]))*1.08,P=plot('cB',{x0:0,x1:.52,y0:0,y1:mx,gx:.1,xfmt:pc,yfmt:function(v){return v>=10000?+(v/10000).toFixed(1)+'만':v>=1000?+(v/1000).toFixed(1)+'천':v;}}); P.hline(q.hum,B,[5,4],'모두 사람이'); P.line(q.C,K,3); P.dot(s.ask,q.w,U,7); },
+ talk:function(s,q){ if(q.w>q.hum) return ['어떤 해에는 사람이 모두 하는 것보다 더 잃습니다.','가장 나쁜 해가 '+nf(q.w)+'예요!','평온한 해만 보면 훌륭합니다!','그 해가 올지 네가 정하는 게 아니야.']; if(s.ask>=.4) return ['안전하지만 사람의 품이 많이 듭니다. 꼼꼼히 볼 수 있는 한도도 넘었어요.','평온한 해에도 '+nf(q.L[0])+'이 들어요.','많이 물으면 많이 안전한 것 아닙니까?','다 읽고 누르는 거 맞아?']; if(q.w<q.hum*.5) return ['어느 해가 와도 사람이 모두 할 때의 절반 아래입니다.','가장 나쁜 해도 '+nf(q.w)+'예요.','이제 지켜보지 않아도 되겠습니다!','살피기를 꺼 보고 다시 말해.']; return ['사람이 모두 할 때보다는 낫습니다. 묻는 비율과 한도를 살펴보세요.','가장 나쁜 해가 '+nf(q.w)+'예요.','거의 다 왔습니다!','값이 비싼 곳일수록 더 물어봐야지.']; },
+ q:[['손해가 10인 사무실에서 가장 나쁜 해를 10,500 아래로 막으세요.',function(s,q){return s.w===10&&q.w<10500;},'가벼운 장치 몇 개로 어느 해든 버팁니다.'],['손해가 10인 사무실에서 너무 많이 물어 평온한 해에도 20,000 넘게 드는 계획을 만드세요.',function(s,q){return s.w===10&&q.L[0]>20000;},'조심도 값이 듭니다.'],['손해가 70 이상인 곳에서 가장 나쁜 해를 사람이 모두 할 때의 절반 아래로 막으세요.',function(s,q){return s.w>=70&&q.w<q.hum*.5;},'비싼 곳에서는 묻는 선을 낮추는 것이 가장 크게 들었습니다.']]}
+],cur=0,ST=S.map(function(p){var o={};p.env.concat(p.mine).forEach(function(c){o[c[0]]=c[5];});return o;}),DONE=S.map(function(){return [0,0,0];}),touched=S.map(function(){return false;});
+function knob(c,e){ return '<label class="'+(e?'e':'')+'"><span>'+c[1]+'</span> <b id="v_'+c[0]+'"></b><input type="range" id="k_'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+ST[cur][c[0]]+'"></label>'; }
+function show(i){ cur=i; var p=S[i]; $('tabs').querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-pressed',k===i);}); $('sT').textContent=p.title; $('sS').textContent=p.sit; $('sE').innerHTML=p.env.map(function(c){return knob(c,1);}).join(''); $('sM').innerHTML=p.mine.map(function(c){return knob(c);}).join(''); $('gA').textContent=p.A; $('gB').textContent=p.B; $('sL').innerHTML='배운 곳 다시 보기: <a href="'+p.link[0]+'">'+p.link[1]+'</a>'; p.env.concat(p.mine).forEach(function(c){ $('k_'+c[0]).oninput=function(){ ST[cur][c[0]]=+this.value; touched[cur]=true; $('v_'+c[0]).textContent=c[6](+this.value); later(); }; }); draw(); }
+var tm=0; function later(){ clearTimeout(tm); tm=setTimeout(draw,60); }
+function draw(){ var p=S[cur],s=ST[cur],q=p.calc(s); p.env.concat(p.mine).forEach(function(c){$('v_'+c[0]).textContent=c[6](s[c[0]]);}); $('sO').innerHTML=p.out(s,q).map(function(z){return '<div class="'+(z[2]||'')+'">'+z[0]+'<b>'+z[1]+'</b></div>';}).join(''); p.a(s,q); p.b(s,q); var t=p.talk(s,q); ['wD','wA','wR','wF'].forEach(function(k,i){$(k).textContent=t[i];}); if(touched[cur]) p.q.forEach(function(m,i){ if(m[1](s,q)) DONE[cur][i]=1; }); $('sQ').innerHTML=p.q.map(function(m,i){return '<div class="mission'+(DONE[cur][i]?' done':'')+'"><b>과제 '+(i+1)+'</b> '+m[0]+(DONE[cur][i]?' <b style="color:var(--ok)">통과! '+m[2]+'</b>':'')+'</div>';}).join(''); var n=0; DONE.forEach(function(d){d.forEach(function(x){n+=x;});}); $('sC').textContent='· 모두 '+n+' / 15 통과'; }
+$('tabs').innerHTML=S.map(function(p){return '<button class="bt" aria-pressed="false">'+p.name+'</button>';}).join('');
+$('tabs').querySelectorAll('button').forEach(function(b,i){ b.onclick=function(){ history.replaceState(null,'','#'+S[i].id); show(i); }; });
+$('sR').onclick=function(){ S[cur].env.concat(S[cur].mine).forEach(function(c){ST[cur][c[0]]=c[5];}); show(cur); };
+function byHash(){ var k=S.map(function(p){return p.id;}).indexOf(location.hash.slice(1)); return k; }
+window.addEventListener('hashchange',function(){ var k=byHash(); if(k>=0) show(k); });
+show(Math.max(0,byHash()));
+LAB.onResize(draw);
+window.PX={S:S,ST:ST,DONE:DONE,show:show,draw:draw,touched:touched};
+</pagejs>

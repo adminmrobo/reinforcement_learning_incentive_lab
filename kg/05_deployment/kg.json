@@ -1,0 +1,1093 @@
+{
+ "version": "1.0",
+ "page": "05_deployment",
+ "nodes": [
+  {
+   "id": "lab:topic/reward",
+   "type": "Topic",
+   "label": {
+    "ko": "보상",
+    "en": "Reward"
+   },
+   "page": "05_deployment",
+   "anchor": "#sum",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티."
+   }
+  },
+  {
+   "id": "lab:concept/shadow-mode",
+   "type": "Method",
+   "label": {
+    "ko": "그림자 시험",
+    "en": "Shadow mode"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "판단만 적게 하고 실제 행동은 사람이 하며 견주는 시험."
+   }
+  },
+  {
+   "id": "lab:concept/zero-events",
+   "type": "Concept",
+   "label": {
+    "ko": "무사고의 뜻",
+    "en": "Zero observed events"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "사고 0건은 사고율 0%가 아니라 많아야 몇 %라는 뜻."
+   }
+  },
+  {
+   "id": "lab:concept/rule-of-three",
+   "type": "Method",
+   "label": {
+    "ko": "3 ÷ 시험 횟수",
+    "en": "Rule of three"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "0건일 때 의심해야 할 사고율의 위쪽 끝을 어림하는 셈."
+   }
+  },
+  {
+   "id": "lab:concept/human-deferral",
+   "type": "Method",
+   "label": {
+    "ko": "사람에게 묻는 선",
+    "en": "Deferral to humans"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "묻는 값보다 틀려서 잃을 값이 클 때 사람에게 넘기는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/automation-bias",
+   "type": "Concept",
+   "label": {
+    "ko": "읽지 않고 승인하기",
+    "en": "Automation bias"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "기계의 제안을 꼼꼼히 보지 않고 따르게 되는 경향."
+   }
+  },
+  {
+   "id": "lab:concept/least-privilege",
+   "type": "Concept",
+   "label": {
+    "ko": "최소 권한",
+    "en": "Least privilege"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "일에 꼭 필요한 권한만 주는 원칙."
+   }
+  },
+  {
+   "id": "lab:concept/action-limit",
+   "type": "Method",
+   "label": {
+    "ko": "하루 한도",
+    "en": "Daily action limit"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "담당의 생각과 상관없이 밖에서 세어 멈추는 장치."
+   }
+  },
+  {
+   "id": "lab:concept/control-limit",
+   "type": "Method",
+   "label": {
+    "ko": "기준선으로 살피기",
+    "en": "Control limit monitoring"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "평균에 흩어짐의 세 배를 더한 선을 넘는지 보는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/drift",
+   "type": "Concept",
+   "label": {
+    "ko": "스며드는 변화",
+    "en": "Gradual drift"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "조금씩 나빠져 하루 기록만으로는 알아채기 어려운 변화."
+   }
+  },
+  {
+   "id": "lab:concept/staged-rollout",
+   "type": "Method",
+   "label": {
+    "ko": "조금씩 넓히기",
+    "en": "Staged rollout"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "맡기는 몫을 10%, 30%, 100%로 넓히는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/worst-case",
+   "type": "Concept",
+   "label": {
+    "ko": "가장 나쁜 경우",
+    "en": "Worst case"
+   },
+   "page": "05_deployment",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "가능한 경우 가운데 가장 많이 잃는 경우의 손해."
+   }
+  },
+  {
+   "id": "lab:limitation/overconfidence",
+   "type": "Limitation",
+   "label": {
+    "ko": "자신감이 틀릴 수 있다",
+    "en": "Miscalibrated confidence"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "틀리면서도 자신만만한 담당은 묻지 않는다."
+   }
+  },
+  {
+   "id": "lab:limitation/hidden-errors",
+   "type": "Limitation",
+   "label": {
+    "ko": "드러나지 않는 오판",
+    "en": "Undiscovered errors"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "막은 것을 확인하지 않으면 오판을 셀 수 없다."
+   }
+  },
+  {
+   "id": "lab:limitation/slow-cost",
+   "type": "Limitation",
+   "label": {
+    "ko": "천천히 가는 값",
+    "en": "Cost of going slow"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "잘 배운 담당이 일할 기회도 함께 줄어든다."
+   }
+  },
+  {
+   "id": "lab:analogy/rain-umbrella",
+   "type": "Analogy",
+   "label": {
+    "ko": "비 안 온 날의 우산 비유",
+    "en": "Umbrella analogy"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "비를 맞아 본 횟수를 세야 새는지 안다."
+   }
+  },
+  {
+   "id": "lab:analogy/breaker",
+   "type": "Analogy",
+   "label": {
+    "ko": "누전 차단기 비유",
+    "en": "Circuit breaker analogy"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "까닭을 묻지 않고 넘치면 내려간다."
+   }
+  },
+  {
+   "id": "lab:analogy/hot-soup",
+   "type": "Analogy",
+   "label": {
+    "ko": "뜨거운 국 비유",
+    "en": "Hot soup analogy"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "뜨거운지 모르면 한 숟갈만 먼저 먹는다."
+   }
+  },
+  {
+   "id": "lab:claim/zero-not-safe",
+   "type": "Claim",
+   "label": {
+    "ko": "사고 0건을 읽는 셈이 의학에서 제안되었다",
+    "en": "Interpreting zero numerators"
+   },
+   "page": "05_deployment",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "hanley1983nothing",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/experts-complacent",
+   "type": "Claim",
+   "label": {
+    "ko": "자동화 과신은 전문가에게도 나타난다",
+    "en": "Complacency affects experts"
+   },
+   "page": "05_deployment",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "parasuraman2010complacency",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/defer-improves",
+   "type": "Claim",
+   "label": {
+    "ko": "사람에게 넘기기를 배우면 전체가 나아질 수 있다",
+    "en": "Learning to defer"
+   },
+   "page": "05_deployment",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "madras2018defer",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/privilege-old",
+   "type": "Claim",
+   "label": {
+    "ko": "최소 권한은 오래된 보안 설계 원칙이다",
+    "en": "Least privilege principle"
+   },
+   "page": "05_deployment",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "saltzer1975protection",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:question/average-or-worst",
+   "type": "Question",
+   "label": {
+    "ko": "평균을 볼까, 가장 나쁜 경우를 볼까",
+    "en": "Average or worst case"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl5-t1",
+   "type": "Simulation",
+   "label": {
+    "ko": "몇 번 시험해야 할까",
+    "en": "몇 번 시험해야 할까"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl5-t2",
+   "type": "Simulation",
+   "label": {
+    "ko": "묻는 선 긋기",
+    "en": "묻는 선 긋기"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl5-t3",
+   "type": "Simulation",
+   "label": {
+    "ko": "하루 한도 정하기",
+    "en": "하루 한도 정하기"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl5-t4",
+   "type": "Simulation",
+   "label": {
+    "ko": "누가 먼저 알아챌까",
+    "en": "누가 먼저 알아챌까"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl5-t5",
+   "type": "Simulation",
+   "label": {
+    "ko": "얼마나 빨리 넓힐까",
+    "en": "얼마나 빨리 넓힐까"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl5-t6",
+   "type": "Simulation",
+   "label": {
+    "ko": "배치 계획서",
+    "en": "배치 계획서"
+   },
+   "page": "05_deployment",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl5-q1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "1단계 확인 퀴즈",
+    "en": "1단계 확인 퀴즈"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl5-q2",
+   "type": "QuizItem",
+   "label": {
+    "ko": "2단계 확인 퀴즈",
+    "en": "2단계 확인 퀴즈"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl5-q3",
+   "type": "QuizItem",
+   "label": {
+    "ko": "3단계 확인 퀴즈",
+    "en": "3단계 확인 퀴즈"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl5-q4",
+   "type": "QuizItem",
+   "label": {
+    "ko": "4단계 확인 퀴즈",
+    "en": "4단계 확인 퀴즈"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl5-q5",
+   "type": "QuizItem",
+   "label": {
+    "ko": "5단계 확인 퀴즈",
+    "en": "5단계 확인 퀴즈"
+   },
+   "page": "05_deployment",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/hanley1983nothing",
+   "type": "Work",
+   "label": {
+    "ko": "Hanley 외 (1983) JAMA",
+    "en": "If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators"
+   },
+   "page": "05_deployment",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/parasuraman2010complacency",
+   "type": "Work",
+   "label": {
+    "ko": "Parasuraman 외 (2010) Human Factors",
+    "en": "Complacency and Bias in Human Use of Automation: An Attentional Integration"
+   },
+   "page": "05_deployment",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/madras2018defer",
+   "type": "Work",
+   "label": {
+    "ko": "Madras 외 (2018) arXiv:1711.06664",
+    "en": "Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer"
+   },
+   "page": "05_deployment",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/saltzer1975protection",
+   "type": "Work",
+   "label": {
+    "ko": "Saltzer 외 (1975) Proceedings of the IEEE",
+    "en": "The Protection of Information in Computer Systems"
+   },
+   "page": "05_deployment",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/nist2023airmf",
+   "type": "Work",
+   "label": {
+    "ko": "National Institute of Standards and Technology (2023) NIST AI 100-1",
+    "en": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)"
+   },
+   "page": "05_deployment",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/zero-events",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl5-t1",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/human-deferral",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl5-t2",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/action-limit",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl5-t3",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/control-limit",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl5-t4",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/staged-rollout",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl5-t5",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/worst-case",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl5-t6",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl5-q1",
+   "p": "lab:assesses",
+   "o": "lab:concept/rule-of-three",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl5-q2",
+   "p": "lab:assesses",
+   "o": "lab:concept/human-deferral",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl5-q3",
+   "p": "lab:assesses",
+   "o": "lab:concept/action-limit",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl5-q4",
+   "p": "lab:assesses",
+   "o": "lab:concept/control-limit",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl5-q5",
+   "p": "lab:assesses",
+   "o": "lab:concept/staged-rollout",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/zero-not-safe",
+   "p": "lab:assertedIn",
+   "o": "lab:work/hanley1983nothing",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/experts-complacent",
+   "p": "lab:assertedIn",
+   "o": "lab:work/parasuraman2010complacency",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/defer-improves",
+   "p": "lab:assertedIn",
+   "o": "lab:work/madras2018defer",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/privilege-old",
+   "p": "lab:assertedIn",
+   "o": "lab:work/saltzer1975protection",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/shadow-mode",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/zero-events",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/zero-events",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/rule-of-three",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/shadow-mode",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/human-deferral",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/automation-bias",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/human-deferral",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/human-deferral",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/overconfidence",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/human-deferral",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/action-limit",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/least-privilege",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/action-limit",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/action-limit",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/control-limit",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/drift",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/control-limit",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/control-limit",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/hidden-errors",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/control-limit",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/staged-rollout",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/staged-rollout",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/slow-cost",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/staged-rollout",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/worst-case",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/staged-rollout",
+   "p": "lab:raises",
+   "o": "lab:question/average-or-worst",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/human-deferral",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/rain-umbrella",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/zero-events",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/breaker",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/action-limit",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/hot-soup",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/staged-rollout",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/zero-not-safe",
+   "p": "lab:supports",
+   "o": "lab:concept/rule-of-three",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/experts-complacent",
+   "p": "lab:supports",
+   "o": "lab:concept/automation-bias",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/defer-improves",
+   "p": "lab:supports",
+   "o": "lab:concept/human-deferral",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/privilege-old",
+   "p": "lab:supports",
+   "o": "lab:concept/least-privilege",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/control-limit",
+   "p": "lab:assertedIn",
+   "o": "lab:work/nist2023airmf",
+   "anchor": "#field",
+   "confidence": "high"
+  }
+ ]
+}

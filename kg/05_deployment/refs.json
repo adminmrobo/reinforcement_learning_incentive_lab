@@ -1,0 +1,205 @@
+[
+ {
+  "id": "hanley1983nothing",
+  "type": "article-journal",
+  "title": "If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators",
+  "author": [
+   {
+    "family": "Hanley",
+    "given": "James A."
+   },
+   {
+    "family": "Lippman-Hand",
+    "given": "Abby"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1983
+    ]
+   ]
+  },
+  "container-title": "JAMA",
+  "lab": {
+   "work": "lab:work/hanley1983nothing",
+   "role": "primary",
+   "supports": [
+    "lab:claim/zero-not-safe"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "parasuraman2010complacency",
+  "type": "article-journal",
+  "title": "Complacency and Bias in Human Use of Automation: An Attentional Integration",
+  "author": [
+   {
+    "family": "Parasuraman",
+    "given": "Raja"
+   },
+   {
+    "family": "Manzey",
+    "given": "Dietrich H."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "Human Factors",
+  "lab": {
+   "work": "lab:work/parasuraman2010complacency",
+   "role": "primary",
+   "supports": [
+    "lab:claim/experts-complacent"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "madras2018defer",
+  "type": "article",
+  "title": "Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer",
+  "author": [
+   {
+    "family": "Madras",
+    "given": "David"
+   },
+   {
+    "family": "Pitassi",
+    "given": "Toniann"
+   },
+   {
+    "family": "Zemel",
+    "given": "Richard"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "arXiv:1711.06664",
+  "lab": {
+   "work": "lab:work/madras2018defer",
+   "role": "background",
+   "supports": [
+    "lab:claim/defer-improves"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "saltzer1975protection",
+  "type": "article-journal",
+  "title": "The Protection of Information in Computer Systems",
+  "author": [
+   {
+    "family": "Saltzer",
+    "given": "Jerome H."
+   },
+   {
+    "family": "Schroeder",
+    "given": "Michael D."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1975
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the IEEE",
+  "lab": {
+   "work": "lab:work/saltzer1975protection",
+   "role": "primary",
+   "supports": [
+    "lab:claim/privilege-old"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "nist2023airmf",
+  "type": "paper-conference",
+  "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+  "author": [
+   {
+    "family": "National Institute of Standards and Technology",
+    "given": ""
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "container-title": "NIST AI 100-1",
+  "lab": {
+   "work": "lab:work/nist2023airmf",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]
