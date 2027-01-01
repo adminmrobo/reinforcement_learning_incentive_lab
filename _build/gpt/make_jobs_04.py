@@ -12,12 +12,12 @@ add('b4_5_five',P,'4부 5단계','lv5','','','Five glass tanks in a row from lef
 add('b4_6_design',P,'4부 마지막 대결','duel','','','Two scenes side by side, divided by a clean white gap, same room with five computers and same camera in both.','Left scene: the gatekeeper robot runs after a cat-shaped shadow and is led around by it in a zigzag, out of breath; Jupanbot cheers with both arms up. Right scene: the gatekeeper robot calmly draws a colored ball from a box, and the same cat-shaped shadow sits on the floor, confused, scratching its head; the Fruit Fly drinks tea. The gatekeeper robot appears once in each scene.',[['jupanbot','fruitfly']],bg='clean white server room.',**G)
 add('b4_7_outro',P,'4부 아웃트로','outro','','','Evening rooftop scene, a wide game board on a small table in the foreground, a large office building with an open front door in the background.','Jupanbot sits at the game board, tired but smiling, and shakes hands with a friendly cat-shaped shadow; the Fruit Fly puts the game pieces back in their box; Haru waves. The gatekeeper robot stands a little apart, holding a small suitcase and looking toward the warmly lit open door of the office building.',[['jupanbot','haru','fruitfly']],bg='light peach evening sky, still bright.',**G)
 TX={'b4_1_habit': ('값진 큰 문만 막아선 문지기 로봇과 옆의 작은 문으로 빠져나오는 X3, 놀란 하루', '값진 문은 완벽하게 지켰습니다. 그래서 상대는 다른 문으로 갔습니다.'),
-'b4_2_mix': ('큰 문과 작은 문을 올린 저울이 수평을 이루고, 문지기 로봇은 4분의 3이 파란 돌림판을 들고 있다. 시아가 추를 맞추고 모아가 지켜본다', '어느 쪽으로 가도 같아지는 비율. 돌림판의 4분의 3이 파랑입니다.'),
-'b4_3_chase': ('안쪽으로 감기는 나선 길에서 서로를 쫓는 문지기 로봇과 X1, 가장자리에서 구경하는 X2와 X3', '서로의 지난 기록을 보며 쫓고 쫓깁니다. 맴도는 원은 점점 작아집니다.'),
-'b4_4_tell': ('3분의 1 남짓이 파란 원그래프 게시판을 당당히 보여 주며 등 뒤에는 봉투를 감춘 문지기 로봇, 게시판을 보고 작은 문으로 몸을 돌리는 X2, 고개를 끄덕이는 박사', '비율은 게시판에, 오늘의 차례는 봉투 속에 둡니다.'),
-'b4_5_five': ('높이가 다른 유리 수조 다섯 개에 주황 물이 같은 높이로 차 있고, 문지기 로봇이 양동이 두 개의 힘을 큰 수조들에 나눠 붓는다. 모아는 작은 수조를 걱정하고 초파리 연구원은 수위를 잰다', '어디로 와도 같은 수위. 양동이는 두 개뿐이라 큰 곳부터 나눠 씁니다.'),
+'b4_2_mix': ('큰 문과 작은 문을 올린 저울이 수평을 이루고, 문지기 로봇은 4분의 3이 파란 돌림판을 들고 있다. 시아가 추를 고르고 모아가 손뼉을 친다', '어느 쪽으로 가도 같아지는 비율. 돌림판의 4분의 3이 파랑입니다.'),
+'b4_3_chase': ('안쪽으로 감기는 나선 길에서 공책을 들고 서로를 쫓는 문지기 로봇과 X1, 난간 너머에서 구경하는 X2와 X3', '서로의 지난 기록을 보며 쫓고 쫓깁니다. 맴도는 원은 점점 작아집니다.'),
+'b4_4_tell': ('3분의 1 남짓이 파란 원그래프 게시판을 당당히 보여 주며 등 뒤에는 봉투를 감춘 문지기 로봇, 게시판을 보고 턱을 괴고 작은 문 쪽을 바라보는 X2, 손가락을 들어 보이며 웃는 박사', '비율은 게시판에, 오늘의 차례는 봉투 속에 둡니다.'),
+'b4_5_five': ('높이가 다른 유리 수조 다섯 개에 주황 물이 같은 높이로 차 있고, 문지기 로봇이 양동이 두 개의 힘을 큰 수조들에 나눠 붓는다. 모아는 작은 수조를 가리키며 걱정하고 초파리 연구원은 수위를 잰다', '어디로 와도 같은 수위. 양동이는 두 개뿐이라 큰 곳부터 나눠 씁니다.'),
 'b4_6_design': ('왼쪽은 고양이 모양 그림자를 쫓아 지그재그로 끌려다니는 문지기 로봇과 응원하는 주판봇, 오른쪽은 상자에서 색 공을 뽑는 문지기 로봇과 머리를 긁적이는 그림자, 차를 마시는 초파리 연구원', '당한 곳을 쫓아다니는 담당과, 날마다 새로 뽑는 담당입니다.'),
-'b4_7_outro': ('저녁 옥상의 말판 앞에서 그림자와 악수하는 주판봇, 말을 정리하는 초파리 연구원, 손을 흔드는 하루. 문지기 로봇은 작은 가방을 들고 불 켜진 회사 문을 바라본다', '승부는 끝났습니다. 이제 문지기는 진짜 회사 문 앞에 섭니다.')}
+'b4_7_outro': ('저녁 옥상의 말판 앞에서 그림자와 악수하는 주판봇, 말을 정리하는 초파리 연구원, 손을 흔드는 하루. 뒤쪽에는 작은 가방을 든 문지기 로봇이 불 켜진 회사 문 앞에 서 있다', '승부는 끝났습니다. 이제 문지기는 진짜 회사 문 앞에 섭니다.')}
 import re
 OUT={'b4_1_habit':['X1','X2'],'b4_4_tell':['Haru','X1','X3']}   # 참고 시트에는 있으나 장면에는 없는 인물
 for j in J:
