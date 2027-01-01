@@ -1,0 +1,9 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-02T07:36:07+09:00,b5_1_shadow,ok,,1,ChatGPT image generation,,1672x941,refs/cast_doctor_haru.png;refs/ref_gate_sheet.png;refs/style_pixel.png,생성 완료
+2027-01-02T07:37:46+09:00,b5_2_ask,ok,,1,ChatGPT image generation,,1672x941,refs/cast_sia_moa.png;refs/cast_x1_x2_x3.png;refs/ref_gate_sheet.png;refs/style_pixel.png,생성 완료
+2027-01-02T07:37:00+09:00,b5_3_limit,ok,,1,ChatGPT image generation,,1672x941,refs/cast_sia_moa.png;refs/cast_x1_x2_x3.png;refs/ref_gate_sheet.png;refs/style_pixel.png,생성 완료
+2027-01-02T07:42:18+09:00,b5_4_watch,ok,,2,ChatGPT image generation,,1672x941,refs/cast_sia_moa.png;refs/cast_x1_x2_x3.png;refs/ref_gate_sheet.png;refs/style_pixel.png,기준선 교차 수정본 반영
+2027-01-02T07:39:06+09:00,b5_5_widen,ok,,1,ChatGPT image generation,,1672x941,refs/cast_jupanbot_fruitfly.png;refs/ref_gate_sheet.png;refs/style_pixel.png,생성 완료
+2027-01-02T07:40:30+09:00,b5_6_plan,ok,,1,ChatGPT image generation,,1672x941,refs/cast_jupanbot_fruitfly.png;refs/ref_gate_sheet.png;refs/style_pixel.png,생성 완료
+2027-01-02T07:41:15+09:00,b5_7_outro,ok,,1,ChatGPT image generation,,1672x941,refs/cast_jupanbot_haru_fruitfly.png;refs/ref_gate_sheet.png;refs/ref_robot_sheet.png;refs/style_pixel.png,생성 완료
+2027-01-02T07:38:27+09:00,cover_practice,ok,,1,ChatGPT image generation,,1672x941,refs/cast_doctor_haru.png;refs/cast_jupanbot_fruitfly.png;refs/style_pixel.png,생성 완료

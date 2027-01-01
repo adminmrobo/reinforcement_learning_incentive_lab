@@ -243,6 +243,26 @@
    "bytes": 202028,
    "received": "2027-01-01",
    "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl)"
+  },
+  {
+   "id": "cover_practice",
+   "role": "cover",
+   "path": "assets/img/cover_practice.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "jupanbot",
+    "fly"
+   ],
+   "characters_extra": [],
+   "status": "active",
+   "bytes": 193334,
+   "received": "2027-01-02",
+   "note": "GPT 이미지 생성(_build/gpt/jobs_05.jsonl)"
   }
  ]
 }
