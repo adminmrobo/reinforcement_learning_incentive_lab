@@ -1,0 +1,295 @@
+[
+ {
+  "id": "axelsson2000base",
+  "type": "article-journal",
+  "title": "The base-rate fallacy and the difficulty of intrusion detection",
+  "author": [
+   {
+    "family": "Axelsson",
+    "given": "Stefan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2000
+    ]
+   ]
+  },
+  "container-title": "ACM Transactions on Information and System Security",
+  "lab": {
+   "work": "lab:work/axelsson2000base",
+   "role": "primary",
+   "supports": [
+    "lab:claim/false-alarm-limits"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "elkan2001foundations",
+  "type": "paper-conference",
+  "title": "The Foundations of Cost-Sensitive Learning",
+  "author": [
+   {
+    "family": "Elkan",
+    "given": "Charles"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "container-title": "IJCAI",
+  "lab": {
+   "work": "lab:work/elkan2001foundations",
+   "role": "primary",
+   "supports": [
+    "lab:claim/cost-sets-threshold"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "helmbold2000apple",
+  "type": "article-journal",
+  "title": "Apple tasting",
+  "author": [
+   {
+    "family": "Helmbold",
+    "given": "David P."
+   },
+   {
+    "family": "Littlestone",
+    "given": "Nick"
+   },
+   {
+    "family": "Long",
+    "given": "Philip M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2000
+    ]
+   ]
+  },
+  "container-title": "Information and Computation",
+  "lab": {
+   "work": "lab:work/helmbold2000apple",
+   "role": "primary",
+   "supports": [
+    "lab:claim/apple-tasting"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "gu2020towards",
+  "type": "article",
+  "title": "Towards Learning-automation IoT Attack Detection through Reinforcement Learning",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Tianbo"
+   },
+   {
+    "family": "Abhishek",
+    "given": "Allaukik"
+   },
+   {
+    "family": "Fu",
+    "given": "Hao"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "arXiv:2006.15826",
+  "lab": {
+   "work": "lab:work/gu2020towards",
+   "role": "background",
+   "supports": [
+    "lab:claim/rl-picks-threshold"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "yang2024survey",
+  "type": "article",
+  "title": "A Survey for Deep Reinforcement Learning Based Network Intrusion Detection",
+  "author": [
+   {
+    "family": "Yang",
+    "given": "Wanrong"
+   },
+   {
+    "family": "Acuto",
+    "given": "Alberto"
+   },
+   {
+    "family": "Zhou",
+    "given": "Yihang"
+   },
+   {
+    "family": "Wojtczak",
+    "given": "Dominik"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "arXiv:2410.07612",
+  "lab": {
+   "work": "lab:work/yang2024survey",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "chandola2009anomaly",
+  "type": "article-journal",
+  "title": "Anomaly detection: A survey",
+  "author": [
+   {
+    "family": "Chandola",
+    "given": "Varun"
+   },
+   {
+    "family": "Banerjee",
+    "given": "Arindam"
+   },
+   {
+    "family": "Kumar",
+    "given": "Vipin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "container-title": "ACM Computing Surveys",
+  "lab": {
+   "work": "lab:work/chandola2009anomaly",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "sutton2018reinforcement",
+  "type": "book",
+  "title": "Reinforcement Learning: An Introduction",
+  "author": [
+   {
+    "family": "Sutton",
+    "given": "Richard S."
+   },
+   {
+    "family": "Barto",
+    "given": "Andrew G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "MIT Press",
+  "lab": {
+   "work": "lab:work/sutton2018reinforcement",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

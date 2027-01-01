@@ -1,0 +1,482 @@
+<!--META {"title": "인센티브 강화학습 연구실 2부 · 이상한 접속을 알아보는 문지기", "ctitle": "이상한 접속을 알아보는 문지기 — 전부 막으면 좋은 문지기일까", "file": "02_gatekeeper.html", "og": "og_02.jpg", "cite": "2부 이상한 접속을 알아보는 문지기", "desc": "접속 1,000건 중 공격이 10건이라면 전부 막는 문지기는 좋은 문지기일까? 평소와 다른 정도를 숫자로 재고, 놓침과 헛차단의 점수를 정하고, 점수만 받고 배우는 문지기를 직접 길러 보는 비전공자용 이상 탐지·강화학습 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">1 평소와 다름</a><a href=\"#lv2\">2 네 가지 결과</a><a href=\"#lv3\">3 경계선</a><a href=\"#lv4\">4 점수로 배우기</a><a href=\"#lv5\">5 막은 손님</a><a href=\"#duel\">설계 대결</a><a href=\"#check\">AI 판단</a><a href=\"#field\">실제 연구</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_02", "coverCap": "2부 · 이상한 접속을 알아보는 문지기", "coverAlt": "표지: 문 앞에 줄을 선 파란 상자 손님들 사이에서 가면을 쓴 주황 상자 하나를 돋보기로 살피는 문지기 로봇, 멈춤 표지를 든 주판봇과 손가락을 든 초파리 연구원"} -->
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+.ctrl input[type=range]{width:170px}
+.mission{border:1px solid var(--rule2);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}.mission.done{border-color:var(--ok);background:var(--okbg)}
+.paper{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:var(--panel)}.paper h4{color:var(--user)}.paper p{margin:.35em 0;font-size:15px}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.papers{grid-template-columns:1fr}}
+.reflist li{margin:6px 0;font-size:14.5px;overflow-wrap:anywhere}
+#t2T td,#t2T th{white-space:nowrap}#t2T tr.top td{background:var(--judgebg);font-weight:700}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:8px 0}.legend2 i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-2px}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">인센티브 강화학습 연구실 · 2부</div>
+<h1>이상한 접속을 알아보는 문지기 — 전부 막으면 좋은 문지기일까</h1>
+<p class="q">하루 접속 1,000건 가운데 공격은 10건. 무엇에 점수를 주어야 공격은 막고 손님은 들여보낼까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 읽는 시간 약 35분 · 실험 도구 6개 · 움직이는 도해 5개</p>
+<div class="sernav"><a href="index.html">차례</a><a href="01_delivery_robot.html">1부 배달 로봇</a><a href="01b_magok_station.html">1부 실전편</a><a class="now" href="02_gatekeeper.html">2부 문지기</a></div>
+<say who="doc" e="e08">1부에서는 배달 로봇에게 먹이를 주었습니다. 이번에는 회사 시스템의 문 앞에 선 <b>문지기</b>입니다. 하는 일은 둘뿐이에요. 통과시키거나, 막거나.</say>
+<say who="robo" e="e16">쉽네요! 전부 막으면 공격은 0건입니다! 만점!</say>
+<say who="fly" e="e09">손님 990명도 못 들어오는데? 그게 만점이면 점수표가 이상한 거야.</say>
+</div></header>
+
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>평소와 얼마나 다른지를 숫자로 재는 <b>이상 탐지</b>와, 그 숫자를 보고 막을지 통과시킬지 점수로 배우는 문지기를 만듭니다.</p></div>
+<div><b>왜 중요한가</b><p>공격은 드뭅니다. 그래서 정확도만 보면 아무것도 하지 않는 문지기도 99%입니다. <b>틀리는 두 방법의 값</b>을 따로 정해야 합니다.</p></div>
+<div><b>업무에서는</b><p>카드 부정 사용, 불량품 검사, 설비 고장 경보도 같은 문제입니다. 놓치는 손해와 괜히 멈추는 손해를 함께 봅니다.</p></div>
+</div>
+<p class="calm">코드·수식을 몰라도 됩니다. 보안을 몰라도 괜찮습니다. 공격하는 방법은 다루지 않습니다.</p>
+<div class="poster" aria-label="한 장으로 보는 문지기">
+<div><span class="n">1</span><b class="t">평소를 잰다</b><p>평균과 흩어짐을 알면 "얼마나 다른가"를 숫자로 말할 수 있습니다.</p><svg viewBox="0 0 240 70"><circle cx="90" cy="35" r="27" fill="#eaf1ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/><g fill="#8b93a5"><circle cx="80" cy="30" r="3"/><circle cx="95" cy="40" r="3"/><circle cx="90" cy="26" r="3"/><circle cx="101" cy="32" r="3"/><circle cx="84" cy="44" r="3"/></g><path d="M90 35 H172" stroke="#c2410c" stroke-width="2" stroke-dasharray="5 4"/><circle cx="180" cy="35" r="7" fill="#c2410c"/></svg></div>
+<div><span class="n">2</span><b class="t">틀리는 길은 둘이다</b><p>공격을 놓치거나, 정상 손님을 막거나. 값이 서로 다릅니다.</p><svg viewBox="0 0 240 70"><rect x="6" y="12" width="110" height="46" rx="10" fill="#fff1ea" stroke="#c2410c"/><text x="61" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#c2410c">놓침</text><rect x="124" y="12" width="110" height="46" rx="10" fill="#fff8e8" stroke="#b45309"/><text x="179" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">헛차단</text></svg></div>
+<div><span class="n">3</span><b class="t">경계선은 값이 정한다</b><p>놓침이 헛차단보다 10배 나쁘면, 공격일 가능성 9.1%부터 막는 편이 낫습니다.</p><svg viewBox="0 0 240 70"><rect x="8" y="28" width="224" height="14" rx="7" fill="#eaf7ee"/><rect x="28" y="28" width="204" height="14" rx="7" fill="#fbd9b5"/><path d="M28 12 V58" stroke="#1d2230" stroke-width="3"/><text x="36" y="22" font-size="14" font-weight="700" fill="#1d2230">9.1%</text><text x="226" y="60" text-anchor="end" font-size="13" fill="#b45309">막는 편이 나음</text></svg></div>
+<div><span class="n">4</span><b class="t">점수만 받고 배운다</b><p>30일을 겪은 문지기 200대 가운데 186대가 같은 자리에서 막기 시작했습니다.</p><svg viewBox="0 0 240 70"><g fill="#15803d"><rect x="10" y="30" width="26" height="26" rx="5"/><rect x="42" y="30" width="26" height="26" rx="5"/><rect x="74" y="30" width="26" height="26" rx="5"/><rect x="106" y="30" width="26" height="26" rx="5"/></g><g fill="#f08a24"><rect x="138" y="30" width="26" height="26" rx="5"/><rect x="170" y="30" width="26" height="26" rx="5"/><rect x="202" y="30" width="26" height="26" rx="5"/></g><text x="12" y="20" font-size="13" fill="#15803d">통과</text><text x="140" y="20" font-size="13" fill="#b45309">차단</text></svg></div>
+<div><span class="n">5</span><b class="t">막으면 답을 모른다</b><p>막은 손님이 누구였는지 확인하지 않으면 틀린 의심이 풀리지 않습니다.</p><svg viewBox="0 0 240 70"><g fill="#8b93a5"><circle cx="40" cy="36" r="15"/><circle cx="84" cy="36" r="15"/><circle cx="128" cy="36" r="15"/></g><circle cx="196" cy="36" r="15" fill="#15803d"><animate attributeName="opacity" values="1;.35;1" dur="1.8s" repeatCount="indefinite"/></circle><g font-size="18" font-weight="700" fill="#fff" text-anchor="middle"><text x="40" y="42">?</text><text x="84" y="42">?</text><text x="128" y="42">?</text><text x="196" y="42">○</text></g></svg></div>
+<div><span class="n">6</span><b class="t">값을 너무 키우면 문이 닫힌다</b><p>놓침을 −50으로 두고 확인도 하지 않자 정상 손님 990명 가운데 하루 932명을 막았습니다.</p><svg viewBox="0 0 240 70"><rect x="8" y="26" width="224" height="20" rx="10" fill="#eef1f6"/><rect x="8" y="26" width="211" height="20" rx="10" fill="#c2410c"/><text x="20" y="41" font-size="13" font-weight="700" fill="#fff">막힌 손님 94%</text></svg></div>
+</div>
+<details class="abbr"><summary>이 페이지에 나오는 말 풀이 (눌러서 펼치기)</summary>
+<div class="tb"><table>
+<tr><th>말</th><th>영어</th><th>뜻</th></tr>
+<tr><td>이상 탐지</td><td>Anomaly Detection</td><td>평소 모습에서 많이 벗어난 것을 찾는 일</td></tr>
+<tr><td>의심 점수</td><td>Anomaly score</td><td>평소에서 얼마나 떨어졌는지를 나타낸 숫자. 클수록 낯섦</td></tr>
+<tr><td>놓침</td><td>False Negative (FN)</td><td>공격인데 통과시킨 것</td></tr>
+<tr><td>헛차단, 헛경보</td><td>False Positive (FP)</td><td>정상인데 막거나 경보를 울린 것</td></tr>
+<tr><td>경계선</td><td>Threshold</td><td>의심 점수가 이 값 이상이면 막는다고 정한 선</td></tr>
+<tr><td>확인 비율</td><td>Exploration, audit rate</td><td>막을 접속 가운데 일부를 따로 살펴 정체를 확인하는 비율</td></tr>
+</table></div></details>
+</section>
+
+<section class="level" id="big">
+<h2>큰 그림 — 배달 로봇에서 문지기로</h2>
+<say who="doc" e="e07">1부의 생각을 그대로 옮길 수 있는지 먼저 맞춰 봅시다. 자리, 행동, 점수. 셋만 찾으면 됩니다.</say>
+<div class="tb"><table>
+<tr><th>1부에서</th><th>배달 로봇</th><th>2부 문지기</th></tr>
+<tr><td>자리(상태)</td><td>지금 서 있는 길</td><td>눈앞 접속의 의심 점수</td></tr>
+<tr><td>행동</td><td>위, 아래, 왼쪽, 오른쪽</td><td>통과, 차단</td></tr>
+<tr><td>점수(보상)</td><td>도착 +1, 웅덩이 −0.5</td><td>놓침 −10, 헛차단 −1</td></tr>
+<tr><td>다음 자리</td><td>행동에 따라 달라짐</td><td><b>없음.</b> 접속마다 따로 끝남</td></tr>
+</table></div>
+<p>마지막 줄이 다릅니다. 문지기의 결정은 한 번으로 끝나서, 먹이를 앞자리로 전해 줄 필요가 없습니다. 강화학습 가운데 가장 단순한 모양이라 점수표의 힘이 더 또렷하게 보입니다.</p>
+<div class="map"><span>1부 배달 로봇</span><i>→</i><span class="now">2부 이상한 접속을 알아보는 문지기</span><i>→</i><span>3부 문지기에게 행동을 맡기다</span><i>→</i><span>4부 상대가 배우기 시작하면</span><i>→</i><span>5부 현장에 두려면</span></div>
+<teams/>
+</section>
+
+<!-- 1 -->
+<section class="level" id="lv1">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>평소와 얼마나 다를까 — 의심 점수</h2></div>
+<span class="lvtag g">일상: 단골손님의 평소 주문</span><span class="lvtag">방법: 이상 탐지</span>
+<say who="doc" e="e07">문지기에게 공격의 생김새를 모두 알려 줄 수는 없습니다. 내일은 처음 보는 공격이 올 수도 있으니까요. 그럼 무엇을 알려 주면 될까요?</say>
+<pic k="b2_1_usual"/>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법(평소를 배우기)을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 공격은 드물고 모양이 자꾸 바뀝니다. 본보기를 모으기 어렵습니다.</li>
+<li><b>앞 방법의 한계</b> — 알려진 공격 목록과 견주는 방법은 목록에 있는 것만 찾습니다.</li>
+<li><b>해법</b> — 흔한 쪽인 <b>평소</b>를 잘 알아 둡니다. 거기서 멀리 떨어질수록 높은 의심 점수를 줍니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 카페 주인은 나쁜 손님 얼굴을 외우지 않아도, 늘 한 잔만 사던 단골이 갑자기 백 잔을 시키면 이상하다고 느껴요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">요청은 번, 받은 양은 MB예요. 단위가 다른데 어떻게 합쳐요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 표준편차로 나누기, 그리고 피타고라스 정리예요. 표준편차는 평소에 보통 얼마나 오르내리는지를 나타낸 값입니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>요청 20번 ± 5</td><td>평소 1분 동안 보낸 요청의 평균과 흩어짐</td></tr>
+<tr><td>받은 양 30MB ± 10</td><td>평소 받은 양의 평균과 흩어짐</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 요청 32번, 받은 양 48MB인 접속<br>요청: (32 − 20) ÷ 5 = 2.4<br>받은 양: (48 − 30) ÷ 10 = 1.8<br>2.4 × 2.4 + 1.8 × 1.8 = 9 → 의심 점수 <b>3.0</b></p>
+<say who="asst" e="e10">각자의 흩어짐으로 나누니까 단위가 사라졌어요. 이제 더할 수 있네요!</say>
+</div></div>
+<div class="dg" id="dgDist"><h4>움직이는 도해 · 의심 점수는 평소에서 떨어진 거리</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>체온 37.5도는 놀라운데 기온이 1도 오른 것은 놀랍지 않습니다. 평소에 얼마나 오르내리는지가 다르기 때문이에요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>설비의 진동과 온도, 카드의 사용 금액과 횟수도 같은 방식으로 합쳐 볼 수 있습니다. 먼저 정할 것은 <b>무엇을 평소로 볼 것인가</b>입니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">점 1,000개 가운데 공격이 10개입니다. 눈으로 찾을 수 있을까요?</say>
+<say who="robo" e="e16">경계선 밖에 있으면 전부 공격입니다! 간단하죠!</say>
+<say who="fly" e="e09">'정체 보기'를 누르고 경계선 바로 밖을 봐. 주황 점이 몇 개나 섞였나.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 1</span>하루 접속 1,000건 펼쳐 보기</h3>
+<p class="how">점을 누르면 의심 점수 계산이 나옵니다. 경계선을 옮기고, 정체를 확인해 보세요.</p>
+<div class="ctrl"><label class="group"><span class="glabel">경계선</span><input type="range" id="t1C" min="1" max="6" step="0.1" value="3"><span class="val" id="t1CV">3.0</span></label><button class="bt primary" id="t1S" aria-pressed="false">정체 보기</button><button class="bt" id="t1N">다음 날</button></div>
+<div class="readout" id="t1O"></div>
+<div class="cwrap"><canvas id="t1G" role="img" aria-label="가로는 1분 요청 수, 세로는 받은 양. 접속 1,000건을 점으로 찍고 의심 점수 경계선을 타원으로 그린 그림"></canvas></div>
+<div class="legend2"><span><i style="background:#a9afbb"></i>경계선 안</span><span><i style="background:#f08a24"></i>경계선 밖(멈춰 세움)</span><span style="color:#c2410c">▲ 진짜 공격(정체 보기를 누르면 표시)</span></div>
+<p class="msg" id="t1M">점 하나를 눌러 보세요.</p>
+<p class="lim">이 단계의 한계: 평소와 다르다고 모두 공격은 아니고, 평소처럼 보이는 공격도 있습니다. 여기 쓴 요청 수와 받은 양, 공격의 모양은 모두 가정한 값입니다. 실제로는 훨씬 많은 항목을 함께 보고, 항목끼리의 관계도 따집니다.</p>
+</div>
+<round no="1" title="평소만 잘 알면 공격을 찾을 수 있을까?" win="d" id="r1">
+<cu who="sia" e="e07">네. 공격 본보기가 없어도 되고, 처음 보는 공격도 낯설면 눈에 띄어요.</cu>
+<cb who="x1" e="e09">낯선 것과 나쁜 것은 달라. 월말에 자료를 몰아 받는 직원도 낯설어 보여.</cb>
+<verdict e="e10">둘 다 맞았습니다. 300일을 평균 내 보니 경계선 3.0에서 멈춰 세운 접속은 하루 <b>19.4건</b>이었고, 그 가운데 진짜 공격은 <b>8.3건</b>이었어요. 공격 10건 대부분을 본보기 없이 찾았지만, 멈춰 세운 접속의 절반 이상은 정상 손님이었습니다. 이상 탐지가 알려 주는 것은 "낯설다"까지입니다. 막을지는 따로 정해야 합니다.</verdict>
+</round>
+<div class="quiz"><quiz q="의심 점수 4.0은 무슨 뜻일까요?" ans="b" ok="평소의 흩어짐을 1로 볼 때 4만큼 떨어져 있다는 뜻이에요. 공격일 확률을 바로 알려 주는 숫자는 아닙니다." no="의심 점수는 평소에서 떨어진 거리예요. 확률이나 피해 크기가 아닙니다."><o v="a">공격일 확률이 40%다</o><o v="b">평소의 흩어짐을 1로 볼 때 4만큼 벗어났다</o><o v="c">피해가 네 배 크다</o></quiz></div>
+</section>
+
+<!-- 2 -->
+<section class="level" id="lv2">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>틀리는 방법은 둘 — 놓침과 헛차단</h2></div>
+<span class="lvtag g">일상: 화재경보기</span><span class="lvtag">설계: 네 가지 결과의 점수표</span>
+<say who="doc" e="e07">문지기를 평가해야 합니다. "공격을 막으면 +1점"이라고만 정하면 어떤 문지기가 1등을 할까요?</say>
+<pic k="b2_2_all"/>
+<div class="wm">
+<div class="whybox"><h4>왜 결과를 넷으로 나누나</h4>
+<ol><li><b>문제 상황</b> — 맞고 틀린 수만 세면 드문 공격이 숫자에 묻힙니다.</li>
+<li><b>앞 방법의 한계</b> — 아무도 막지 않는 문지기도 1,000건 중 990건은 맞힙니다. 정확도 <b>99%</b>입니다.</li>
+<li><b>해법</b> — 공격과 정상, 차단과 통과를 엇갈려 네 가지로 나누고 각각 점수를 답니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 화재경보기는 불이 났는데 안 울려도 문제고, 생선 구울 때마다 울려도 문제예요. 두 문제는 크기가 다릅니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e04">전부 막는 문지기가 정말 1등이에요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 개수 × 점수를 더하는 식이에요.</p>
+<div class="tb"><table class="ftab">
+<tr><td>공격 10건</td><td>하루 접속 가운데 막아야 할 것</td></tr>
+<tr><td>정상 990건</td><td>통과시켜야 할 것</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>막으면 +1만 줄 때, 전부 막기: 10 × 1 = <b>10점(만점)</b><br>헛차단 −0.1을 더하면: 10 − 990 × 0.1 = <b>−89점</b><br>공격만 정확히 막으면: 10 − 0 = <b>10점</b></p>
+<say who="asst" e="e10">0.1점은 작아 보이는데 990번 쌓이니까 −99점이 되네요!</say>
+</div></div>
+<div class="dg" id="dgFour"><h4>움직이는 도해 · 하루 접속이 네 상자로 나뉜다</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>비가 안 왔는데 우산을 들고 나간 날과, 비가 왔는데 우산이 없던 날. 둘 다 틀렸지만 젖은 날이 더 아깝습니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>불량 검사에서 불량을 흘려보낸 손해와 멀쩡한 제품을 버린 손해는 담당 부서도 금액도 다릅니다. 한 숫자로 뭉치기 전에 <b>두 값을 따로</b> 적어 둡니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">문지기 넷이 같은 날 같은 손님을 맞았습니다. 점수표를 바꾸면 1등이 바뀔까요?</say>
+<say who="robo" e="e16">제 '전부 막기'는 어떤 점수표에서도 1등입니다!</say>
+<say who="x2" e="e16">헛차단을 0.1만 깎아 봐. 그다음엔 정확도 순으로도 줄을 세워 보고.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 2</span>문지기 성적표</h3>
+<p class="how">두 가지 페널티를 움직이면 순위가 바로 바뀝니다. '정답을 아는 문지기'는 비교용입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">공격을 막음</span><span class="val">+1</span></label><label class="group"><span class="glabel">헛차단</span><input type="range" id="t2F" min="-1" max="0" step="0.05" value="0"><span class="val" id="t2FV">0</span></label><label class="group"><span class="glabel">놓침</span><input type="range" id="t2M" min="-10" max="0" step="1" value="0"><span class="val" id="t2MV">0</span></label></div>
+<div class="tb"><table id="t2T"></table></div>
+<p class="msg" id="t2X"></p>
+<p class="lim">이 단계의 한계: 여기서는 놓친 공격 한 건의 피해가 모두 같다고 보았습니다. 실제 피해는 건마다 크게 다릅니다.</p>
+</div>
+<round no="2" title="막으면 +1, 이 한 줄이면 충분할까?" win="b" id="r2">
+<cu who="robo" e="e16">공격을 막는 게 일이니까 막을 때만 점수를 주면 됩니다!</cu>
+<cb who="fly" e="e09">그 점수표에서는 문을 잠그고 퇴근하는 게 최고야.</cb>
+<verdict e="e10">초파리 연구원의 말이 맞습니다. 막으면 +1만 주면 손님 990명을 돌려보낸 문지기가 <b>만점</b>입니다. 헛차단에 −0.1만 달아도 같은 문지기가 <b>−89점</b>으로 떨어져요. 1부에서 배달하지 않고 맴돌던 로봇과 같은 이야기죠. 점수표에 적지 않은 손해는 문지기에게 없는 손해입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="공격이 1,000건 중 10건일 때, 정확도 99%라는 문지기에 대해 바로 알 수 있는 것은?" ans="c" ok="아무도 막지 않아도 99%입니다. 놓침과 헛차단을 따로 물어봐야 해요." no="1,000건을 모두 통과시켜도 990건은 맞힌 셈이에요."><o v="a">공격을 99% 막는다</o><o v="b">손님을 거의 막지 않는다</o><o v="c">좋은지 나쁜지 아직 모른다</o></quiz></div>
+</section>
+
+<!-- 3 -->
+<section class="level" id="lv3">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>경계선은 어디에 — 두 손해의 저울</h2></div>
+<span class="lvtag g">일상: 비 올 확률과 우산</span><span class="lvtag">방법: 비용으로 정하는 경계선</span>
+<say who="doc" e="e07">경계선을 낮추면 공격을 더 잡지만 손님도 더 막습니다. 높이면 반대고요. 감으로 정하지 않을 방법이 있을까요?</say>
+<pic k="b2_3_line"/>
+<div class="wm">
+<div class="whybox"><h4>왜 비용으로 정하나</h4>
+<ol><li><b>문제 상황</b> — 놓침과 헛차단을 함께 0으로 만드는 경계선은 없습니다. 두 무리가 겹쳐 있으니까요.</li>
+<li><b>앞 방법의 한계</b> — 점수표만 있고 경계선을 정하지 않으면 문지기는 움직일 수 없습니다.</li>
+<li><b>해법</b> — 접속 하나를 막을 때와 통과시킬 때의 예상 손해를 견주어, 손해가 작은 쪽을 고릅니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 비 올 확률이 30%여도 중요한 면접 날이면 우산을 챙기고, 집 앞 가게에 갈 때는 그냥 나가요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">공격일 가능성이 몇 %부터 막아야 이득이에요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 두 기댓값을 비교하는 일차부등식이에요. 놓침은 10, 헛차단은 1을 잃는다고 합시다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>통과시킬 때</td><td>공격일 가능성 p × 10을 잃음</td></tr>
+<tr><td>막을 때</td><td>정상일 가능성 (1 − p) × 1을 잃음</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>p × 10 &gt; 1 − p → p × 11 &gt; 1 → p &gt; 1 ÷ 11 = <b>약 9.1%</b><br>의심 점수 3.0~3.5: 하루 10.2건 중 공격 11.1% → 막는다<br>의심 점수 2.5~3.0: 하루 33.3건 중 공격 2.3% → 통과</p>
+<say who="asst" e="e10">공격일 가능성이 반도 안 되는데 막는 게 이득이네요! 놓치는 값이 커서 그렇군요.</say>
+</div></div>
+<div class="dg" id="dgHump"><h4>움직이는 도해 · 경계선을 오른쪽으로 옮기면</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>공항 검색대는 작은 소리에도 멈춰 세우고, 마트 출입문은 웬만하면 지나가게 둡니다. 놓쳤을 때의 손해가 다르기 때문이에요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>같은 탐지 프로그램도 결제 서버와 사내 게시판에서 경계선이 달라야 합니다. 업체의 기본값을 쓰기 전에 <b>우리에게 놓침은 헛차단 몇 건과 맞먹나</b>를 먼저 정합니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">놓침의 값을 10에서 50으로 올리면 경계선은 어느 쪽으로 갈까요?</say>
+<say who="moa" e="e07">놓치면 더 아프니까 더 일찍, 왼쪽에서 막아야 할 것 같아요.</say>
+<say who="fly" e="e09">좋아. 그럼 그때 돌려보내는 손님은 몇 명 늘어날까? 거기까지 봐야지.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 3</span>경계선 저울</h3>
+<p class="how">300일을 평균 낸 그래프입니다. 놓침의 값을 정하고, 검은 선(하루 손해 합계)이 가장 낮은 곳을 찾아보세요.</p>
+<div class="ctrl"><label class="group"><span class="glabel">경계선</span><input type="range" id="t3C" min="1" max="6" step="0.1" value="2"><span class="val" id="t3CV"></span></label><label class="group"><span class="glabel">놓침 1건 = 헛차단</span><input type="range" id="t3M" min="1" max="100" step="1" value="10"><span class="val" id="t3MV"></span></label><button class="bt" id="t3B">가장 낮은 곳으로</button></div>
+<div class="readout" id="t3O"></div>
+<div class="cwrap"><canvas id="t3G" role="img" aria-label="경계선에 따른 놓침 손해, 헛차단 손해, 합계"></canvas></div>
+<div class="legend"><span><i style="background:#c2410c"></i>놓침 손해</span><span><i style="background:#f08a24"></i>헛차단 손해</span><span><i style="background:#1d2230"></i>합계</span></div>
+<p class="msg" id="t3X"></p>
+<p class="lim">이 단계의 한계: 이 계산은 의심 점수마다 공격이 몇 %인지 안다고 보았습니다. 실제로는 그 비율을 모르고, 시간이 지나면 바뀝니다. 그래서 다음 단계가 필요합니다.</p>
+</div>
+<round no="3" title="경계선을 감이 아니라 계산으로 정할 수 있을까?" win="u" id="r3">
+<cu who="sia" e="e07">두 손해의 값과 공격 비율을 알면 계산할 수 있어요.</cu>
+<cb who="x3" e="e13">계산까지 할 일인가? 그냥 3쯤이면 적당하던데.</cb>
+<verdict e="e10">이번에는 시아의 말이 맞습니다. 놓침이 10배 나쁘면 가장 좋은 경계선은 <b>3.2</b>, 50배면 <b>2.6</b>, 똑같이 나쁘면 <b>3.7</b>이었어요. X3의 3은 10배일 때만 얼추 맞았습니다. 값이 달라지면 같은 경계선도 틀린 경계선이 됩니다. 다만 그 <b>값을 정하는 일</b>은 계산이 대신해 주지 않습니다.</verdict>
+</round>
+<div class="quiz"><quiz q="놓침 1건이 헛차단 4건만큼 나쁘다면, 공격일 가능성이 몇 %를 넘을 때 막는 편이 나을까요?" ans="b" ok="1 ÷ (4 + 1) = 20%입니다. 헛차단의 값을 두 값의 합으로 나누면 돼요." no="p × 4와 (1 − p) × 1을 견주어 보세요. p × 5가 1보다 커지는 곳입니다."><o v="a">4%</o><o v="b">20%</o><o v="c">50%</o></quiz></div>
+</section>
+
+<!-- 4 -->
+<section class="level" id="lv4">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>비율을 모를 때 — 점수만 받고 배우는 문지기</h2></div>
+<span class="lvtag g">일상: 새로 온 경비원</span><span class="lvtag">방법: 점수 평균으로 고르기</span>
+<say who="doc" e="e07">이제 공격 비율을 알려 주지 않겠습니다. 문지기가 아는 것은 눈앞 접속의 의심 점수, 그리고 하루가 끝나고 받는 점수뿐이에요. 1부의 로봇처럼 스스로 찾아낼까요?</say>
+<pic k="b2_4_learn"/>
+<div class="wm">
+<div class="whybox"><h4>왜 이 방법(점수로 배우기)을 쓰나</h4>
+<ol><li><b>문제 상황</b> — 어느 의심 점수에 공격이 몇 % 섞였는지 미리 알 수 없습니다.</li>
+<li><b>앞 방법의 한계</b> — 3단계의 계산에는 그 비율이 꼭 필요했습니다.</li>
+<li><b>해법</b> — 의심 점수를 0.5씩 끊어 13단계로 나누고, 단계마다 <b>통과시켰을 때와 막았을 때의 점수 평균</b>을 기록표에 적습니다. 평균이 높은 쪽을 고르고, 가끔 반대쪽도 해 봅니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 새 경비원이 "이런 손님은 들여보냈더니 괜찮더라"를 수첩에 적어 가며 감을 잡는 거예요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">평균을 내려면 지난 점수를 전부 외우고 있어야 해요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 평균이에요. 지난 평균과 횟수만 있으면 새 평균을 만들 수 있습니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>새 점수 − 지난 평균</td><td>이번에 얼마나 어긋났나</td></tr>
+<tr><td>÷ 횟수</td><td>많이 겪었을수록 조금만 고침</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 통과시킨 뒤 점수가 0, 0, −10, 0이었다면<br>세 번째 뒤: 0 + (−10 − 0) ÷ 3 = −3.33<br>네 번째 뒤: −3.33 + (0 + 3.33) ÷ 4 = <b>−2.5</b></p>
+<say who="asst" e="e10">1부의 "차이의 절반만 옮긴다"와 같은 모양이네요. 절반 대신 횟수로 나눴어요!</say>
+</div></div>
+<div class="dg" id="dgAvg"><h4>움직이는 도해 · 점수 평균이 고쳐지는 모습</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>처음 간 시장에서 어느 가게가 좋은지는 몇 번 사 봐야 압니다. 한 번의 운에 흔들리지 않으려면 여러 번의 평균이 필요합니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>광고 문구 고르기, 상담 연결 순서처럼 한 번의 결정으로 끝나고 결과를 곧 아는 일에 쓰기 좋습니다. 이런 문제를 <b>밴딧</b>이라고 부릅니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">공격은 하루 10건뿐입니다. 며칠이면 배울까요?</say>
+<say who="moa" e="e01">하루에 천 명이나 만나는데, 하루면 충분하지 않을까요?</say>
+<say who="x1" e="e09">천 명은 대부분 평범한 손님이야. 의심 점수가 높은 쪽은 하루 몇 건뿐이라고.</say>
+<say who="asst" e="e07">1일, 10일, 30일로 나눠 눌러 보고 '막' 표시가 어디까지 오는지 볼게요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 4</span>문지기 키우기</h3>
+<p class="how">점수표를 고르고 날짜를 보내세요. '막'은 막기로 배운 단계, '통'은 통과시키기로 배운 단계, '?'는 아직 모르는 단계입니다.</p>
+<div class="ctrl"><div class="group" id="t4S"><span class="glabel">놓침</span><button class="bt" data-v="1" aria-pressed="false">−1</button><button class="bt" data-v="10" aria-pressed="true">−10</button><button class="bt" data-v="50" aria-pressed="false">−50</button></div><span class="glabel">헛차단 −1, 반대쪽도 해 보는 비율 0.1</span></div>
+<div class="ctrl"><button class="bt primary" data-n="1">1일</button><button class="bt" data-n="10">10일</button><button class="bt" data-n="30">30일</button><button class="bt" id="t4R">새 문지기</button></div>
+<div class="readout" id="t4O"></div>
+<div class="cwrap"><canvas id="t4G" role="img" aria-label="의심 점수 13단계마다 통과와 차단의 점수 평균을 막대로 그린 기록표"></canvas></div>
+<p class="msg" id="t4M">'1일'을 눌러 첫날을 보내 보세요.</p>
+<p class="lim">이 단계의 한계: 하루가 끝나면 막은 접속의 정체까지 모두 알려 준다고 보았습니다. 실제로는 그렇지 않습니다. 이 가정을 다음 단계에서 걷어 냅니다.</p>
+</div>
+<h3>문지기 200대를 키워 보면</h3>
+<div class="tb"><table>
+<tr><th>겪은 날</th><th>3.0부터 막는 문지기</th><th>하루 놓침</th><th>하루 헛차단</th></tr>
+<tr><td>1일</td><td>200대 중 0대</td><td>5.5건</td><td>15.9건</td></tr>
+<tr><td>5일</td><td>115대</td><td>1.9건</td><td>10.0건</td></tr>
+<tr><td>10일</td><td>172대</td><td>1.6건</td><td>9.2건</td></tr>
+<tr><td>30일</td><td><b>186대</b></td><td>1.4건</td><td>9.5건</td></tr>
+</table></div>
+<p class="sub">놓침 −10, 헛차단 −1. 놓침과 헛차단은 그 가운데 100대를 새로운 5일로 시험한 평균입니다.</p>
+<round no="4" title="공격이 하루 10건뿐인데 점수만 받고 배울 수 있을까?" win="d" id="r4">
+<cu who="moa" e="e01">날마다 천 명을 만나니까 금방 배울 거예요!</cu>
+<cb who="x1" e="e09">드문 일은 배우는 데도 오래 걸려.</cb>
+<verdict e="e10">반씩 맞았습니다. 비율을 알려 주지 않았는데도 30일 뒤에는 200대 가운데 <b>186대</b>가 3단계에서 계산한 자리, 3.0부터 막았어요. 점수표를 놓침 −50으로 바꾸면 185대가 더 앞선 <b>2.5</b>부터 막았습니다. 하지만 첫날만 겪은 문지기는 하루 <b>5.5건</b>을 놓쳤습니다. 배우는 동안의 실수는 실제 피해이므로, 처음에는 사람이 정한 경계선으로 시작하고 모의 환경에서 먼저 연습시킵니다.</verdict>
+</round>
+<div class="quiz"><quiz q="놓침의 점수를 −10에서 −50으로 바꾸면 배운 문지기는 어떻게 달라질까요?" ans="a" ok="통과의 점수 평균이 더 나빠져서, 공격이 2% 남짓 섞인 단계부터 막기 시작합니다. 헛차단은 늘어요." no="놓쳤을 때 더 많이 잃으면 통과시키기가 부담스러워져요."><o v="a">더 낮은 의심 점수부터 막고 헛차단이 늘어난다</o><o v="b">더 높은 의심 점수에서만 막는다</o><o v="c">공격이 드물어서 달라지지 않는다</o></quiz></div>
+</section>
+
+<!-- 5 -->
+<section class="level" id="lv5">
+<div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>막은 손님은 누구였을까 — 확인의 값</h2></div>
+<span class="lvtag g">일상: 면접에서 떨어뜨린 지원자</span><span class="lvtag">방법: 확인실(탐험)</span>
+<say who="doc" e="e07">통과시킨 접속은 나중에 탈이 나면 공격이었음을 압니다. 그런데 막은 접속은요? 그냥 돌아갔으니 손님이었는지 공격이었는지 모릅니다. 이 차이가 무엇을 바꿀까요?</say>
+<pic k="b2_5_blind"/>
+<div class="wm">
+<div class="whybox"><h4>왜 막은 접속을 확인하나</h4>
+<ol><li><b>문제 상황</b> — 새 업무가 시작되어 직원들의 평소 요청이 20번에서 28번으로 늘었다고 합시다. 정상 손님이 낯설어 보입니다.</li>
+<li><b>앞 방법의 한계</b> — 막기로 정한 단계는 계속 막으니 새 소식이 들어오지 않습니다. <b>틀렸다는 것을 알 길이 없습니다.</b></li>
+<li><b>해법</b> — 막을 접속 가운데 일부를 <b>확인실</b>로 보내 사람이 안전하게 살핍니다. 1부의 탐험과 같은 역할입니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 한 번 맛없다고 정한 식당은 다시 가지 않으니, 주방장이 바뀌어도 영영 모르게 돼요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">확인을 조금만 해도 오해가 풀려요? 얼마나 걸려요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 지수, 같은 수를 여러 번 곱하기예요. 문지기는 새로 확인할 때마다 믿음을 5%만 고칩니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>0.5</td><td>어떤 단계의 접속이 공격일 거라 믿는 정도(50%)</td></tr>
+<tr><td>× 0.95</td><td>정상으로 확인될 때마다 줄어드는 비율</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>0.5 × 0.95를 33번 = 0.092, 34번 = <b>0.087</b><br>통과 기준 0.091보다 작아지려면 정상 확인이 이어서 <b>34번</b> 필요<br>하루 2건씩 확인하면 17일</p>
+<say who="asst" e="e10">확인을 하나도 안 하면 0.5에서 영원히 안 움직이네요!</say>
+</div></div>
+<div class="dg" id="dgBlind"><h4>움직이는 도해 · 통과는 답을 알려 주고, 차단은 답을 숨긴다</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>서류에서 떨어뜨린 지원자가 일을 잘했을지는 알 수 없습니다. 그래서 우리 기준이 맞다는 믿음만 굳어지기 쉽습니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>대출 거절, 부정 결제 차단도 같습니다. 거절한 건은 결과 자료가 남지 않아, 그 자료로 다시 학습한 모델도 <b>같은 쪽으로 치우칩니다.</b></p></div></div>
+<div class="talk">
+<say who="doc" e="e09">30일 동안 잘 배운 문지기 20대를 데려왔습니다. 오늘부터 직원들의 평소가 바뀝니다.</say>
+<say who="robo" e="e16">이미 다 배운 문지기입니다! 확인 같은 건 시간 낭비!</say>
+<say who="fly" e="e09">0%로 60일을 보내고, 그다음 5%로 보내 봐. 파란 선이 어디로 가나.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 5</span>평소가 바뀐 회사의 60일</h3>
+<p class="how">막을 접속 가운데 확인실로 보내는 비율을 고르고 60일을 보내세요. 결과 선이 쌓여 서로 견줄 수 있습니다.</p>
+<div class="ctrl"><div class="group" id="t5S"><span class="glabel">확인 비율</span><button class="bt" data-v="0" aria-pressed="true">0%</button><button class="bt" data-v="0.05" aria-pressed="false">5%</button><button class="bt" data-v="0.1" aria-pressed="false">10%</button><button class="bt" data-v="0.2" aria-pressed="false">20%</button></div><button class="bt" id="t5H" aria-pressed="true">평소가 바뀜</button><button class="bt primary" id="t5Go">60일 보내기</button><button class="bt" id="t5R">지우기</button></div>
+<div class="readout" id="t5O"></div>
+<div class="cwrap"><canvas id="t5G" role="img" aria-label="날짜에 따라 정상 손님을 막은 수의 변화"></canvas></div>
+<div class="legend"><span><i style="background:#2563eb"></i>확인 0%</span><span><i style="background:#7c3aed"></i>5%</span><span><i style="background:#f08a24"></i>10%</span><span><i style="background:#15803d"></i>20%</span></div>
+<p class="msg" id="t5M">확인 비율 0%로 먼저 보내 보세요.</p>
+<p class="lim">이 단계의 한계: 확인실에서는 사람이 정체를 틀림없이 가려낸다고 보았습니다. 평균 자체를 새로 계산하는 방법도 함께 쓸 수 있습니다. 다만 공격이 섞인 자료로 평소를 다시 계산하면 공격이 평소가 될 위험이 있어, 이때도 확인된 자료가 필요합니다.</p>
+</div>
+<div class="tb"><table>
+<tr><th>확인 비율</th><th>하루 헛차단</th><th>하루 놓침</th><th>하루 확인</th></tr>
+<tr><td>0%</td><td><b style="color:#c2410c">236.0건</b></td><td>1.1건</td><td>0건</td></tr>
+<tr><td>5%</td><td>38.6건</td><td>3.1건</td><td>2.4건</td></tr>
+<tr><td>10%</td><td>28.8건</td><td>3.5건</td><td>4.0건</td></tr>
+<tr><td>20%</td><td>19.6건</td><td>3.8건</td><td>6.4건</td></tr>
+</table></div>
+<p class="sub">문지기 20대, 평소가 바뀐 뒤 31~60일의 하루 평균. 확인실로 간 접속은 놓침과 헛차단에 넣지 않았습니다.</p>
+<round no="5" title="막은 접속은 확인하지 않아도 될까?" win="b" id="r5">
+<cu who="robo" e="e16">막았으면 안전하게 끝난 일입니다! 다음 손님!</cu>
+<cb who="x3" e="e16">안전한 게 아니라 모르는 거지.</cb>
+<verdict e="e10">X3의 말이 맞습니다. 확인하지 않은 문지기는 바뀐 첫 달보다 둘째 달에 <b>더 많이</b> 막아, 31~60일에는 하루 236명을 돌려보냈어요. 어쩌다 공격을 한 번 놓치면 그 단계가 '막기'로 바뀌고, 그 뒤로는 풀릴 기회가 없기 때문입니다. 하루 2.4건을 확인한 것만으로 헛차단이 38.6명으로 줄었습니다. 대신 놓침은 1.1건에서 3.1건으로 늘었어요. 바뀐 평소가 공격과 더 닮아서 생긴 일이고, 공짜로 얻은 것은 아닙니다.</verdict>
+</round>
+<div class="quiz"><quiz q="막은 접속을 확인하지 않는 문지기의 보고서에 늘 빠져 있는 것은?" ans="c" ok="막은 접속의 정체를 모르니 헛차단 수를 셀 수 없습니다. '헛차단 0건'이 아니라 '모름'이라고 적어야 해요." no="통과시킨 쪽의 일은 나중에라도 드러나요. 드러나지 않는 쪽은 어디일까요?"><o v="a">통과시킨 접속의 수</o><o v="b">막은 접속의 수</o><o v="c">막은 접속 가운데 정상 손님의 수</o></quiz></div>
+</section>
+
+<!-- 대결 -->
+<section class="level" id="duel">
+<h2>마지막 대결 — 문지기 설계실</h2>
+<pic k="b2_6_design"/>
+<say who="doc" e="e08">마지막 라운드입니다. 평소가 바뀐 회사에서 60일을 일할 문지기를 설계합니다. 회사가 실제로 잃는 것은 놓침 1건에 10, 헛차단 1건에 1, 확인 1건에 0.5라고 하겠습니다.</say>
+<div class="tb"><table>
+<tr><th>설계안</th><th>놓침</th><th>헛차단</th><th>확인 비율</th></tr>
+<tr><td style="color:var(--user);font-weight:700">USER팀 안</td><td>−50</td><td>−1</td><td>0%</td></tr>
+<tr><td style="font-weight:700">초파리와 features팀 안</td><td>−10</td><td>−1</td><td>10%</td></tr>
+</table></div>
+<div class="talk">
+<say who="robo" e="e16">놓치면 큰일이니 −50! 확인할 시간에 하나라도 더 막습니다!</say>
+<say who="x2" e="e16">회사가 잃는 값 그대로 점수를 주고, 열에 하나는 확인할래.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 6</span>문지기 설계실</h3>
+<p class="how">설계안을 불러오거나 직접 바꾼 뒤 문지기 20대를 60일 동안 일하게 하세요. 결과는 31~60일의 하루 평균입니다.</p>
+<div class="ctrl" id="t6P"><button class="bt" data-v="50,1,0">USER팀 안</button><button class="bt dark" data-v="10,1,0.1">초파리와 features팀 안</button><button class="bt" data-v="1,1,0.1">놓침을 가볍게</button></div>
+<div class="ctrl"><label class="group"><span class="glabel">놓침</span><input type="range" id="t6a" min="1" max="100" step="1" value="10"><span class="val" id="t6aV"></span></label><label class="group"><span class="glabel">헛차단</span><input type="range" id="t6b" min="0.5" max="5" step="0.5" value="1"><span class="val" id="t6bV"></span></label><label class="group"><span class="glabel">확인 비율</span><input type="range" id="t6c" min="0" max="0.5" step="0.05" value="0"><span class="val" id="t6cV"></span></label><button class="bt primary" id="t6Go">20대 일 시키기</button></div>
+<div class="readout" id="t6O"></div>
+<div class="bars" id="t6B"></div>
+<p class="msg" id="t6M">두 팀의 설계안을 차례로 불러와 비교해 보세요.</p>
+<h4 style="margin-top:16px">설계 과제 3개</h4>
+<div class="mission" id="m1"><b>과제 1</b> 하루 놓침 4건 이하, 헛차단 40건 이하인 문지기를 만드세요. <span class="res"></span></div>
+<div class="mission" id="m2"><b>과제 2</b> 회사가 하루에 잃는 값을 60 이하로 줄이세요. <span class="res"></span></div>
+<div class="mission" id="m3"><b>과제 3</b> 일부러 하루 500명 넘게 막는 문지기를 만들고, 왜 그런지 말로 설명해 보세요. <span class="res"></span></div>
+</div>
+<div class="cmp" style="grid-template-columns:repeat(2,1fr)">
+<div><h4 style="color:var(--user)">USER팀 안</h4><div class="g">하루 놓침 0.0건<i style="--v:0%;--c:#c2410c"></i></div><div class="g">하루 헛차단 932건<i style="--v:94%;--c:#f08a24"></i></div><div class="g">회사가 잃는 값 932<i style="--v:94%;--c:#1d2230"></i></div><p class="glabel">공격은 모두 막았지만 문을 거의 닫았습니다.</p></div>
+<div><h4>초파리와 features팀 안</h4><div class="g">하루 놓침 3.5건<i style="--v:35%;--c:#c2410c"></i></div><div class="g">하루 헛차단 29건<i style="--v:3%;--c:#f08a24"></i></div><div class="g">회사가 잃는 값 65<i style="--v:6.6%;--c:#1d2230"></i></div><p class="glabel">놓침이 남아 있습니다. 대신 회사가 돌아갑니다.</p></div>
+</div>
+<round no="6" title="놓침의 페널티를 크게 줄수록 안전한 회사가 될까?" win="b" id="r6">
+<cu who="robo" e="e16">−50이면 공격이 얼씬도 못 합니다!</cu>
+<cb who="x2" e="e16">손님도 얼씬 못 할걸.</cb>
+<verdict e="e10">X2의 말이 맞습니다. USER팀 안은 놓침을 0에 가깝게 줄였지만 정상 손님 990명 가운데 하루 <b>932명</b>을 막았어요. 회사가 잃는 값은 932로, 초파리와 features팀 안의 <b>65</b>보다 14배 큽니다. 페널티를 실제 손해보다 부풀리고 확인까지 없애면, 한 번 겁먹은 문지기는 다시 문을 열지 못합니다.</verdict>
+</round>
+</section>
+
+<section class="level" id="check">
+<h2>AI 판단 코너 — "99%를 잡는 보안 AI"</h2>
+<div class="aicheck"><h4>이 제안서, 그대로 믿어도 될까?</h4>
+<p>AI에게 보안 제품의 소개 글을 맡겼더니 이렇게 썼다고 해 봅시다. <b>"공격의 99%를 찾아내고 헛경보율은 1%뿐입니다. 경보가 울리면 99% 확률로 공격이니 바로 차단하세요."</b></p>
+<say who="robo" e="e16">99%라니! 바로 자동 차단으로 연결합시다!</say>
+<say who="doc" e="e09">앞 문장이 사실이어도 뒤 문장은 따라 나오지 않습니다. 직접 세어 봅시다. 접속 100만 건에 공격이 100건이라면요?</say>
+<div class="tb"><table>
+<tr><th>하루 접속</th><th>진짜 공격</th><th>맞는 경보 (99%)</th><th>헛경보 (정상의 1%)</th><th>경보가 진짜일 비율</th></tr>
+<tr><td>1,000건</td><td>10건</td><td>9.9건</td><td>9.9건</td><td><b>50%</b></td></tr>
+<tr><td>100만 건</td><td>100건</td><td>99건</td><td>9,999건</td><td><b>약 1%</b></td></tr>
+</table></div>
+<say who="fly" e="e09">경보 100번에 99번이 헛경보면 사람들이 경보를 끄고 살게 돼. 그게 더 무섭지.</say>
+<say who="doc" e="e10">그래서 세 가지를 물어봅니다. ① <b>우리 회사에서 공격은 얼마나 드문가?</b> ② <b>하루에 헛경보가 몇 건인가?</b> 비율이 아니라 건수로요. ③ <b>놓친 것과 막은 것의 정체를 어떻게 확인했나?</b></say>
+</div>
+</section>
+
+<section class="level" id="field">
+<h2>실제 연구에서는 — 오늘 본 문제들의 이름</h2>
+<say who="doc" e="e08">오늘 만난 네 가지 고민에는 오래된 연구가 있습니다.</say>
+<div class="papers">
+<div class="paper"><h4>드문 공격과 헛경보 (2000)</h4><p>악셀손은 침입 탐지의 성능을 가로막는 것이 탐지율보다 헛경보율이라고 보였습니다. 공격이 드물면 헛경보율이 아주 낮아야 경보를 믿을 수 있다는 것입니다.</p><p class="glabel">위 AI 판단 코너의 계산 · 참고문헌 1</p></div>
+<div class="paper"><h4>비용으로 정하는 경계선 (2001)</h4><p>엘칸은 틀리는 방법마다 비용이 다를 때 가장 좋은 결정이 무엇인지 정리했습니다. 3단계의 1 ÷ 11이 그 규칙을 가장 단순하게 쓴 경우입니다.</p><p class="glabel">3단계 · 참고문헌 2</p></div>
+<div class="paper"><h4>맛본 사과만 안다 (2000)</h4><p>헬름볼드, 리틀스톤, 롱은 사과를 맛볼지 버릴지 고르는 문제를 연구했습니다. 맛본 사과는 썩었는지 알지만, 버린 사과는 알 수 없습니다. 문지기의 통과와 차단이 바로 이 모양입니다.</p><p class="glabel">5단계 · 참고문헌 3</p></div>
+<div class="paper"><h4>경계선을 고르는 강화학습 (2020)</h4><p>구(Gu) 외 연구진은 사물인터넷 기기의 공격을 찾는 데 강화학습을 썼습니다. 행동은 <b>경계선 고르기</b>이고, 점수는 공격을 맞히면 +14, 정상을 그대로 두면 +12, 헛경보 −3, 놓침 −15입니다. 네 가지 결과마다 점수를 따로 두었습니다.</p><p class="glabel">2·4단계 · 참고문헌 4</p></div>
+</div>
+<details class="more"><summary>더 알아보기 — 기록표에서 깊은 신경망으로</summary>
+<p>오늘 문지기는 의심 점수 하나만 보고 13단계의 기록표를 적었습니다. 실제 접속은 살펴볼 항목이 수십 가지라 표로 적기 어렵습니다. 그래서 신경망이 점수를 어림하게 하는 심층 강화학습이 쓰입니다. 이 분야를 정리한 연구는 <b>드문 공격과 처음 보는 공격을 찾는 일</b>, 한쪽으로 치우친 자료를 여전히 어려운 문제로 꼽습니다(참고문헌 5).</p>
+<p>오늘의 의심 점수는 두 항목이 서로 관계없이 움직인다고 본 가장 단순한 거리입니다. 항목끼리 함께 오르내리면 그 관계까지 넣어 거리를 잽니다. 이상 탐지의 여러 방법은 참고문헌 6에 정리되어 있습니다.</p></details>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 문지기를 세우기 전에 물을 것</h2>
+<div class="tb"><table>
+<tr><th>단계</th><th>알게 된 것</th><th>업무에 옮기면</th></tr>
+<tr><td>1 의심 점수</td><td>낯선 정도는 잴 수 있지만, 낯선 것이 모두 나쁜 것은 아니다</td><td>경보와 차단을 나눠 생각한다</td></tr>
+<tr><td>2 네 가지 결과</td><td>정확도 99%는 아무것도 하지 않아도 나온다</td><td>놓침과 헛차단을 건수로 묻는다</td></tr>
+<tr><td>3 경계선</td><td>두 손해의 값이 경계선을 정한다</td><td>놓침 1건이 헛차단 몇 건과 맞먹는지 정한다</td></tr>
+<tr><td>4 점수로 배우기</td><td>비율을 몰라도 점수로 같은 자리를 찾는다</td><td>배우는 동안의 실수를 누가 떠안는지 본다</td></tr>
+<tr><td>5 확인</td><td>막은 쪽의 답은 저절로 오지 않는다</td><td>막은 건의 일부를 늘 확인한다</td></tr>
+</table></div>
+<div class="final" style="margin-top:16px"><b style="color:var(--judge)">한 문장으로</b><p style="margin:.3em 0 0">좋은 문지기는 가장 많이 막는 문지기가 아니라, <b>놓침과 헛차단의 값을 알고, 자기가 틀렸는지 확인할 길을 남겨 둔 문지기</b>입니다.</p></div>
+<h3>모형의 한계</h3>
+<p class="sub">이 페이지의 접속은 숫자 두 개로 만든 가상의 자료이고, 공격은 평소보다 요청과 받은 양이 많은 쪽에 몰려 있다고 가정했습니다. 실제 공격은 평소처럼 보이려고 모습을 바꿉니다. 그 이야기는 4부에서 다룹니다. 여기 나온 경계선과 비율을 실제 시스템에 그대로 쓰지 마세요. 본문의 비율은 시드를 고정한 모의실험 결과입니다.</p>
+<h3>이 모의실험에 쓴 값</h3>
+<div class="tb"><table>
+<tr><th>항목</th><th>값 (모두 가정)</th></tr>
+<tr><td>하루 접속</td><td>1,000건, 그 가운데 공격 10건</td></tr>
+<tr><td>정상 접속</td><td>요청 평균 20번(표준편차 5), 받은 양 평균 30MB(표준편차 10)</td></tr>
+<tr><td>공격</td><td>요청 평균 36번(표준편차 7), 받은 양 평균 55MB(표준편차 12)</td></tr>
+<tr><td>4단계 학습</td><td>점수 평균, 아무 쪽이나 골라 보는 비율 0.1</td></tr>
+<tr><td>5단계와 설계실</td><td>30일 동안 모두 확인하며 배운 뒤, 정상 요청 평균이 28번으로 바뀜. 새 소식의 5%만 반영</td></tr>
+</table></div>
+<h3>참고문헌</h3>
+<ol class="reflist">
+<li>Axelsson, S. (2000). The base-rate fallacy and the difficulty of intrusion detection. <i>ACM Transactions on Information and System Security</i>, 3(3), 186–205. <a href="https://doi.org/10.1145/357830.357849">doi:10.1145/357830.357849</a></li>
+<li>Elkan, C. (2001). The Foundations of Cost-Sensitive Learning. <i>IJCAI 2001</i>. <a href="https://ijcai.org/proceedings/2001/133">초록</a></li>
+<li>Helmbold, D. P., Littlestone, N., &amp; Long, P. M. (2000). Apple tasting. <i>Information and Computation</i>, 161, 85–139. <a href="https://doi.org/10.1006/inco.2000.2870">doi:10.1006/inco.2000.2870</a></li>
+<li>Gu, T. 외 (2020). Towards Learning-automation IoT Attack Detection through Reinforcement Learning. <a href="https://arxiv.org/abs/2006.15826">arXiv:2006.15826</a></li>
+<li>Yang, W., Acuto, A., Zhou, Y., &amp; Wojtczak, D. (2024). A Survey for Deep Reinforcement Learning Based Network Intrusion Detection. <a href="https://arxiv.org/abs/2410.07612">arXiv:2410.07612</a></li>
+<li>Chandola, V., Banerjee, A., &amp; Kumar, V. (2009). Anomaly detection: A survey. <i>ACM Computing Surveys</i>, 41(3).</li>
+<li>Sutton, R. S., &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i> (2판). MIT Press. 밴딧 문제는 2장.</li>
+</ol>
+</section>
+
+<section class="level" id="outro" style="border-bottom:0">
+<h2>연구실을 나서며</h2>
+<pic k="b2_7_outro"/>
+<say who="robo" e="e20">공격 0건이라고 자랑했는데… 손님도 거의 0명이었네요.</say>
+<say who="fly" e="e16">막은 숫자만 세니까 그렇지. 다음엔 못 들어온 사람도 세어 봐.</say>
+<say who="asst" e="e01">1 ÷ 11은 꼭 기억할래요. 놓치는 값이 크면 조금만 의심스러워도 막는다!</say>
+<say who="doc" e="e08">오늘 문지기의 행동은 통과와 차단, 둘뿐이었습니다. 실제로는 더 지켜볼 수도 있고, 이미 들어온 뒤라면 고쳐야 할 수도 있죠. 그리고 오늘의 행동이 내일의 상황을 바꿉니다. 3부에서는 문지기에게 <b>더 많은 행동</b>을 맡겨 봅니다.</say>
+<p>이어서 읽기: <a href="index.html">시리즈 차례</a> · <a href="01_delivery_robot.html">1부 배달 로봇에게 먹이를 주는 법</a></p>
+</section>
+</main>
+<board/>
+<pagejs>
+var $=function(i){return document.getElementById(i);}, redraw=[];
+function msg(id,t,c){ $(id).className='msg '+(c||''); $(id).textContent=t; }
+function busy(b,fn){ b.disabled=true; setTimeout(function(){ fn(); b.disabled=false; },30); }
+function card(t,v,c){ return '<div class="'+(c||'')+'">'+t+'<b>'+v+'</b></div>'; }
+var n1=function(v){return v>=100?Math.round(v).toLocaleString():v.toFixed(1);}, sg=function(v){return v===0?'0':(v>0?'+':'−')+(+Math.abs(v).toFixed(2));};
+/* 도구 1 */
+var s1=7,d1=GT.day(s1),sc=new GV.Scatter($('t1G')),c1=3,show1=false,sel1=null;
+function up1(){ sc.draw(d1,c1,show1,sel1); var c=GT.count(d1,GT.cut(c1)); $('t1O').innerHTML=card('멈춰 세운 접속',(c.tp+c.fp)+'건')+card('그중 진짜 공격',show1?c.tp+'건':'?',show1?'good':'')+card('그중 정상 손님',show1?c.fp+'건':'?',show1&&c.fp?'bad':'')+card('지나간 공격',show1?c.fn+'건':'?',show1&&c.fn?'bad':''); }
+LAB.bindRange('t1C',function(v){c1=v;up1();},function(v){return v.toFixed(1);});
+$('t1S').onclick=function(){ show1=!show1; this.setAttribute('aria-pressed',show1); this.textContent=show1?'정체 가리기':'정체 보기'; up1(); };
+$('t1N').onclick=function(){ d1=GT.day(++s1); sel1=null; up1(); msg('t1M','새로운 하루입니다. 같은 경계선이라도 날마다 결과가 조금씩 달라요.'); };
+$('t1G').addEventListener('click',function(e){ sel1=sc.pick(e); up1(); if(!sel1) return; var a=(sel1.x-20)/5,b=(sel1.y-30)/10; msg('t1M','요청 '+sel1.x.toFixed(0)+'번, 받은 양 '+sel1.y.toFixed(0)+'MB. 요청은 '+sg(a)+', 받은 양은 '+sg(b)+'만큼 벗어나 의심 점수는 '+sel1.d.toFixed(1)+'입니다.'+(show1?(sel1.a?' 정체는 공격이에요.':' 정체는 정상 손님이에요.'):''),show1?(sel1.a?'bad':'ok'):''); });
+up1(); redraw.push(up1);
+/* 도구 2 */
+var D2=GT.day(7),K2=[['전부 막기',function(){return true;}],['아무도 막지 않기',function(){return false;}],['경계선 3.0',GT.cut(3)],['정답을 아는 문지기',function(v){return !!v.a;}]].map(function(k){ return {n:k[0],c:GT.count(D2,k[1])}; });
+function up2(){ var f=+$('t2F').value,m=+$('t2M').value,S=K2.map(function(k){return GT.score(k.c,{tp:1,fp:f,fn:m});}),mx=Math.max.apply(null,S); $('t2T').innerHTML='<tr><th>문지기</th><th>점수</th><th>정확도</th><th>막은 공격</th><th>놓침</th><th>헛차단</th></tr>'+K2.map(function(k,i){ return '<tr class="'+(Math.abs(S[i]-mx)<1e-9?'top':'')+'"><td>'+k.n+'</td><td>'+(S[i]<0?'−':'')+(+Math.abs(S[i]).toFixed(1))+'점</td><td>'+((k.c.tp+k.c.tn)/10).toFixed(1)+'%</td><td>'+k.c.tp+'</td><td>'+k.c.fn+'</td><td>'+k.c.fp+'</td></tr>'; }).join('');
+  var all=Math.abs(S[0]-mx)<1e-9; msg('t2X',all?'손님 990명을 모두 막은 문지기가 만점입니다. 헛차단을 조금만 깎아 보세요.':S[0]<S[1]?'이제 전부 막기가 꼴찌예요. 정확도를 보면 아무도 막지 않기가 99.0%, 경계선 3.0이 99.1%로 거의 같다는 점도 눈여겨보세요.':'놓침의 값이 커서 아무도 막지 않기가 꼴찌가 되었어요. 두 값의 균형이 순위를 바꿉니다.',all?'bad':'ok'); }
+LAB.bindRange('t2F',up2,sg); LAB.bindRange('t2M',up2,sg); up2();
+/* 도구 3 */
+var C3=GV.curve(),p3;
+function up3(){ var t=+$('t3C').value,m=+$('t3M').value,q=C3[Math.round(t*10)],b=GT.best(C3,m,1),my=Math.max(40,b.cost*3.2); $('t3CV').textContent=t.toFixed(1); $('t3MV').textContent=m+'건';
+  $('t3O').innerHTML=card('하루 놓침',n1(q.fn)+'건')+card('하루 헛차단',n1(q.fp)+'건')+card('하루 손해 합계',n1(q.cost),Math.abs(t-b.t)<.15?'good':q.cost>b.cost*1.5?'bad':'')+card('막기 시작할 가능성',(100/(m+1)).toFixed(1)+'%');
+  p3=new LAB.Plot($('t3G'),{x0:1,x1:6,y0:0,y1:my,ratio:.42,minH:230,maxH:330,gx:.5,xlab:'경계선(의심 점수)',ylab:'하루 손해'}); p3.clear(); var P=function(f){return C3.filter(function(z){return z.t>=1;}).map(function(z){return [z.t,f(z)];});}; p3.line(P(function(z){return z.fn*m;}),'#c2410c',2.2); p3.line(P(function(z){return z.fp;}),'#f08a24',2.2); p3.line(P(function(z){return z.cost;}),'#1d2230',3); p3.vline(t,'#2563eb',[5,4],t>5?'':'내 경계선'); if(q.cost<my) p3.dot(t,q.cost,'#2563eb',6);
+  msg('t3X',Math.abs(t-b.t)<.05?'여기가 가장 낮은 곳입니다. 놓침 1건이 헛차단 '+m+'건과 맞먹을 때의 답은 '+b.t.toFixed(1)+'이에요.':t<b.t?'아직 손님을 막는 손해가 큽니다. 오른쪽으로 옮겨 보세요.':'놓치는 손해가 더 커졌어요. 왼쪽으로 옮겨 보세요.',Math.abs(t-b.t)<.05?'ok':''); }
+$('t3C').oninput=up3; $('t3M').oninput=up3; $('t3B').onclick=function(){ $('t3C').value=GT.best(C3,+$('t3M').value,1).t; up3(); }; up3(); redraw.push(up3);
+/* 도구 4 */
+var k4,m4=10,sd4=1,T4=[0,1,2,3,4].map(function(i){return GT.day(900000+i);});
+function new4(){ k4=new GT.Keeper({fn:-m4,fp:-1},{seed:sd4,eps:.1}); k4.sd=sd4; sd4++; up4(); msg('t4M','\'1일\'을 눌러 첫날을 보내 보세요.'); }
+function up4(){ GV.table($('t4G'),k4); var f=k4.from(),c={fn:0,fp:0}; T4.forEach(function(L){ var z=GT.count(L,k4.block()); c.fn+=z.fn/5; c.fp+=z.fp/5; }); $('t4O').innerHTML=card('겪은 날',k4.days+'일')+card('이어서 막기 시작하는 곳',k4.days&&f<6.4?f.toFixed(1)+'부터':'아직')+card('새로운 날의 놓침',k4.days?n1(c.fn)+'건':'-')+card('새로운 날의 헛차단',k4.days?n1(c.fp)+'건':'-'); return f; }
+document.querySelectorAll('#lv4 [data-n]').forEach(function(b){ b.onclick=function(){ for(var i=0,n=+b.getAttribute('data-n');i<n;i++) k4.live(GT.day(k4.sd*977+k4.days+1)); var f=up4(),w={1:'4.0이나 3.5',10:'3.0',50:'2.5'}[m4]; msg('t4M',k4.days<5?'의심 점수가 높은 단계는 하루에 몇 건 없어서 아직 판단이 들쭉날쭉해요.':k4.days<30?'높은 단계부터 \'막\'이 자리를 잡아 갑니다. 날짜를 더 보내 보세요.':'이제 '+f.toFixed(1)+'부터 막습니다. 이 점수표로 30일을 겪은 문지기는 대부분 '+w+'부터 막았어요.',k4.days>=30?'ok':''); }; });
+LAB.seg('t4S',function(v){ m4=+v; new4(); }); $('t4R').onclick=new4; new4(); redraw.push(up4);
+/* 도구 5 */
+var L5={},c5=0,h5=true,col5={0:'#2563eb',0.05:'#7c3aed',0.1:'#f08a24',0.2:'#15803d'};
+function g5(){ var ks=Object.keys(L5),my=40; ks.forEach(function(k){ L5[k].forEach(function(q){ my=Math.max(my,q.fp*1.08); }); }); var P=new LAB.Plot($('t5G'),{x0:1,x1:60,y0:0,y1:ks.length?my:300,ratio:.38,minH:220,maxH:310,gx:10,yfmt:function(v){return Math.round(v)+'';},xlab:'날짜',ylab:'하루에 막힌 정상 손님'}); P.clear(); ks.forEach(function(k){ P.line(L5[k].map(function(q,i){return [i+1,q.fp];}),col5[k],2.6); }); }
+LAB.seg('t5S',function(v){c5=+v;}); $('t5H').onclick=function(){ h5=!h5; this.setAttribute('aria-pressed',h5); this.textContent=h5?'평소가 바뀜':'평소 그대로'; L5={}; g5(); $('t5O').innerHTML=''; msg('t5M',h5?'직원들의 평소 요청이 20번에서 28번으로 바뀝니다.':'평소가 그대로인 회사입니다. 확인 0%와 5%를 견줘 보세요.'); };
+$('t5Go').onclick=function(){ msg('t5M','문지기 20대가 60일을 보내는 중…'); busy(this,function(){ var o=GT.many(20,c5,60,h5?8:0),t=GT.tail(o,30); L5[c5]=o; g5(); $('t5O').innerHTML=card('31~60일 헛차단',n1(t.fp)+'건',t.fp>60?'bad':'good')+card('31~60일 놓침',n1(t.fn)+'건')+card('하루 확인',n1(t.chk)+'건'); msg('t5M',c5===0?(h5?'막은 접속의 정체를 모르니 오해가 풀리지 않아요. 날이 갈수록 더 많이 막습니다.':'평소가 그대로인데도 헛차단이 조금씩 늘어요. 한 번 막기로 바뀐 단계가 풀리지 않기 때문입니다.'):'하루 몇 건의 확인으로 막힌 손님이 줄었어요. 놓침이 어떻게 달라졌는지도 함께 보세요.',c5===0?'bad':'ok'); }); };
+$('t5R').onclick=function(){ L5={}; g5(); $('t5O').innerHTML=''; msg('t5M','비웠습니다. 확인 비율을 골라 다시 보내 보세요.'); }; g5(); redraw.push(g5);
+/* 도구 6 */
+var f6=[['t6a',function(v){return '−'+v;}],['t6b',function(v){return '−'+v;}],['t6c',function(v){return Math.round(v*100)+'%';}]];
+f6.forEach(function(q){ var h=LAB.bindRange(q[0],function(){},q[1]); h(); });
+$('t6P').querySelectorAll('.bt').forEach(function(b){ b.onclick=function(){ b.getAttribute('data-v').split(',').forEach(function(x,i){ $(f6[i][0]).value=x; $(f6[i][0]+'V').textContent=f6[i][1](+x); }); run6(); }; });
+function win(i,t){ $(i).classList.add('done'); $(i).querySelector('.res').innerHTML='<b style="color:var(--ok)">'+t+'</b>'; }
+function run6(){ msg('t6M','문지기 20대가 60일을 일하는 중…'); busy($('t6Go'),function(){ var a=+$('t6a').value,b=+$('t6b').value,c=+$('t6c').value,t=GT.tail(GT.many(20,c,60,8,{fn:-a,fp:-b}),30);
+  $('t6O').innerHTML=card('하루 놓침',n1(t.fn)+'건',t.fn<=4?'good':'bad')+card('하루 헛차단',n1(t.fp)+'건',t.fp<=40?'good':'bad')+card('하루 확인',n1(t.chk)+'건')+card('회사가 잃는 값',n1(t.loss),t.loss<=60?'good':t.loss>200?'bad':'');
+  var S=[['놓침 × 10',10*t.fn,'#c2410c'],['헛차단 × 1',t.fp,'#f08a24'],['확인 × 0.5',.5*t.chk,'#2563eb']],mx=Math.max(60,S[0][1],S[1][1],S[2][1]); $('t6B').innerHTML=S.map(function(s){return '<div class="bar"><span>'+s[0]+'</span><span class="track"><span class="fill" style="display:block;width:'+(100*s[1]/mx)+'%;background:'+s[2]+'"></span></span><b>'+n1(s[1])+'</b></div>';}).join('');
+  var o1=t.fn<=4&&t.fp<=40,o2=t.loss<=60,o3=t.fp>500; if(o1) win('m1','통과했어요.'); if(o2) win('m2','통과했어요. 놓침, 헛차단, 확인의 값을 모두 더한 결과입니다.'); if(o3) win('m3','문을 거의 닫았네요. 무엇이 문지기를 겁먹게 했고, 왜 풀리지 않았을까요?');
+  msg('t6M',o3?'공격은 거의 다 막았지만 손님도 거의 못 들어와요.':o2?'회사가 잃는 값이 60 이하예요. 놓침과 헛차단이 어떻게 나뉘었는지 보세요.':o1?'놓침과 헛차단이 모두 기준 안이에요. 확인 비율을 바꿔 손해를 더 줄여 볼까요?':c===0?'확인이 없으면 의심이 풀리지 않아요. 확인 비율을 올려 보세요.':'두 손해 가운데 어느 쪽이 큰지 막대를 보고 점수표를 고쳐 보세요.',o3?'bad':(o1||o2)?'ok':''); }); }
+$('t6Go').onclick=run6;
+DG.part2();
+LAB.onResize(function(){ DG.redraw(); redraw.forEach(function(f){f();}); });
+</pagejs>

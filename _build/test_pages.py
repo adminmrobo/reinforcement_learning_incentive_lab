@@ -9,7 +9,7 @@ def ck(n,c,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=sys.argv[1])
     for w in (1280,390):
-        for f in ('index.html','01_delivery_robot.html','01b_magok_station.html'):
+        for f in sys.argv[3].split(',') if len(sys.argv)>3 else ('index.html','01_delivery_robot.html','01b_magok_station.html','02_gatekeeper.html'):
             c=b.new_context(viewport={'width':w,'height':900}); c.route('**/*',lambda r: r.continue_() if r.request.url.startswith(('file','data','blob')) else r.abort()); t=c.new_page(); er=[]
             t.on('pageerror',lambda e:er.append(str(e))); t.on('console',lambda m: er.append(m.text) if m.type=='error' and 'ERR_FAILED' not in m.text else None)
             t.goto('file://'+R+'/'+f); t.wait_for_timeout(700)
@@ -66,6 +66,25 @@ with sync_playwright() as p:
                 ck('본문 평균값',avg=={'0':'16.7/4.3/43.7','0.5':'16.8/0.8/48.9'},avg)
                 for q in t.locator('.qitem').all(): q.locator(f'[data-v="{q.get_attribute("data-ans")}"]').click()
                 ck('퀴즈 2',t.locator('.fb.ok').count()==2); ck(f'{w} 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
+            if f.startswith('02'):
+                tx=lambda i:t.inner_text('#'+i).replace('\n',' ').replace('\t',' '); cl=lambda s:t.click(s)
+                setv=lambda i,v:t.evaluate(f"(()=>{{var e=document.getElementById('{i}');e.value={v};e.dispatchEvent(new Event('input'))}})()")
+                for i in ('dgDist','dgFour','dgHump','dgAvg','dgBlind'): ck('도해 '+i,t.locator(f'#{i} canvas').count()==1 and len(t.inner_text(f'#{i} .dgcap'))>10)
+                cl('#t1S'); ck('2부 도구1',all(x in tx('t1O') for x in ('17건','9건','8건','1건')),tx('t1O')); t.locator('#t1G').click(position={'x':t.locator('#t1G').bounding_box()['width']*.4,'y':200}); ck('점 누르기','의심 점수' in tx('t1M'),tx('t1M'))
+                ck('2부 도구2 만점','전부 막기 10점 1.0% 10 0 990' in tx('t2T'),tx('t2T')[:120]); setv('t2F',-.1); ck('−89점','−89점' in tx('t2T'))
+                for m,e in ((10,'3.2'),(50,'2.6'),(1,'3.7')): setv('t3M',m); cl('#t3B'); ck(f'도구3 놓침 {m}',t.inner_text('#t3CV')==e,tx('t3O'))
+                for _ in range(3): cl('#lv4 [data-n="10"]')
+                ck('도구4 30일','3.0부터' in tx('t4O'),tx('t4O'))
+                for v,e in (('0','236건'),('0.05','38.6건'),('0.1','28.8건'),('0.2','19.6건')): cl(f'#t5S [data-v="{v}"]'); cl('#t5Go'); t.wait_for_function("!document.getElementById('t5Go').disabled",timeout=60000); ck('도구5 '+v,e in tx('t5O'),tx('t5O'))
+                for i,e in ((0,'932건'),(1,'65.3')): t.locator('#t6P .bt').nth(i).click(); t.wait_for_function("!document.getElementById('t6Go').disabled",timeout=60000); ck(f'도구6 안{i+1}',e in tx('t6O'),tx('t6O'))
+                setv('t6c',.3); cl('#t6Go'); t.wait_for_timeout(1500); ck('2부 과제 3개',t.locator('.mission.done').count()==3,tx('t6O'))
+                ck('배운 문지기 186/200',t.evaluate("(()=>{var n=0;for(var s=0;s<200;s++){var K=new GT.Keeper({fn:-10,fp:-1},{seed:s+1,eps:.1});for(var i=0;i<30;i++)K.live(GT.day(s*977+i+1));if(K.from()===3)n++;}return n;})()")==186)
+                for r in t.locator('.round').all(): r.locator('[data-v="b"]').first.click()
+                ck('점수판 2부',True,tx('board'))
+                for q in t.locator('.qitem').all(): q.locator(f'[data-v="{q.get_attribute("data-ans")}"]').click()
+                ck('2부 퀴즈 5',t.locator('.fb.ok').count()==5); ck(f'{w} 2부 조작 뒤 넘침',t.evaluate('document.documentElement.scrollWidth')<=w)
+                if S:
+                    for i in ('three','lv1','lv2','lv3','lv4','lv5','duel','check','field'): t.locator('#'+i).screenshot(path=f'{S}/g_{i}_{w}.png')
             ck(f'{f} {w} 콘솔 오류',not er,er[:3]); c.close()
     b.close()
 print('실패',bad)

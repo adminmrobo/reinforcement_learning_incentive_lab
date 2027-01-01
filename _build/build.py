@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SPR = json.load(open(os.path.join(HERE, 'sprites.json')))
 CSS = open(os.path.join(HERE, 'lab.css'), encoding='utf-8').read()
 JS = ''.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('lab.js','rl.js','town.js','diagrams.js'))
-EXTRA = {'01b.html': ('magok.js','magok_view.js')}   # 지도 시뮬레이션은 이 편에만 싣는다
+EXTRA = {'01b.html': ('magok.js','magok_view.js'), '02.html': ('gate.js','gate_view.js')}   # 편마다 쓰는 엔진은 그 편에만 싣는다
 extra_js = '\n'.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in EXTRA.get(os.path.basename(sys.argv[1]), ()))
 WHO = {
  'doc': ('박사', 'j', '심판'), 'asst': ('조수(하루)', 'u', 'USER팀'), 'robo': ('주판봇', 'u', 'USER팀 주장'),
@@ -13,7 +13,7 @@ WHO = {
  'fly': ('초파리 연구원', 'b', '초파리와 features팀 주장'), 'x1': ('X1', 'b', '초파리와 features팀'), 'x2': ('X2', 'b', '초파리와 features팀'), 'x3': ('X3', 'b', '초파리와 features팀'),
 }
 XOK = {'e01','e02','e03','e04','e09','e13','e15','e16','e24'}
-PICS = {j['key']: j for j in map(json.loads, open(os.path.join(HERE, 'gpt', 'jobs.jsonl'), encoding='utf-8'))}
+PICS = {j['key']: j for f in sorted(os.listdir(os.path.join(HERE, 'gpt'))) if re.match(r'jobs.*\.jsonl$', f) for j in map(json.loads, open(os.path.join(HERE, 'gpt', f), encoding='utf-8'))}
 SITE = 'https://adminmrobo.github.io/reinforcement_learning_incentive_lab/'
 
 def face(who, e):

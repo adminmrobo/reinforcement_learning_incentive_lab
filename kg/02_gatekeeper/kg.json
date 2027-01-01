@@ -1,0 +1,1239 @@
+{
+ "version": "1.0",
+ "page": "02_gatekeeper",
+ "nodes": [
+  {
+   "id": "lab:topic/anomaly-detection",
+   "type": "Topic",
+   "label": {
+    "ko": "이상 탐지",
+    "en": "Anomaly detection"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "평소 모습에서 많이 벗어난 것을 찾는 일."
+   }
+  },
+  {
+   "id": "lab:topic/reward",
+   "type": "Topic",
+   "label": {
+    "ko": "보상",
+    "en": "Reward"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#big",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티."
+   }
+  },
+  {
+   "id": "lab:topic/exploration",
+   "type": "Topic",
+   "label": {
+    "ko": "탐험과 활용",
+    "en": "Exploration–exploitation"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "배운 대로 고르는 일과 가끔 다른 행동을 해 보는 일의 균형."
+   }
+  },
+  {
+   "id": "lab:concept/anomaly-score",
+   "type": "Concept",
+   "label": {
+    "ko": "의심 점수",
+    "en": "Anomaly score"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "평소의 흩어짐을 1로 볼 때 얼마나 떨어져 있는지를 나타낸 숫자."
+   }
+  },
+  {
+   "id": "lab:concept/confusion-outcomes",
+   "type": "Concept",
+   "label": {
+    "ko": "네 가지 결과",
+    "en": "Confusion matrix"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "공격과 정상, 차단과 통과를 엇갈려 나눈 네 경우."
+   }
+  },
+  {
+   "id": "lab:concept/false-negative",
+   "type": "Concept",
+   "label": {
+    "ko": "놓침",
+    "en": "False negative"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "공격인데 통과시킨 것."
+   }
+  },
+  {
+   "id": "lab:concept/false-positive",
+   "type": "Concept",
+   "label": {
+    "ko": "헛차단",
+    "en": "False positive"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "정상인데 막은 것."
+   }
+  },
+  {
+   "id": "lab:concept/base-rate",
+   "type": "Concept",
+   "label": {
+    "ko": "드문 정도(기저율)",
+    "en": "Base rate"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#check",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "전체 가운데 공격이 차지하는 비율."
+   }
+  },
+  {
+   "id": "lab:concept/cost-threshold",
+   "type": "Method",
+   "label": {
+    "ko": "비용으로 정하는 경계선",
+    "en": "Cost-sensitive threshold"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "막을 때와 통과시킬 때의 예상 손해를 견주어 정한 경계선."
+   }
+  },
+  {
+   "id": "lab:concept/contextual-bandit",
+   "type": "Method",
+   "label": {
+    "ko": "점수 평균으로 고르기(밴딧)",
+    "en": "Contextual bandit"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "다음 자리가 없는 결정에서 행동마다 점수 평균을 적고 높은 쪽을 고르는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/one-sided-feedback",
+   "type": "Concept",
+   "label": {
+    "ko": "막으면 답을 모르는 문제",
+    "en": "One-sided feedback"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "한쪽 행동을 골랐을 때만 정답을 알게 되는 상황."
+   }
+  },
+  {
+   "id": "lab:concept/audit-rate",
+   "type": "Method",
+   "label": {
+    "ko": "확인실",
+    "en": "Audit exploration"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "막을 접속의 일부를 따로 살펴 정체를 확인하는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/drift",
+   "type": "Concept",
+   "label": {
+    "ko": "평소의 변화",
+    "en": "Distribution shift"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "정상 접속의 모습이 시간이 지나며 달라지는 일."
+   }
+  },
+  {
+   "id": "lab:concept/incentive-design",
+   "type": "Concept",
+   "label": {
+    "ko": "인센티브 설계",
+    "en": "Incentive design"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "바라는 행동이 이득이 되도록 점수표를 짜는 일."
+   }
+  },
+  {
+   "id": "lab:limitation/unusual-not-bad",
+   "type": "Limitation",
+   "label": {
+    "ko": "낯선 것이 모두 나쁜 것은 아니다",
+    "en": "Unusual is not malicious"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "의심 점수는 평소와 다른 정도만 알려 준다."
+   }
+  },
+  {
+   "id": "lab:limitation/accuracy-trap",
+   "type": "Limitation",
+   "label": {
+    "ko": "드문 일에서는 정확도가 속인다",
+    "en": "Accuracy misleads on rare events"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "아무도 막지 않아도 정확도가 99%다."
+   }
+  },
+  {
+   "id": "lab:limitation/learning-cost",
+   "type": "Limitation",
+   "label": {
+    "ko": "배우는 동안의 실수도 피해다",
+    "en": "Cost of learning online"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "첫날만 겪은 문지기는 하루 5.5건을 놓쳤다."
+   }
+  },
+  {
+   "id": "lab:limitation/synthetic-visits",
+   "type": "Limitation",
+   "label": {
+    "ko": "가상의 접속 자료",
+    "en": "Synthetic data"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#sum",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "숫자 두 개로 만든 가정의 자료다."
+   }
+  },
+  {
+   "id": "lab:analogy/cafe-regular",
+   "type": "Analogy",
+   "label": {
+    "ko": "단골손님 비유",
+    "en": "Regular customer analogy"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "늘 한 잔만 사던 손님이 백 잔을 시키면 이상하다고 느낀다."
+   }
+  },
+  {
+   "id": "lab:analogy/umbrella",
+   "type": "Analogy",
+   "label": {
+    "ko": "우산 비유",
+    "en": "Umbrella analogy"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "놓쳤을 때 손해가 크면 낮은 확률에도 대비한다."
+   }
+  },
+  {
+   "id": "lab:analogy/skipped-restaurant",
+   "type": "Analogy",
+   "label": {
+    "ko": "다시 가지 않는 식당 비유",
+    "en": "Skipped restaurant analogy"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "가지 않으면 좋아졌는지 알 수 없다."
+   }
+  },
+  {
+   "id": "lab:claim/false-alarm-limits",
+   "type": "Claim",
+   "label": {
+    "ko": "공격이 드물면 헛경보율이 탐지의 쓸모를 좌우한다",
+    "en": "False alarm rate is the limiting factor"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "axelsson2000base",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/cost-sets-threshold",
+   "type": "Claim",
+   "label": {
+    "ko": "틀리는 비용의 비율이 가장 좋은 경계선을 정한다",
+    "en": "Costs determine the optimal threshold"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "elkan2001foundations",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/apple-tasting",
+   "type": "Claim",
+   "label": {
+    "ko": "맛본 사과만 정체를 아는 학습 문제가 연구되었다",
+    "en": "Learning with apple tasting feedback"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "helmbold2000apple",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/rl-picks-threshold",
+   "type": "Claim",
+   "label": {
+    "ko": "강화학습으로 탐지 경계선을 고른 연구가 있다",
+    "en": "RL adjusts the detection threshold"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "gu2020towards",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:question/more-actions",
+   "type": "Question",
+   "label": {
+    "ko": "통과와 차단 말고 다른 행동이 있다면",
+    "en": "What if the gatekeeper had more actions"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#outro",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl2-t1",
+   "type": "Simulation",
+   "label": {
+    "ko": "하루 접속 1,000건 펼쳐 보기",
+    "en": "하루 접속 1,000건 펼쳐 보기"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl2-t2",
+   "type": "Simulation",
+   "label": {
+    "ko": "문지기 성적표",
+    "en": "문지기 성적표"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl2-t3",
+   "type": "Simulation",
+   "label": {
+    "ko": "경계선 저울",
+    "en": "경계선 저울"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl2-t4",
+   "type": "Simulation",
+   "label": {
+    "ko": "문지기 키우기",
+    "en": "문지기 키우기"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl2-t5",
+   "type": "Simulation",
+   "label": {
+    "ko": "평소가 바뀐 회사의 60일",
+    "en": "평소가 바뀐 회사의 60일"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl2-t6",
+   "type": "Simulation",
+   "label": {
+    "ko": "문지기 설계실",
+    "en": "문지기 설계실"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl2-q1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "1단계 확인 퀴즈",
+    "en": "1단계 확인 퀴즈"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl2-q2",
+   "type": "QuizItem",
+   "label": {
+    "ko": "2단계 확인 퀴즈",
+    "en": "2단계 확인 퀴즈"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl2-q3",
+   "type": "QuizItem",
+   "label": {
+    "ko": "3단계 확인 퀴즈",
+    "en": "3단계 확인 퀴즈"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl2-q4",
+   "type": "QuizItem",
+   "label": {
+    "ko": "4단계 확인 퀴즈",
+    "en": "4단계 확인 퀴즈"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl2-q5",
+   "type": "QuizItem",
+   "label": {
+    "ko": "5단계 확인 퀴즈",
+    "en": "5단계 확인 퀴즈"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/axelsson2000base",
+   "type": "Work",
+   "label": {
+    "ko": "Axelsson (2000) ACM Transactions on Information and System Security",
+    "en": "The base-rate fallacy and the difficulty of intrusion detection"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/elkan2001foundations",
+   "type": "Work",
+   "label": {
+    "ko": "Elkan (2001) IJCAI",
+    "en": "The Foundations of Cost-Sensitive Learning"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/helmbold2000apple",
+   "type": "Work",
+   "label": {
+    "ko": "Helmbold 외 (2000) Information and Computation",
+    "en": "Apple tasting"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/gu2020towards",
+   "type": "Work",
+   "label": {
+    "ko": "Gu 외 (2020) arXiv:2006.15826",
+    "en": "Towards Learning-automation IoT Attack Detection through Reinforcement Learning"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/yang2024survey",
+   "type": "Work",
+   "label": {
+    "ko": "Yang 외 (2024) arXiv:2410.07612",
+    "en": "A Survey for Deep Reinforcement Learning Based Network Intrusion Detection"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/chandola2009anomaly",
+   "type": "Work",
+   "label": {
+    "ko": "Chandola 외 (2009) ACM Computing Surveys",
+    "en": "Anomaly detection: A survey"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/sutton2018reinforcement",
+   "type": "Work",
+   "label": {
+    "ko": "Sutton 외 (2018) MIT Press",
+    "en": "Reinforcement Learning: An Introduction"
+   },
+   "page": "02_gatekeeper",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/anomaly-score",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl2-t1",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confusion-outcomes",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl2-t2",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cost-threshold",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl2-t3",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/contextual-bandit",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl2-t4",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/audit-rate",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl2-t5",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/incentive-design",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl2-t6",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl2-q1",
+   "p": "lab:assesses",
+   "o": "lab:concept/anomaly-score",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl2-q2",
+   "p": "lab:assesses",
+   "o": "lab:limitation/accuracy-trap",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl2-q3",
+   "p": "lab:assesses",
+   "o": "lab:concept/cost-threshold",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl2-q4",
+   "p": "lab:assesses",
+   "o": "lab:concept/contextual-bandit",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl2-q5",
+   "p": "lab:assesses",
+   "o": "lab:concept/one-sided-feedback",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/false-alarm-limits",
+   "p": "lab:assertedIn",
+   "o": "lab:work/axelsson2000base",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/cost-sets-threshold",
+   "p": "lab:assertedIn",
+   "o": "lab:work/elkan2001foundations",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/apple-tasting",
+   "p": "lab:assertedIn",
+   "o": "lab:work/helmbold2000apple",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/rl-picks-threshold",
+   "p": "lab:assertedIn",
+   "o": "lab:work/gu2020towards",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/anomaly-detection",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/anomaly-score",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/anomaly-score",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/unusual-not-bad",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/anomaly-score",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/confusion-outcomes",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/false-negative",
+   "p": "lab:broader",
+   "o": "lab:concept/confusion-outcomes",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/false-positive",
+   "p": "lab:broader",
+   "o": "lab:concept/confusion-outcomes",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/false-negative",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/false-positive",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/accuracy-trap",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/confusion-outcomes",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/confusion-outcomes",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/cost-threshold",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/base-rate",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/cost-threshold",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cost-threshold",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/contextual-bandit",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/contextual-bandit",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/contextual-bandit",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/learning-cost",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/contextual-bandit",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/one-sided-feedback",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/one-sided-feedback",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/audit-rate",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/drift",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/audit-rate",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/audit-rate",
+   "p": "lab:broader",
+   "o": "lab:topic/exploration",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/audit-rate",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/incentive-design",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/contextual-bandit",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/synthetic-visits",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/cafe-regular",
+   "p": "lab:analogyOf",
+   "o": "lab:topic/anomaly-detection",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/umbrella",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/cost-threshold",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/skipped-restaurant",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/one-sided-feedback",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/incentive-design",
+   "p": "lab:raises",
+   "o": "lab:question/more-actions",
+   "anchor": "#outro",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/false-alarm-limits",
+   "p": "lab:supports",
+   "o": "lab:concept/base-rate",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/cost-sets-threshold",
+   "p": "lab:supports",
+   "o": "lab:concept/cost-threshold",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/apple-tasting",
+   "p": "lab:supports",
+   "o": "lab:concept/one-sided-feedback",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/rl-picks-threshold",
+   "p": "lab:supports",
+   "o": "lab:concept/contextual-bandit",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/anomaly-detection",
+   "p": "lab:assertedIn",
+   "o": "lab:work/chandola2009anomaly",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/anomaly-detection",
+   "p": "lab:assertedIn",
+   "o": "lab:work/yang2024survey",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/contextual-bandit",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sutton2018reinforcement",
+   "anchor": "#lv4",
+   "confidence": "high"
+  }
+ ]
+}
