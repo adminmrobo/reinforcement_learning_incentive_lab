@@ -13,6 +13,7 @@ WHO = {
  'fly': ('초파리 연구원', 'b', '초파리와 features팀 주장'), 'x1': ('X1', 'b', '초파리와 features팀'), 'x2': ('X2', 'b', '초파리와 features팀'), 'x3': ('X3', 'b', '초파리와 features팀'),
 }
 XOK = {'e01','e02','e03','e04','e09','e13','e15','e16','e24'}
+PICS = {j['key']: j for j in map(json.loads, open(os.path.join(HERE, 'gpt', 'jobs.jsonl'), encoding='utf-8'))}
 SITE = 'https://adminmrobo.github.io/reinforcement_learning_incentive_lab/'
 
 def face(who, e):
@@ -30,7 +31,14 @@ def say(who, e, body, cls=''):
     return (f'<div class="say {cls}" data-team="{team}"><img class="who" data-s="{face(who,e)}" alt="{name}" width="62" height="62">'
             f'<div><div class="name {who}">{name}<small class="{team}">{role}</small></div>{body}</div></div>')
 
+def pic(k):
+    """GPT로 받은 장면 그림. assets/img/<키>.webp가 아직 없으면 아무것도 넣지 않는다."""
+    if not os.path.exists(os.path.join(HERE, '..', 'assets', 'img', k + '.webp')): return ''
+    j = PICS[k]
+    return f'<figure class="pic"><img src="assets/img/{k}.webp" width="1200" height="675" loading="lazy" decoding="async" alt="{html.escape(j["alt"])}"><figcaption>{j["cap"]}</figcaption></figure>'
+
 def expand(s):
+    s = re.sub(r'\n?<pic k="(\w+)"/>', lambda m: pic(m.group(1)), s)
     s = re.sub(r'<jt t="([^"]*)">(.*?)</jt>', r'<span class="jt" data-t="\1">\2</span>', s, flags=re.S)
     s = re.sub(r'<say who="(\w+)" e="(\w+)"( r)?>(.*?)</say>', lambda m: say(m.group(1), m.group(2), m.group(4), 'r' if m.group(3) else ''), s, flags=re.S)
     def rnd(m):

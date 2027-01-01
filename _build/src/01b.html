@@ -33,6 +33,7 @@
 
 <section class="level" id="real">
 <h2>실제 마곡나루역의 배달 로봇</h2>
+<pic k="bb_0_station"/>
 <div class="facts">
 <div><b>10대</b><span>마곡광장 앞 로봇 정거장에 배치된 배달 로봇</span></div>
 <div><b>약 40건</b><span>도입 뒤 하루 평균 이용 건수</span></div>
@@ -54,6 +55,7 @@
 <div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>진짜 지도를 로봇의 자리표로</h2></div>
 <span class="lvtag g">일상: 약도 그리기</span><span class="lvtag">방법: 격자 지도</span>
 <say who="doc" e="e07">기록표에 점수를 적으려면 "자리"가 몇 개인지부터 정해야 합니다. 구불구불한 진짜 동네를 어떻게 자리로 나눌까요?</say>
+<pic k="bb_1_map"/>
 <div class="dg" id="dgMap"><h4>움직이는 도해 · 지도에서 자리표까지</h4></div>
 <p>마곡지구의 길은 거의 바둑판 모양인데, 정북에서 약 6도 기울어 있습니다. 그만큼 돌려 세우고 20m마다 나누면, 로봇이 다닐 수 있는 자리는 <b>257곳</b>이 됩니다. 방향 4개를 곱하면 목적지마다 기록표 <b>1,028줄</b>이 필요합니다.</p>
 <div class="tool"><h3><span class="badge">시뮬레이션 1</span>마곡나루역 일대 지도</h3>
@@ -72,6 +74,7 @@
 <div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>로봇 한 대, 길을 배우다</h2></div>
 <span class="lvtag g">일상: 이사 온 첫 주</span><span class="lvtag">방법: Q-러닝</span>
 <say who="doc" e="e07">목적지에 도착하면 +10점, 시간이 1분 지날 때마다 −0.5점. 점수표는 이 두 줄뿐입니다. 로봇은 지도를 모른 채 시작해요.</say>
+<pic k="bb_2_learn"/>
 <div class="wm">
 <div class="whybox"><h4>왜 아무 데서나 출발시키나</h4>
 <ol><li><b>문제 상황</b> — 자리가 257곳이면, 한 곳에서만 출발해서는 가 보지 못하는 길이 많습니다.</li>
@@ -114,6 +117,7 @@
 <div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>점수표를 바꾸면 길이 바뀐다</h2></div>
 <span class="lvtag g">일상: 붐비는 출구 피하기</span><span class="lvtag">설계: 혼잡 페널티</span>
 <say who="doc" e="e07">점심시간, 역 출입구 앞은 사람으로 가득합니다. 로봇이 그 사이를 지나가면 로봇도 느려지고 사람도 불편하죠. "붐비는 곳은 피해 주세요"를 점수로 어떻게 말할까요?</say>
+<pic k="bb_3_crowd"/>
 <div class="wm">
 <div class="whybox"><h4>왜 혼잡 페널티를 따로 두나</h4>
 <ol><li><b>문제 상황</b> — 붐비는 보도에서는 로봇이 절반 속도로 간다고 가정했습니다.</li>
@@ -163,6 +167,7 @@
 <div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>로봇 10대의 하루</h2></div>
 <span class="lvtag g">일상: 점심 장사</span><span class="lvtag">방법: 운영 시뮬레이션</span>
 <say who="doc" e="e07">이제 배운 로봇들을 정거장에 세우고 가게 문을 엽시다. 오전 10시부터 밤 8시까지, 주문이 들어오면 쉬고 있는 로봇이 나갑니다.</say>
+<pic k="bb_4_fleet"/>
 <div class="dg" id="dgTrip"><h4>움직이는 도해 · 배달 한 건의 시간은 어디에 쓰일까</h4></div>
 <div class="talk">
 <say who="doc" e="e09">하루 40건이면 로봇 10대가 바쁠까요?</say>
@@ -204,6 +209,7 @@
 
 <section class="level" id="check">
 <h2>AI 판단 코너 — "우리 시뮬레이션이 실제보다 빠르다?"</h2>
+<pic k="bb_5_check"/>
 <div class="aicheck"><h4>이 보고서, 그대로 믿어도 될까?</h4>
 <p>AI에게 결과 정리를 맡겼더니 이렇게 썼다고 해 봅시다. <b>"시뮬레이션의 평균 배달 시간은 16.7분으로, 실제 25분보다 33% 빠릅니다. 우리 점수표를 도입하면 배달 시간이 33% 줄어듭니다."</b></p>
 <say who="robo" e="e16">33% 단축! 바로 제안서에 넣읍시다!</say>
@@ -247,6 +253,7 @@
 </section>
 <section class="level" id="outro" style="border-bottom:0">
 <h2>연구실을 나서며</h2>
+<pic k="bb_6_outro"/>
 <say who="robo" e="e20">10대를 더 사자고 할 뻔했네요… 점심시간만 보고 하루 전체를 말했어요.</say>
 <say who="fly" e="e16">그래도 혼잡 페널티 하나로 동네가 조용해진 건 볼만했지.</say>
 <say who="asst" e="e01">다음에 마곡나루역에 가면 로봇이 어느 길로 가는지 꼭 볼래요!</say>

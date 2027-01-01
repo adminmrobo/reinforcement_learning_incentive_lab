@@ -70,3 +70,8 @@ python3 test_pages.py <chrome 경로>  # 화면·숫자 점검
 캐릭터 그림은 [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions)에서 가져왔으며, 저작권자의 허락 없이 사용할 수 없습니다.
 
 지도 배치는 [OpenStreetMap](https://www.openstreetmap.org/copyright)을 보고 단순화했습니다. © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/).
+
+## 그림 요청과 반영 (GPT)
+- `_build/gpt/make_jobs.py`가 요청 목록(`jobs.jsonl`, 25장)을, `make_refs.py`가 참고 그림을 만듭니다.
+- 받은 `out` 폴더는 `python3 _build/gpt/import_out.py <out>` 뒤 `finalize.sh`로 반영합니다. 본문 그림 자리는 `src/*.html`의 `<pic k="키"/>`이며, 그림이 없으면 페이지에 아무것도 나오지 않습니다.
+- 받은 표지를 반영한 뒤에는 `cover.py`를 다시 돌리지 않습니다(코드로 그린 표지로 덮어씁니다).

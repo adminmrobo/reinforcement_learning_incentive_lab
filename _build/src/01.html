@@ -76,6 +76,7 @@
 <div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>지시하는 로봇과 점수로 배우는 로봇</h2></div>
 <span class="lvtag g">일상: 길 안내 쪽지와 동네 배달원</span><span class="lvtag">비교: 규칙과 강화학습</span>
 <say who="doc" e="e07">가게에서 고객 집까지 오른쪽으로 여섯 걸음입니다. 그대로 적어 주면 로봇은 첫날부터 완벽하게 배달하죠. 그런데 어느 날 가운데 길이 공사로 막힌다면 어떻게 될까요?</say>
+<pic k="b1_1_note"/>
 <div class="wm">
 <div class="whybox"><h4>왜 이 방법(점수로 가르치기)을 쓰나</h4>
 <ol><li><b>문제 상황</b> — 배달 길은 자주 바뀝니다. 공사, 물웅덩이, 새로 생긴 길을 모두 미리 적기는 어렵습니다.</li>
@@ -121,6 +122,7 @@
 <div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>한 걸음의 순환 — 자리, 행동, 점수, 다음 자리</h2></div>
 <span class="lvtag g">일상: 처음 가 본 마트</span><span class="lvtag">방법: 상태·행동·보상</span>
 <say who="doc" e="e07">앞 단계에서 로봇이 "겪으며 배운다"고 했죠. 그런데 컴퓨터에게 '겪는다'는 건 정확히 뭘까요? 오늘은 여러분이 로봇이 되어 봅시다. 걸을 때마다 무엇이 기록되는지 보세요.</say>
+<pic k="b1_2_step"/>
 <div class="wm">
 <div class="whybox"><h4>왜 이 틀(네 가지 기록)을 쓰나</h4>
 <ol><li><b>문제 상황</b> — "열심히 다녀 봐"만으로는 계산할 거리가 없습니다. 경험을 숫자로 바꿔야 합니다.</li>
@@ -176,6 +178,7 @@
 <div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>먹이는 거꾸로 전해진다 — Q-러닝</h2></div>
 <span class="lvtag g">일상: 맛집 골목의 입구</span><span class="lvtag">방법: Q-러닝 (Watkins 1989)</span>
 <say who="doc" e="e07">+1은 고객 집에서만 나옵니다. 그런데 배운 로봇은 가게 문을 나서자마자 맞는 방향으로 가요. 멀리 있는 먹이를 어떻게 출발점에서 알까요? 오늘의 핵심입니다. 천천히 보셔도 괜찮아요.</say>
+<pic k="b1_3_back"/>
 <div class="recap"><b>30초 복습</b> 1단계에서 점수를 주기로 했고, 2단계에서 한 걸음을 네 가지로 적었습니다. 이제 그 기록으로 "이 자리에서 이 행동이 얼마나 좋은가"를 계산합니다.</div>
 <div class="wm">
 <div class="whybox"><h4>왜 이 방법(Q-러닝)을 쓰나</h4>
@@ -236,6 +239,7 @@
 <div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>가끔은 딴 길로 — 탐험</h2></div>
 <span class="lvtag g">일상: 늘 가던 식당</span><span class="lvtag">설정: 탐험 비율</span>
 <say who="doc" e="e07">로봇이 돌아가는 10걸음 길을 완벽하게 익혔습니다. 그런데 어느 날 가운데에 6걸음짜리 새 길이 생겼어요. 아무도 로봇에게 알려 주지 않습니다. 이 로봇은 새 길을 알아챌까요?</say>
+<pic k="b1_4_explore"/>
 <div class="wm">
 <div class="whybox"><h4>왜 이 방법(탐험)을 쓰나</h4>
 <ol><li><b>문제 상황</b> — 기록표에는 가 본 길만 적혀 있습니다. 안 가 본 길이 더 좋을 수도 있습니다.</li>
@@ -280,6 +284,7 @@
 <div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>페널티의 크기 — 얼마를 깎아야 돌아갈까</h2></div>
 <span class="lvtag g">일상: 지각 벌금</span><span class="lvtag">설계: 마이너스 보상</span>
 <say who="doc" e="e07">지름길 가운데에는 물웅덩이가 있어요. 도착 점수만 주면 로봇은 음식이 젖든 말든 지나갑니다. 우리가 싫다고 말한 적이 없으니까요. 그럼 웅덩이를 밟을 때 몇 점을 깎아야 돌아갈까요?</say>
+<pic k="b1_5_puddle"/>
 <div class="wm">
 <div class="whybox"><h4>왜 이 방법(페널티)을 쓰나</h4>
 <ol><li><b>문제 상황</b> — "도착하면 +1"만으로는 음식을 젖지 않게 하라는 바람이 전해지지 않습니다.</li>
@@ -327,6 +332,7 @@
 <div class="lvhead"><div class="lvno">6<small>단계</small></div><h2>잘못 설계한 먹이 — 고객 집 앞에서 맴도는 로봇</h2></div>
 <span class="lvtag g">일상: 방문 횟수로 받는 수당</span><span class="lvtag">주의: 보상 해킹</span>
 <say who="doc" e="e07">첫 배달은 평균 129걸음이나 걸립니다. 답답하죠. 그래서 친절한 마음으로 "고객에게 한 걸음 가까워질 때마다 먹이를 조금 주자"고 정했다고 해 봅시다. 좋은 생각 같은데, 어떤 일이 생길까요?</say>
+<pic k="b1_6_circle"/>
 <div class="wm">
 <div class="whybox"><h4>왜 이런 먹이를 주고 싶어지나</h4>
 <ol><li><b>문제 상황</b> — 먹이가 맨 끝에만 있으면 처음 찾기까지 오래 걸립니다.</li>
@@ -372,6 +378,7 @@
 <!-- 대결 -->
 <section class="level" id="duel">
 <h2>마지막 대결 — 점수표 고치기</h2>
+<pic k="b1_7_design"/>
 <say who="doc" e="e08">마지막 라운드입니다. 조건은 셋이에요. ① 반드시 배달을 마칠 것 ② 웅덩이를 지나지 않을 것 ③ 되도록 빨리 배울 것. 두 팀이 점수표를 냅니다.</say>
 <div class="tb"><table>
 <tr><th>점수표</th><th>도착</th><th>웅덩이</th><th>가까워짐</th><th>멀어짐</th><th>한 걸음</th></tr>
@@ -421,6 +428,7 @@
 <section class="level" id="field">
 <h2>실제 연구에서는 — 오늘 본 장면이 진짜로 있었다</h2>
 <say who="doc" e="e08">오늘 동네는 작은 모형이지만, 같은 일이 실제 연구에서도 일어났습니다.</say>
+<pic k="b1_8_bike"/>
 <div class="papers">
 <div class="paper"><h4>제자리에서 원을 그린 자전거 (1998)</h4><p>란들뢰브와 알스트룀은 컴퓨터 속 자전거에게 목표까지 가는 법을 가르쳤습니다. 목표 쪽으로 가면 상을 주고 멀어질 때는 깎지 않았더니, 자전거는 출발점 근처에서 반지름 20~50미터의 원을 그렸습니다. 연구진은 멀어질 때도 깎는 방식으로 고쳤습니다.</p><p class="glabel">6단계의 맴도는 로봇과 같은 원리</p></div>
 <div class="paper"><h4>결승선에 가지 않은 보트 (2016)</h4><p>OpenAI는 보트 경주 게임을 배우는 AI를 소개했습니다. 이 게임은 완주가 아니라 코스에 놓인 표적을 맞힐 때 점수를 줍니다. AI는 경주를 마치는 대신 표적 점수를 모으는 쪽을 택했습니다.</p><p class="glabel">바란 것(완주)과 점수를 준 것(표적)의 차이</p></div>
@@ -473,6 +481,7 @@
 
 <section class="level" id="outro" style="border-bottom:0">
 <h2>연구실을 나서며</h2>
+<pic k="b1_9_outro"/>
 <say who="robo" e="e20">먹이를 많이 주자던 제 로봇이 집 앞에서 40걸음을 맴돌았어요… 점수판은 신기록이었는데 말이죠.</say>
 <say who="fly" e="e16">점수가 높다고 일이 된 건 아니라는 거지. 다음엔 네가 먼저 의심해 봐.</say>
 <say who="asst" e="e01">긴 식도 "절반만 옮긴다"로 읽으니까 괜찮았어요!</say>
