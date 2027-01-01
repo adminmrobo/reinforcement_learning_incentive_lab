@@ -149,6 +149,26 @@
    "note": "GPT 이미지 생성(_build/gpt/jobs.jsonl)"
   },
   {
+   "id": "cover_01c",
+   "role": "cover",
+   "path": "assets/img/cover_01c.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "characters_extra": [],
+   "status": "active",
+   "bytes": 196944,
+   "received": "2027-01-01",
+   "note": "GPT 이미지 생성(_build/gpt/jobs_01c.jsonl)"
+  },
+  {
    "id": "cover_02",
    "role": "cover",
    "path": "assets/img/cover_02.webp",

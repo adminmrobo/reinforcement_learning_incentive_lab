@@ -10,7 +10,7 @@ add('bc_3_trap',P,'1부 3차원 연결편 3단계','lv3','','','Close view of th
 add('bc_4_small',P,'1부 3차원 연결편 4단계','lv4','','','The transparent cube, a tiny honey drop near the front left corner and the large honey far away.','The world is a large transparent cube drawn with thin dotted lines in a white room. A flat vertical spider-web wall cuts the cube in the middle and has exactly one round hole near the top. A glowing golden drop of honey floats in the far top right corner. Very close to the near bottom left corner floats a second, tiny honey drop. The Fruit Fly sits comfortably on a tiny cushion next to the tiny drop and eats, its back turned to the far big honey. Haru holds a telescope and looks toward the big honey. Jupanbot is not in this picture.',[['jupanbot','haru','fruitfly']],bg='bright white room.',robot=False,gate=False)
 TX={
 "cover_01c": [
-"표지: 거미줄 벽이 가운데를 나눈 투명한 상자 안을 초파리가 날고, 하루와 박사가 양옆에서 지켜본다",
+"표지: 거미줄 벽이 가운데를 나눈 투명한 상자 안에서 초파리가 돋보기를 들고 날고, 왼쪽에 하루와 주판봇, 오른쪽에 금화 점수표를 든 박사가 서 있다",
 ""
 ],
 "bc_1_box": [
@@ -18,15 +18,15 @@ TX={
 "구멍은 하나, 가장 짧은 길은 18걸음입니다."
 ],
 "bc_2_hurry": [
-"밖에서 호루라기를 불며 초시계를 든 주판봇, 상자 안에서 꿀을 두고 바로 앞 거미줄로 뛰어드는 초파리, 고개를 젓는 X1",
+"밖에서 호루라기를 불며 초시계를 든 주판봇, 상자 안에서 꿀을 두고 바로 앞 거미줄로 뛰어드는 초파리, 두 팔을 엇갈려 말리는 X1",
 "재촉이 심해지자 가장 빨리 끝나는 곳으로 갔습니다."
 ],
 "bc_3_trap": [
-"거미줄 너머 바로 앞의 꿀로 손을 뻗은 채 맴도는 초파리. 밖에서 모아는 엄지를 들어 응원하고 X2는 반대쪽에 있는 구멍을 가리킨다",
-"네 걸음 앞이지만, 실제로는 열여섯 걸음이 남았습니다."
+"거미줄 너머 바로 앞의 꿀로 손을 뻗은 채 맴도는 초파리. 밖에서 모아는 엄지를 들어 응원하고 X2는 저 위쪽 구멍을 가리킨다",
+"꿀은 거미줄 너머에 있습니다. 직선으로는 네 걸음, 구멍으로 돌아가면 열여섯 걸음입니다."
 ],
 "bc_4_small": [
-"출발점 옆 작은 꿀 곁에 방석을 깔고 앉아 먹는 초파리와 멀리 있는 큰 꿀을 망원경으로 보는 하루",
+"출발점 옆 작은 꿀 곁에 방석을 깔고 앉아 꿀단지를 든 초파리, 상자 밖에서 먼 큰 꿀을 망원경으로 보는 하루",
 "먼저 맛본 작은 꿀이 눈을 가렸습니다."
 ]
 }

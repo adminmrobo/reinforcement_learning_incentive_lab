@@ -1,0 +1,6 @@
+﻿time,key,status,seconds,tries,model,quality,size,refs,message
+2027-01-01T21:42:30+09:00,cover_01c,ok,45,1,ChatGPT ImageGen,,1536x1024,refs/cast_doctor_haru.png;refs/cast_jupanbot_fruitfly.png;refs/style_pixel.png,actual size: 1536x1024
+2027-01-01T21:44:27+09:00,bc_1_box,ok,88,2,ChatGPT ImageGen,,1536x1024,refs/cast_jupanbot_haru_fruitfly.png;refs/style_pixel.png,actual size: 1536x1024; flight aligned to the blue trail
+2027-01-01T21:46:13+09:00,bc_2_hurry,ok,78,2,ChatGPT ImageGen,,1536x1024,refs/cast_jupanbot_fruitfly.png;refs/cast_x1_x2_x3.png;refs/style_pixel.png,actual size: 1536x1024; fly repositioned to opposite side of honey
+2027-01-01T21:48:02+09:00,bc_3_trap,ok,83,2,ChatGPT ImageGen,,1536x1024,refs/cast_moa_fruitfly.png;refs/cast_x1_x2_x3.png;refs/style_pixel.png,"actual size: 1536x1024; honey repositioned nearer the fly, distant opening retained"
+2027-01-01T21:48:44+09:00,bc_4_small,ok,42,1,ChatGPT ImageGen,,1536x1024,refs/cast_jupanbot_haru_fruitfly.png;refs/style_pixel.png,actual size: 1536x1024
