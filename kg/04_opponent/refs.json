@@ -1,0 +1,253 @@
+[
+ {
+  "id": "pita2008deployed",
+  "type": "paper-conference",
+  "title": "Deployed ARMOR Protection: The Application of a Game Theoretic Model for Security at the Los Angeles International Airport",
+  "author": [
+   {
+    "family": "Pita",
+    "given": "James"
+   },
+   {
+    "family": "Jain",
+    "given": "Manish"
+   },
+   {
+    "family": "Marecki",
+    "given": "Janusz"
+   },
+   {
+    "family": "Ordóñez",
+    "given": "Fernando"
+   },
+   {
+    "family": "Portway",
+    "given": "Christopher"
+   },
+   {
+    "family": "Tambe",
+    "given": "Milind"
+   },
+   {
+    "family": "Western",
+    "given": "Craig"
+   },
+   {
+    "family": "Paruchuri",
+    "given": "Praveen"
+   },
+   {
+    "family": "Kraus",
+    "given": "Sarit"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "container-title": "AAMAS 2008",
+  "lab": {
+   "work": "lab:work/pita2008deployed",
+   "role": "primary",
+   "supports": [
+    "lab:claim/armor-lax"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "sinha2018stackelberg",
+  "type": "paper-conference",
+  "title": "Stackelberg Security Games: Looking Beyond a Decade of Success",
+  "author": [
+   {
+    "family": "Sinha",
+    "given": "Arunesh"
+   },
+   {
+    "family": "Fang",
+    "given": "Fei"
+   },
+   {
+    "family": "An",
+    "given": "Bo"
+   },
+   {
+    "family": "Kiekintveld",
+    "given": "Christopher"
+   },
+   {
+    "family": "Tambe",
+    "given": "Milind"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "IJCAI-18",
+  "lab": {
+   "work": "lab:work/sinha2018stackelberg",
+   "role": "primary",
+   "supports": [
+    "lab:claim/ssg-spread"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "robinson1951iterative",
+  "type": "article-journal",
+  "title": "An Iterative Method of Solving a Game",
+  "author": [
+   {
+    "family": "Robinson",
+    "given": "Julia"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1951
+    ]
+   ]
+  },
+  "container-title": "Annals of Mathematics",
+  "lab": {
+   "work": "lab:work/robinson1951iterative",
+   "role": "primary",
+   "supports": [
+    "lab:claim/fp-converges"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "sengupta2020multi",
+  "type": "article",
+  "title": "Multi-agent Reinforcement Learning in Bayesian Stackelberg Markov Games for Adaptive Moving Target Defense",
+  "author": [
+   {
+    "family": "Sengupta",
+    "given": "Sailik"
+   },
+   {
+    "family": "Kambhampati",
+    "given": "Subbarao"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "arXiv:2007.10457",
+  "lab": {
+   "work": "lab:work/sengupta2020multi",
+   "role": "background",
+   "supports": [
+    "lab:claim/bssq"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "korzhyk2011stackelberg",
+  "type": "article",
+  "title": "Stackelberg vs. Nash in Security Games: An Extended Investigation of Interchangeability, Equivalence, and Uniqueness",
+  "author": [
+   {
+    "family": "Korzhyk",
+    "given": "Dmytro"
+   },
+   {
+    "family": "Yin",
+    "given": "Zhengyu"
+   },
+   {
+    "family": "Kiekintveld",
+    "given": "Christopher"
+   },
+   {
+    "family": "Conitzer",
+    "given": "Vincent"
+   },
+   {
+    "family": "Tambe",
+    "given": "Milind"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "arXiv:1401.3888",
+  "lab": {
+   "work": "lab:work/korzhyk2011stackelberg",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저자가 알려진 서지 정보로 작성 (쪽수·DOI 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

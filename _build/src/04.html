@@ -1,0 +1,479 @@
+<!--META {"title": "인센티브 강화학습 연구실 4부 · 상대가 배우기 시작하면", "ctitle": "상대가 배우기 시작하면 — 읽히지 않게 지키는 법", "file": "04_opponent.html", "og": "og_04.jpg", "cite": "4부 상대가 배우기 시작하면", "desc": "늘 가장 중요한 곳만 지키면 상대는 며칠 만에 빈 곳을 찾아냅니다. 섞어 지키기, 쫓고 쫓기는 학습, 미리 알리는 전략, 다섯 곳에 힘 나누기까지 직접 상대가 되어 보고 담당도 되어 보는 비전공자용 게임이론·강화학습 해설.", "nav": "<a href=\"#three\">3줄 요약</a><a href=\"#big\">큰 그림</a><a href=\"#lv1\">1 읽히는 습관</a><a href=\"#lv2\">2 섞어 지키기</a><a href=\"#lv3\">3 둘 다 배우면</a><a href=\"#lv4\">4 먼저 알리기</a><a href=\"#lv5\">5 다섯 곳</a><a href=\"#duel\">설계 대결</a><a href=\"#check\">AI 판단</a><a href=\"#field\">실제 연구</a><a href=\"#sum\">정리</a><a href=\"#kg\">지식 색인</a>", "cover": "cover_04", "coverCap": "4부 · 상대가 배우기 시작하면", "coverAlt": "표지: 넓은 말판을 사이에 두고 마주 앉아 수를 읽는 문지기 로봇과 고양이 귀 모자를 쓴 그림자 상대 X3, 그 뒤의 X1과 X2"} -->
+<style>
+.ctrl input[type=range]{width:170px}
+.mission{border:1px solid var(--rule2);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}.mission.done{border-color:var(--ok);background:var(--okbg)}
+.paper{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:var(--panel)}.paper h4{color:var(--user)}.paper p{margin:.35em 0;font-size:15px}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.papers{grid-template-columns:1fr}}
+.reflist li{margin:6px 0;font-size:14.5px;overflow-wrap:anywhere}
+.hist{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0}.hist span{border-radius:6px;text-align:center;font-size:13px;font-weight:700;padding:5px 0;background:#f3f5f9;color:var(--muted);line-height:1.45;min-height:46px}.hist .ok{background:#ffe3d6;color:#a63a10}.hist .no{background:#e6eefc;color:#1d4fc4}@media (max-width:520px){.hist{grid-template-columns:repeat(10,1fr)}}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.doors button{border:2px solid var(--rule2);border-radius:14px;background:#fff;padding:14px;font:inherit;cursor:pointer;text-align:center}.doors button:hover{border-color:var(--user)}.doors button:disabled{opacity:.45;cursor:default}.doors b{display:block;font-size:20px}.doors small{color:var(--muted);font-size:14px}
+.cov{display:grid;grid-template-columns:110px 1fr 54px 92px;gap:8px 12px;align-items:center;margin:10px 0;font-size:15px}.cov input{width:100%}.cov b{font-variant-numeric:tabular-nums}.cov .top{color:#c2410c}@media (max-width:520px){.cov{grid-template-columns:80px 1fr 44px 62px;font-size:13.5px;gap:8px}}
+</style>
+<cover/>
+<header class="hero" id="hero"><div class="wrap">
+<div class="kicker">인센티브 강화학습 연구실 · 4부</div>
+<h1>상대가 배우기 시작하면 — 읽히지 않게 지키는 법</h1>
+<p class="q">가장 중요한 곳을 늘 지켰습니다. 그런데 왜 날마다 빼앗길까?</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · 읽는 시간 약 35분 · 실험 도구 6개 · 움직이는 도해 5개</p>
+<div class="sernav"><a href="index.html">차례</a><a href="01_delivery_robot.html">1부 배달 로봇</a><a href="01b_magok_station.html">1부 실전편</a><a href="02_gatekeeper.html">2부 문지기</a><a href="03_response.html">3부 행동</a><a class="now" href="04_opponent.html">4부 상대</a></div>
+<say who="doc" e="e08">3부의 침입은 주사위처럼 움직였습니다. 우리가 무엇을 하든 확률은 그대로였죠. 오늘의 상대는 다릅니다. <b>우리를 보고 배웁니다.</b> 상대 역은 X3가 맡았어요.</say>
+<say who="robo" e="e16">걱정 없습니다! 제일 중요한 곳만 철통같이 지키면 됩니다!</say>
+<say who="x3" e="e16">고마워. 그럼 난 나머지로 갈게.</say>
+</div></header>
+
+<main class="wrap">
+<section class="level" id="three">
+<h2>처음 오신 분께 — 이 페이지를 3줄로</h2>
+<div class="three">
+<div><b>무엇을</b><p>우리를 보고 길을 바꾸는 상대 앞에서, 한정된 힘을 <b>어디에 얼마씩</b> 쓸지 정합니다.</p></div>
+<div><b>왜 중요한가</b><p>아무리 좋은 방법도 <b>읽히면</b> 약해집니다. 좋은 방어에는 계산된 우연이 들어갑니다.</p></div>
+<div><b>업무에서는</b><p>세무 조사, 음주 단속, 품질 표본 검사, 재고 불시 점검이 모두 같은 문제입니다.</p></div>
+</div>
+<p class="calm">게임이론을 몰라도 됩니다. 문 두 개와 더하기, 빼기로 시작합니다. 침입하는 방법은 다루지 않습니다.</p>
+<div class="poster" aria-label="한 장으로 보는 4부">
+<div><span class="n">1</span><b class="t">습관은 읽힌다</b><p>두 문을 번갈아 지키자 상대는 하루 2.0까지 빼앗을 수 있게 됩니다.</p><svg viewBox="0 0 240 70"><g font-size="15" font-weight="700" text-anchor="middle"><g fill="#eaf1ff" stroke="#2563eb"><rect x="8" y="20" width="32" height="32" rx="6"/><rect x="84" y="20" width="32" height="32" rx="6"/><rect x="160" y="20" width="32" height="32" rx="6"/></g><g fill="#fff8e8" stroke="#b45309"><rect x="46" y="20" width="32" height="32" rx="6"/><rect x="122" y="20" width="32" height="32" rx="6"/></g><rect x="198" y="20" width="32" height="32" rx="6" fill="#fff" stroke="#c2410c" stroke-dasharray="4 3"/><g fill="#1d2230"><text x="24" y="42">A</text><text x="62" y="42">B</text><text x="100" y="42">A</text><text x="138" y="42">B</text><text x="176" y="42">A</text></g><text x="214" y="42" fill="#c2410c">B!</text></g></svg></div>
+<div><span class="n">2</span><b class="t">섞으면 읽히지 않는다</b><p>가치 3과 1인 두 문은 75%와 25%로 섞을 때 손해가 0.75로 가장 작습니다.</p><svg viewBox="0 0 240 70"><path d="M14 10 L170 52 L228 42" fill="none" stroke="#1d2230" stroke-width="4"/><circle cx="170" cy="52" r="7" fill="#c2410c"/><text x="160" y="34" text-anchor="end" font-size="14" font-weight="700" fill="#c2410c">75%</text></svg></div>
+<div><span class="n">3</span><b class="t">쫓고 쫓긴다</b><p>둘 다 배우면 날마다 출렁이지만, 오랜 비율은 75%와 25%로 모입니다.</p><svg viewBox="0 0 240 70"><path d="M190 35 C190 8 60 8 60 35 C60 58 165 58 165 37 C165 20 92 20 92 36 C92 49 142 48 142 37 C142 30 116 30 118 37" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="330"><animate attributeName="stroke-dashoffset" from="430" to="0" dur="4s" repeatCount="indefinite"/></path><circle cx="122" cy="38" r="5" fill="#f08a24"/></svg></div>
+<div><span class="n">4</span><b class="t">비율은 알려도 된다</b><p>상대가 바라는 것이 우리와 다르면, 먼저 알리는 쪽이 0.75에서 0.34로 줄입니다.</p><svg viewBox="0 0 240 70"><path d="M10 12 L84 26" stroke="#c2410c" stroke-width="4"/><path d="M84 26 V54" stroke="#8b93a5" stroke-width="2" stroke-dasharray="4 4"/><path d="M84 54 L230 40" stroke="#15803d" stroke-width="4"/><circle cx="90" cy="53" r="7" fill="#15803d"/></svg></div>
+<div><span class="n">5</span><b class="t">힘은 수위를 맞춰 나눈다</b><p>다섯 곳에 두 번의 힘. 80%, 60%, 60%로 나누면 어디로 와도 손해는 2.0입니다.</p><svg viewBox="0 0 240 70"><g stroke="#5d6577"><rect x="14" y="6" width="34" height="58" fill="#7ea2ee"/><rect x="58" y="34" width="34" height="30" fill="#7ea2ee"/><rect x="102" y="34" width="34" height="30" fill="#7ea2ee"/><rect x="146" y="52" width="34" height="12" fill="#ffd9b0"/><rect x="190" y="52" width="34" height="12" fill="#ffd9b0"/></g><g fill="#ffd9b0"><rect x="15" y="52" width="32" height="11"/><rect x="59" y="52" width="32" height="11"/><rect x="103" y="52" width="32" height="11"/></g><path d="M6 52 H234" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="6 4"/></svg></div>
+<div><span class="n">6</span><b class="t">어제 당한 곳만 지키면</b><p>순진한 상대에게는 1.03, 습관을 읽는 상대에게는 4.51을 잃습니다.</p><svg viewBox="0 0 240 70"><rect x="8" y="12" width="52" height="18" rx="9" fill="#15803d"/><text x="68" y="26" font-size="13" font-weight="700" fill="#15803d">순진한 상대 1.03</text><rect x="8" y="40" width="224" height="18" rx="9" fill="#c2410c"/><text x="18" y="54" font-size="13" font-weight="700" fill="#fff">습관을 읽는 상대 4.51</text></svg></div>
+</div>
+<details class="abbr"><summary>이 페이지에 나오는 말 풀이 (눌러서 펼치기)</summary>
+<div class="tb"><table>
+<tr><th>말</th><th>영어</th><th>뜻</th></tr>
+<tr><td>게임이론</td><td>Game Theory</td><td>상대의 선택이 내 결과를 바꾸는 상황에서 결정을 다루는 이론</td></tr>
+<tr><td>섞는 전략</td><td>Mixed strategy</td><td>한 가지로 정하지 않고 정한 비율에 따라 우연히 고르는 방법</td></tr>
+<tr><td>최선의 답</td><td>Best response</td><td>상대가 하는 일을 안다고 할 때 나에게 가장 이로운 선택</td></tr>
+<tr><td>내시 균형</td><td>Nash equilibrium</td><td>서로가 서로에게 최선의 답이어서, 혼자 바꿔서는 나아지지 않는 상태</td></tr>
+<tr><td>제로섬</td><td>Zero-sum</td><td>한쪽이 얻은 만큼 다른 쪽이 잃는 관계</td></tr>
+<tr><td>슈타켈베르크 게임</td><td>Stackelberg game</td><td>한쪽이 먼저 방침을 밝히고, 다른 쪽이 그것을 보고 고르는 게임</td></tr>
+</table></div></details>
+</section>
+
+<section class="level" id="big">
+<h2>큰 그림 — 주사위에서 사람으로</h2>
+<say who="doc" e="e07">지금까지 환경은 우리에게 관심이 없었습니다. 웅덩이는 로봇을 피하지 않고, 3부의 침입은 정해진 확률로 왔죠. 오늘은 환경 속에 <b>또 한 명의 학습자</b>가 들어옵니다.</say>
+<div class="tb"><table>
+<tr><th></th><th>3부의 침입</th><th>4부의 상대</th></tr>
+<tr><td>움직이는 까닭</td><td>정해진 확률</td><td>자기 점수를 높이려고</td></tr>
+<tr><td>우리가 방법을 바꾸면</td><td>그대로</td><td>상대도 바꿈</td></tr>
+<tr><td>한 번 찾은 정답</td><td>계속 정답</td><td>읽히는 순간 오답</td></tr>
+<tr><td>그래서 찾을 것</td><td>가장 좋은 행동</td><td><b>읽혀도 괜찮은 방법</b></td></tr>
+</table></div>
+<div class="map"><span>1부 배달 로봇</span><i>→</i><span>2부 이상한 접속을 알아보는 문지기</span><i>→</i><span>3부 문지기에게 행동을 맡기다</span><i>→</i><span class="now">4부 상대가 배우기 시작하면</span><i>→</i><span>5부 현장에 두려면</span></div>
+<teams/>
+</section>
+
+<!-- 1 -->
+<section class="level" id="lv1">
+<div class="lvhead"><div class="lvno">1<small>단계</small></div><h2>습관은 읽힌다 — 내가 상대라면</h2></div>
+<span class="lvtag g">일상: 가위바위보에서 늘 내는 것</span><span class="lvtag">방법: 배우는 상대</span>
+<say who="doc" e="e07">문이 둘 있습니다. 문 A 안에는 3만큼, 문 B 안에는 1만큼의 값이 있어요. 담당은 하루에 한 문만 지킬 수 있습니다. 상대가 지키는 문으로 오면 0, 빈 문으로 오면 그 값을 빼앗깁니다. 어느 문을 지키시겠어요?</say>
+<pic k="b4_1_habit"/>
+<div class="wm">
+<div class="whybox"><h4>왜 '가장 중요한 곳만'으로는 모자라나</h4>
+<ol><li><b>문제 상황</b> — 힘은 하나인데 지킬 곳은 둘입니다.</li>
+<li><b>앞 방법의 한계</b> — 3부의 '중요한 것부터'는 상대가 우리를 보지 않을 때 통했습니다. 보는 상대에게는 <b>비는 곳이 어디인지 알려 주는 셈</b>입니다.</li>
+<li><b>해법을 찾으려면</b> — 먼저 상대의 자리에 앉아 봅니다. 무엇이 보이면 이기기 쉬울까요?</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 가위바위보에서 늘 주먹만 내는 친구를 이기는 데는 오래 걸리지 않아요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">그럼 번갈아 지키면요? 공평하잖아요.</say>
+<p class="school"><b>학교 수학으로 보면</b> 평균이에요. 상대가 순서를 알아챘다고 해 봅시다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>A를 지키는 날</td><td>상대는 B로 간다 → 1을 잃음</td></tr>
+<tr><td>B를 지키는 날</td><td>상대는 A로 간다 → 3을 잃음</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 순서가 읽혔을 때 하루 평균<br>늘 A만: <b>1</b><br>번갈아: (1 + 3) ÷ 2 = <b>2</b><br>A, A, A, B 되풀이: (1 + 1 + 1 + 3) ÷ 4 = <b>1.5</b></p>
+<say who="asst" e="e15">공평하게 번갈아 지키는 게 제일 나빠요! 읽히면 소용없네요.</say>
+</div></div>
+<div class="dg" id="dgDoors"><h4>움직이는 도해 · 늘 A만 지키는 담당과 배우는 상대</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>늘 같은 시간에 같은 길로만 도는 순찰은, 그 시간만 피하면 되는 시간표가 됩니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>분기 말에만 하는 재고 조사, 월요일마다 하는 위생 점검. 규칙적이라 관리하기 쉽지만 <b>대비하기도 쉽습니다.</b></p></div></div>
+<div class="talk">
+<say who="doc" e="e09">이번에는 여러분이 상대입니다. 담당의 습관을 읽어 보세요.</say>
+<say who="x3" e="e16">내 자리 빌려줄게. 지난 기록을 잘 봐.</say>
+<say who="sia" e="e07">담당 2와 담당 3은 뭔가 규칙이 있어 보여요. 담당 4는 잘 모르겠어요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 1</span>상대가 되어 보기</h3>
+<p class="how">담당을 고르고 20일 동안 문을 고르세요. 윗줄은 담당이 지킨 문, 아랫줄은 내가 간 문입니다.</p>
+<div class="ctrl"><div class="group" id="t1S"><span class="glabel">맞설 담당</span><button class="bt" data-v="0" aria-pressed="true">담당 1</button><button class="bt" data-v="1" aria-pressed="false">담당 2</button><button class="bt" data-v="2" aria-pressed="false">담당 3</button><button class="bt" data-v="3" aria-pressed="false">담당 4</button></div><button class="bt" id="t1R">처음부터</button></div>
+<div class="doors"><button id="t1A"><b>문 A</b><small>빈 날이면 +3</small></button><button id="t1Bb"><b>문 B</b><small>빈 날이면 +1</small></button></div>
+<div class="readout" id="t1O"></div>
+<div class="hist" id="t1H"></div>
+<p class="msg" id="t1M">첫날입니다. 어느 문으로 가시겠어요?</p>
+<p class="lim">이 단계의 한계: 날마다 담당이 어느 문을 지켰는지 나중에 알 수 있다고 보았습니다. 상대가 보는 것이 적을수록 습관을 읽는 데 오래 걸립니다.</p>
+</div>
+<div class="tb"><table>
+<tr><th>담당의 방법</th><th>어느 문이 이로운지만 배우는 상대</th><th>어제 지킨 문까지 보는 상대</th></tr>
+<tr><td>늘 A</td><td>0.95</td><td>0.95</td></tr>
+<tr><td>번갈아</td><td>1.39</td><td><b style="color:#c2410c">1.90</b></td></tr>
+<tr><td>A, A, A, B 되풀이</td><td>0.74</td><td>0.79</td></tr>
+<tr><td>A를 75%로 섞기</td><td>0.75</td><td><b>0.75</b></td></tr>
+</table></div>
+<p class="sub">배우는 상대 200명의 201~400일 하루 평균. 상대는 열에 한 번은 아무 문이나 가 봅니다.</p>
+<round no="1" title="가장 값진 문을 늘 지키면 가장 안전할까?" win="b" id="r1">
+<cu who="robo" e="e16">제일 중요한 걸 지키는 게 기본입니다!</cu>
+<cb who="x3" e="e16">어디를 안 지키는지 알려 줘서 고마워.</cb>
+<verdict e="e10">X3의 말이 맞습니다. 늘 A만 지키면 A는 한 번도 뚫리지 않지만, 배우는 상대는 금세 B로 몰려 하루 <b>0.95</b>를 가져갔어요. 번갈아 지키는 담당은 어제를 보는 상대에게 <b>1.90</b>을 잃었습니다. 75%로 섞은 담당은 어느 상대에게나 <b>0.75</b>였습니다. 이 75%가 어디서 나온 숫자인지 다음 단계에서 봅니다. 참고로 A, A, A, B를 되풀이하는 담당은 여기서 0.79로 잘 버텼습니다. 상대가 어제 하루만 보았기 때문이에요. 나흘을 기억하는 상대라면 1.5까지 잃을 수 있습니다.</verdict>
+</round>
+<div class="quiz"><quiz q="매장이 매달 첫째 월요일에만 재고를 점검합니다. 오늘 배운 것에 비추어 가장 먼저 고칠 점은?" ans="b" ok="횟수를 늘리지 않아도, 언제인지 읽히지 않게 하는 것만으로 나아집니다." no="점검하는 날을 미리 아는 사람이 무엇을 할 수 있는지 생각해 보세요."><o v="a">점검 시간을 더 길게 한다</o><o v="b">같은 횟수로 하되 날짜를 우연히 정한다</o><o v="c">둘째 월요일로 옮긴다</o></quiz></div>
+</section>
+
+<!-- 2 -->
+<section class="level" id="lv2">
+<div class="lvhead"><div class="lvno">2<small>단계</small></div><h2>얼마나 섞을까 — 상대를 망설이게 하는 비율</h2></div>
+<span class="lvtag g">일상: 승부차기의 왼쪽과 오른쪽</span><span class="lvtag">방법: 섞는 전략</span>
+<say who="doc" e="e07">섞기로 했습니다. 그럼 반반이면 될까요? 문 A의 값이 세 배인데도요?</say>
+<pic k="b4_2_mix"/>
+<div class="wm">
+<div class="whybox"><h4>왜 비율을 계산하나</h4>
+<ol><li><b>문제 상황</b> — 아무렇게나 섞으면 상대는 여전히 더 이로운 쪽을 고릅니다.</li>
+<li><b>앞 방법의 한계</b> — 반반으로 지키면 A로 간 상대는 하루 평균 1.5를 얻습니다. 늘 A만 지킬 때보다도 나쁩니다.</li>
+<li><b>해법</b> — 상대가 <b>어느 문으로 가도 똑같은</b> 비율을 찾습니다. 그러면 상대가 아무리 똑똑해도 더 얻을 수 없습니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 케이크를 자르는 사람이 고르는 사람 생각을 먼저 하는 것과 같아요. 어느 쪽을 골라도 같게 잘라 두면 손해 볼 일이 없어요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">75%는 어디서 나왔어요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 일차방정식 하나예요. A를 지킬 가능성을 p라고 합시다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>상대가 A로 가면</td><td>비어 있을 가능성 (1 − p) × 3</td></tr>
+<tr><td>상대가 B로 가면</td><td>비어 있을 가능성 p × 1</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 둘이 같아지는 곳<br>3 × (1 − p) = p<br>3 = 4 × p → p = <b>0.75</b><br>이때 손해는 어느 쪽이나 <b>0.75</b></p>
+<say who="asst" e="e10">값진 문을 더 많이 지키되, 덜 값진 문도 네 번에 한 번은 지키는 거네요!</say>
+</div></div>
+<div class="dg" id="dgSeesaw"><h4>움직이는 도해 · 두 선이 만나는 곳</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>승부차기에서 잘 차는 쪽으로만 차면 골키퍼가 미리 뜁니다. 자신 있는 쪽을 더 자주, 그러나 가끔은 반대쪽으로 찹니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>표본 검사도 값비싼 제품을 더 자주, 싼 제품도 <b>0이 아닌 비율로</b> 봅니다. 한 번도 안 보는 품목이 있으면 문제는 그쪽으로 모입니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">비율을 움직이며 상대가 어느 문을 고르는지 보세요. 언제 마음을 바꿀까요?</say>
+<say who="x3" e="e13">복잡하게 생각할 거 없어. 반반이 제일 공평해.</say>
+<say who="asst" e="e07">75%에서 정말 상대가 망설이는지 확인해 볼게요.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 2</span>섞는 비율 찾기</h3>
+<p class="how">두 문의 값도 바꿀 수 있습니다. 빨간 점이 상대가 고르는 쪽의 손해입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">A를 지킬 가능성</span><input type="range" id="t2P" min="0" max="1" step="0.01" value="0.5"><span class="val" id="t2PV"></span></label><label class="group"><span class="glabel">문 A의 값</span><input type="range" id="t2A" min="1" max="9" step="1" value="3"><span class="val" id="t2AV"></span></label><label class="group"><span class="glabel">문 B의 값</span><input type="range" id="t2B" min="1" max="9" step="1" value="1"><span class="val" id="t2BV"></span></label><button class="bt" id="t2G">가장 나은 비율로</button></div>
+<div class="readout" id="t2O"></div>
+<div class="cwrap"><canvas id="t2C" role="img" aria-label="지킬 가능성에 따른 두 문의 손해와 상대가 고르는 쪽"></canvas></div>
+<p class="msg" id="t2M"></p>
+<p class="lim">이 단계의 한계: 상대가 얻는 값과 우리가 잃는 값이 같다고 보았습니다. 이런 관계를 제로섬이라고 합니다. 둘이 다르면 4단계처럼 새로운 길이 열립니다.</p>
+</div>
+<round no="2" title="섞는 비율을 계산으로 정할 수 있을까?" win="u" id="r2">
+<cu who="sia" e="e07">상대가 어느 쪽으로 가도 같아지는 비율을 풀면 돼요.</cu>
+<cb who="x3" e="e13">반반이면 충분하다니까. 계산할 게 뭐 있어.</cb>
+<verdict e="e10">시아의 말이 맞습니다. 반반으로 섞으면 상대는 A로 몰려 하루 <b>1.5</b>를 가져갈 수 있습니다. 75%로 섞으면 <b>0.75</b>, 꼭 절반이에요. 이보다 더 줄이는 비율은 없습니다. 75%보다 낮으면 A가, 높으면 B가 더 아파지니까요. 서로에게 최선의 답이 되어 혼자 바꿔서는 나아지지 않는 이런 상태를 <b>내시 균형</b>이라고 부릅니다.</verdict>
+</round>
+<div class="quiz"><quiz q="문 A의 값이 4, 문 B의 값이 1이라면 A를 지킬 비율은?" ans="c" ok="4 × (1 − p) = p이므로 p = 4 ÷ 5 = 80%입니다. 손해는 0.8이에요." no="4 × (1 − p)와 p가 같아지는 곳을 찾아보세요. 4 = 5 × p입니다."><o v="a">50%</o><o v="b">75%</o><o v="c">80%</o></quiz></div>
+</section>
+
+<!-- 3 -->
+<section class="level" id="lv3">
+<div class="lvhead"><div class="lvno">3<small>단계</small></div><h2>둘 다 배우면 — 쫓고 쫓기는 나날</h2></div>
+<span class="lvtag g">일상: 가게 두 곳의 할인 경쟁</span><span class="lvtag">방법: 함께 배우기</span>
+<say who="doc" e="e07">2단계에서는 값을 모두 알고 방정식을 풀었습니다. 값을 모르는 담당과 상대가 <b>함께 점수만 받고 배우면</b> 어떻게 될까요? 저절로 75%에 이를까요?</say>
+<pic k="b4_3_chase"/>
+<div class="wm">
+<div class="whybox"><h4>왜 함께 배우는 일이 어려운가</h4>
+<ol><li><b>문제 상황</b> — 2부의 문지기는 점수 평균으로 잘 배웠습니다. 환경이 그대로였기 때문입니다.</li>
+<li><b>앞 방법의 한계</b> — 지금은 내가 배우는 동안 <b>상대도 바뀝니다.</b> 어제의 평균이 오늘은 틀린 말이 됩니다.</li>
+<li><b>해법의 실마리</b> — 최근 점수만 보지 않고, 상대의 <b>지난 기록 전체의 비율</b>을 보고 답합니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 옆 가게가 값을 내리면 나도 내리고, 내가 내리면 옆 가게가 또 내리는 일과 같아요. 혼자 있을 때와는 다르게 움직입니다.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">상대의 지난 기록을 보고 어떻게 답을 골라요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 상대도수예요. 지난 열흘 가운데 상대가 A로 3번, B로 7번 왔다고 합시다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>A를 지키면 막는 값</td><td>0.3 × 3 = 0.9</td></tr>
+<tr><td>B를 지키면 막는 값</td><td>0.7 × 1 = 0.7</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>오늘은 0.9 &gt; 0.7이라서 A를 지킨다<br>상대가 B로 두 번 더 오면 A는 12번 중 3번 = 0.25<br>0.25 × 3 = 0.75, 0.75 × 1 = 0.75 → <b>딱 반반, 여기가 갈림길</b></p>
+<say who="asst" e="e10">상대가 A로 오는 비율 25%가 경계예요. 그 둘레를 왔다 갔다 하겠네요!</say>
+</div></div>
+<div class="dg" id="dgChase"><h4>움직이는 도해 · 기록을 보고 답하는 두 사람</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>한산하다는 식당이 소문나면 붐비고, 붐빈다는 소문이 돌면 다시 한산해집니다. 모두가 지난 기록을 보고 움직이기 때문이에요.</p></div>
+<div class="work"><h4>현장에서는</h4><p>스팸 거르개와 스팸은 서로를 보며 바뀝니다. 한 번 잘 맞춘 거르개를 그대로 두지 않고 <b>계속 새로 배우게</b> 하는 까닭입니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">두 가지 방식으로 배우게 해 봅시다. 어느 쪽이 안정될까요?</say>
+<say who="moa" e="e07">서로 오래 배우면 언젠가는 딱 멈추지 않을까요?</say>
+<say who="x1" e="e09">한쪽이 멈추는 순간 다른 쪽이 그걸 이용하지.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 3</span>함께 배우는 담당과 상대</h3>
+<p class="how">파란 선은 최근 30일 동안 A를 지킨 비율, 주황 선은 A를 노린 비율입니다. 옅은 가로선이 2단계에서 계산한 75%와 25%예요.</p>
+<div class="ctrl"><div class="group" id="t3S"><span class="glabel">배우는 방식</span><button class="bt" data-v="q" aria-pressed="true">최근 점수의 평균</button><button class="bt" data-v="f" aria-pressed="false">지난 기록 전체의 비율</button></div><button class="bt primary" id="t3N">다른 두 사람으로</button></div>
+<div class="readout" id="t3O"></div>
+<div class="cwrap"><canvas id="t3C" role="img" aria-label="600일 동안 지킨 비율과 노린 비율의 움직임"></canvas></div>
+<p class="msg" id="t3M"></p>
+<p class="lim">이 단계의 한계: 기록 전체를 보는 방식은 제로섬에서 비율이 균형으로 모인다는 것이 증명되어 있지만, 다른 게임에서는 끝없이 맴돌기도 합니다. 또 비율이 맞더라도 날마다의 순서에 습관이 생기면 읽힐 수 있습니다.</p>
+</div>
+<round no="3" title="둘 다 계속 배우면 결국 한곳에 멈출까?" win="d" id="r3">
+<cu who="moa" e="e07">서로 배우다 보면 안정되겠죠?</cu>
+<cb who="x1" e="e09">계속 쫓고 쫓길 거야.</cb>
+<verdict e="e10">반씩 맞았습니다. 기록 전체의 비율을 보고 답하게 하자 10,000일 동안의 비율은 지킴 <b>75.0%</b>, 노림 <b>24.7%</b>로 계산한 균형에 바짝 다가갔어요. 하지만 하루하루는 끝까지 출렁였습니다. 최근 점수의 평균만 보는 두 사람은 더 심해서, A만 수십 일 지키다가 무너지기를 되풀이했고 오래 겨룬 뒤(1,001~5,000일)의 손해도 <b>0.80</b>으로 균형의 0.75보다 조금 컸습니다. 상대가 배우는 세상에서는 "학습이 끝났다"고 말하기 어렵습니다.</verdict>
+</round>
+<div class="quiz"><quiz q="지난달에 99%를 걸러 낸 스팸 거르개가 이번 달에는 80%만 걸러 냅니다. 오늘 배운 것에 비추어 먼저 의심할 것은?" ans="a" ok="스팸을 보내는 쪽도 거르개를 보고 바뀝니다. 거르개는 그대로인데 상대가 달라진 거예요." no="거르개는 바뀌지 않았습니다. 그렇다면 무엇이 바뀌었을까요?"><o v="a">상대가 거르개에 맞춰 모습을 바꿨다</o><o v="b">거르개가 배운 것을 잊어버렸다</o><o v="c">지난달 수치는 틀림없이 거짓이었다</o></quiz></div>
+</section>
+
+<!-- 4 -->
+<section class="level" id="lv4">
+<div class="lvhead"><div class="lvno">4<small>단계</small></div><h2>비율을 먼저 알리면 — 들켜도 되는 방어</h2></div>
+<span class="lvtag g">일상: "단속 중" 안내판</span><span class="lvtag">방법: 먼저 밝히기(슈타켈베르크)</span>
+<say who="doc" e="e07">지키는 비율을 상대에게 들켰다고 합시다. 큰일일까요? 2단계에서는 괜찮았습니다. 그런데 상대가 바라는 것이 우리와 다르면, 들키는 정도가 아니라 <b>먼저 알리는 편</b>이 나을 때가 있습니다.</say>
+<pic k="b4_4_tell"/>
+<div class="wm">
+<div class="whybox"><h4>왜 먼저 알리는 게 힘이 되나</h4>
+<ol><li><b>문제 상황</b> — 우리는 A를 잃으면 3, B를 잃으면 1이 아픕니다. 그런데 상대에게는 A가 1, B가 2의 가치라고 합시다. 우리에게 귀한 것과 상대가 탐내는 것이 다릅니다.</li>
+<li><b>앞 방법의 한계</b> — 서로 모르는 채 동시에 고르면 상대가 가끔 A로도 와서, 하루 평균 0.75를 잃습니다.</li>
+<li><b>해법</b> — "A는 이만큼 지킨다"고 <b>믿을 수 있게</b> 알립니다. 상대 스스로 우리에게 덜 아픈 B를 고르게 만듭니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 과속 단속 안내판은 단속 사실을 숨기지 않아요. 알려서 사고가 잦은 길에서 속도를 줄이게 하는 게 목적이니까요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">A를 얼마나 지켜야 상대가 B로 가요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 이번에는 부등식이에요. 상대의 이득으로 계산합니다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>상대가 A로 가면</td><td>1 × (1 − p)를 얻음</td></tr>
+<tr><td>상대가 B로 가면</td><td>2 × p를 얻음</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b><br>2 × p &gt; 1 − p → p &gt; <b>3분의 1</b><br>33%로 지키면: 상대는 A로, 우리 손해 3 × 0.67 = <b>2.01</b><br>34%로 지키면: 상대는 B로, 우리 손해 1 × 0.34 = <b>0.34</b></p>
+<say who="asst" e="e15">1% 차이로 손해가 여섯 배나 달라져요! 벼랑 같아요.</say>
+</div></div>
+<div class="dg" id="dgCliff"><h4>움직이는 도해 · 3분의 1에 있는 벼랑</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>"개 조심" 팻말은 개가 몇 시에 깨어 있는지는 알려 주지 않습니다. 그래도 도둑이 옆집을 고르게 만듭니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>"무작위로 다섯 건에 한 건을 감사합니다"라고 미리 밝히는 회사가 있습니다. <b>비율은 알리고, 이번이 누구 차례인지는 알리지 않는 것</b>이 요령입니다.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">벼랑 바로 옆에 서면 손해가 가장 작습니다. 그런데 상대가 가끔 실수한다면요?</say>
+<say who="robo" e="e16">34%가 정답입니다! 소수점까지 맞추겠습니다!</say>
+<say who="x2" e="e16">상대의 값을 조금만 잘못 짐작하면 떨어지는 자리야. 몇 걸음 물러서 봐.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 4</span>먼저 알리는 담당</h3>
+<p class="how">알릴 비율을 정하세요. 상대가 B에서 얻는 값을 바꾸면 벼랑의 자리도 움직입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">A를 지킨다고 알린 비율</span><input type="range" id="t4P" min="0" max="1" step="0.01" value="0.2"><span class="val" id="t4PV"></span></label><label class="group"><span class="glabel">상대가 보는 B의 값</span><input type="range" id="t4W" min="1" max="4" step="0.1" value="2"><span class="val" id="t4WV"></span></label><label class="group"><span class="glabel">상대의 실수</span><input type="range" id="t4E" min="0" max="0.3" step="0.05" value="0"><span class="val" id="t4EV"></span></label></div>
+<div class="readout" id="t4O"></div>
+<div class="cwrap"><canvas id="t4C" role="img" aria-label="알린 비율에 따른 우리 손해. 벼랑 모양"></canvas></div>
+<p class="msg" id="t4M"></p>
+<p class="lim">이 단계의 한계: 알린 비율을 상대가 믿고, 우리가 정말로 지킨다고 보았습니다. 말만 하고 지키지 않으면 몇 번 만에 들통납니다. 상대의 값을 짐작하는 일도 현실에서는 가장 어려운 부분입니다.</p>
+</div>
+<round no="4" title="지키는 비율은 끝까지 숨겨야 할까?" win="b" id="r4">
+<cu who="robo" e="e16">작전은 비밀입니다! 들키면 끝장!</cu>
+<cb who="x2" e="e16">들켜서 무너지는 작전이면 처음부터 약한 작전이지.</cb>
+<verdict e="e10">X2의 말이 맞습니다. 이 회사가 서로 모르는 채 겨루면 하루 <b>0.75</b>를 잃지만, 34%를 먼저 밝히면 <b>0.34</b>로 줄어듭니다. 재미있게도 지키는 비율은 두 경우 모두 3분의 1 언저리예요. 달라진 것은 상대의 답입니다. 다만 벼랑 끝은 위험합니다. 상대가 B를 2가 아니라 1.8로 본다면 34%에서도 A로 옵니다. 40%로 조금 물러서면 손해는 0.40, 그 대신 짐작이 얼마간 틀려도 버팁니다. 그리고 <b>오늘 어느 문을 지키는지</b>는 여전히 비밀이어야 합니다.</verdict>
+</round>
+<div class="quiz"><quiz q="'영수증 열 장 중 한 장을 무작위로 확인합니다'라는 공지에서 알려도 되는 것과 감춰야 할 것은?" ans="b" ok="비율은 행동을 바꾸는 힘이 되고, 이번 차례는 알려지는 순간 습관과 같아집니다." no="비율이 알려졌을 때와, 내 영수증 차례가 알려졌을 때 직원의 행동이 어떻게 다를지 떠올려 보세요."><o v="a">둘 다 감춘다</o><o v="b">비율은 알리고, 어느 영수증인지는 감춘다</o><o v="c">어느 영수증인지 알리고, 비율은 감춘다</o></quiz></div>
+</section>
+
+<!-- 5 -->
+<section class="level" id="lv5">
+<div class="lvhead"><div class="lvno">5<small>단계</small></div><h2>다섯 곳에 두 번 — 힘을 나누는 수위</h2></div>
+<span class="lvtag g">일상: 시험 과목과 남은 시간</span><span class="lvtag">방법: 가장 아픈 손해 낮추기</span>
+<say who="doc" e="e07">3부의 회사로 돌아가 봅시다. 지킬 곳이 다섯, 하루에 살필 수 있는 곳은 둘입니다. 핵심 서버의 값은 10, 서버 두 대는 5씩, 직원 PC 두 대는 2씩이에요. 어떻게 나눌까요?</say>
+<pic k="b4_5_five"/>
+<div class="wm">
+<div class="whybox"><h4>왜 '가장 아픈 손해'를 보나</h4>
+<ol><li><b>문제 상황</b> — 배우는 상대는 결국 우리에게 가장 아픈 곳을 찾아옵니다.</li>
+<li><b>앞 방법의 한계</b> — 고르게 지키면 핵심 서버가, 핵심만 지키면 서버가 가장 아픈 곳이 됩니다.</li>
+<li><b>해법</b> — 가장 아픈 곳의 손해를 조금씩 낮춥니다. 힘이 바닥날 때까지요. 2단계의 '어디로 가도 같게'를 여러 곳으로 넓힌 것입니다.</li></ol>
+<p class="easy"><b>쉽게 말하면</b> 시험 공부 시간을 나눌 때, 가장 불안한 과목부터 조금씩 불안을 깎아 내려가는 것과 같아요.</p></div>
+<div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+<say who="asst" e="e09">곳마다 몇 %씩인지 어떻게 정해요?</say>
+<p class="school"><b>학교 수학으로 보면</b> 역시 일차방정식이에요. 가장 아픈 손해를 L이라고 합시다.</p>
+<div class="tb"><table class="ftab">
+<tr><td>값 × (1 − 비율) = L</td><td>그곳의 손해를 L로 맞춤</td></tr>
+<tr><td>비율 = 1 − L ÷ 값</td><td>값이 클수록 많이 지킴</td></tr>
+</table></div>
+<p class="try"><b>숫자로 한 번 해 보기</b> 핵심과 서버 두 대의 비율을 더해 2가 되려면<br>(1 − L/10) + (1 − L/5) + (1 − L/5) = 2<br>3 − L × 0.5 = 2 → L = <b>2</b><br>핵심 1 − 0.2 = <b>80%</b>, 서버 1 − 0.4 = <b>60%</b>씩</p>
+<say who="asst" e="e10">직원 PC는 값이 2라서 안 지켜도 손해가 2를 넘지 않아요. 그래서 0%군요!</say>
+</div></div>
+<div class="dg" id="dgWater"><h4>움직이는 도해 · 손해의 수위 낮추기</h4></div>
+<div class="pair"><div class="life"><h4>일상으로 치면</h4><p>비가 새는 지붕에 양동이가 두 개뿐이면, 가장 많이 새는 곳과 그다음 곳을 오가며 받칩니다.</p></div>
+<div class="work"><h4>현장에서는</h4><p>감사 인력, 점검 장비, 보안 인력 배치가 모두 이 모양입니다. 핵심은 <b>모두를 조금씩</b>도, <b>하나만 끝까지</b>도 아니라는 점이에요.</p></div></div>
+<div class="talk">
+<say who="doc" e="e09">직접 나눠 보세요. 다 더해서 200%까지 쓸 수 있습니다.</say>
+<say who="moa" e="e07">다섯 곳을 모두 40%씩 지키면 공평하지 않을까요?</say>
+<say who="fly" e="e09">공평한 건 너한테지. 상대는 제일 비싼 데로 갈걸.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 5</span>힘 나누기</h3>
+<p class="how">막대를 움직여 지킬 비율을 정하세요. 오른쪽 숫자가 그곳으로 왔을 때의 손해이고, 상대는 가장 큰 곳으로 옵니다.</p>
+<div class="ctrl" id="t5P"><button class="bt" data-v="e">고르게 40%씩</button><button class="bt" data-v="t">핵심과 파일 서버만</button><button class="bt dark" data-v="m">계산한 비율</button></div>
+<div class="cov" id="t5V"></div>
+<div class="readout" id="t5O"></div>
+<p class="msg" id="t5M"></p>
+<h4 style="margin-top:16px">계산 대신 배우게 하면</h4>
+<div class="ctrl"><button class="bt" data-d="1000">1,000일 배우기</button><button class="bt" data-d="10000">10,000일 배우기</button><span class="glabel">담당 20명이 배우는 상대와 날마다 겨룹니다.</span></div>
+<div class="bars" id="t5B"></div>
+<p class="msg" id="t5X">배우는 담당은 상대가 간 곳을 보고, 그곳을 지켰더라면 좋았을 짝의 점수를 올립니다.</p>
+<p class="lim">이 단계의 한계: 다섯 곳이 서로 이어져 있지 않다고 보았습니다. 3부처럼 한 곳이 뚫리면 다음 곳이 위험해지는 경우에는 길목의 값을 더 높게 쳐야 합니다.</p>
+</div>
+<round no="5" title="모든 곳을 똑같이 지키는 게 가장 안전할까?" win="b" id="r5">
+<cu who="moa" e="e07">빠뜨리는 곳이 없어야 안심이에요.</cu>
+<cb who="fly" e="e09">다 지키는 건 아무 데도 제대로 안 지키는 거야.</cb>
+<verdict e="e10">초파리 연구원의 말이 맞습니다. 다섯 곳을 40%씩 지키면 가장 아픈 손해는 핵심 서버의 <b>6.0</b>입니다. 핵심과 파일 서버만 늘 지키면 업무 서버로 와서 <b>5.0</b>이에요. 80%, 60%, 60%로 나누면 <b>2.0</b>까지 내려갑니다. 계산법을 모르는 담당도 10,000일을 겨루며 77%, 55%, 55%까지 스스로 다가갔고, 손해는 평균 2.00이었습니다. 모아의 걱정도 헛되지는 않아요. 직원 PC를 전혀 지키지 않아도 되는 것은 그 값이 2라고 제대로 매겼을 때뿐입니다.</verdict>
+</round>
+<div class="quiz"><quiz q="계산한 비율로 지키고 있는데, 지킬 힘이 하루 한 곳 더 늘었습니다. 늘어난 힘은 어디에 쓰일까요?" ans="c" ok="수위를 더 낮추면 이제 직원 PC도 점선 위로 나옵니다. 모든 곳의 비율이 조금씩 올라가요." no="가장 아픈 손해를 2 아래로 낮추려면 값이 2인 곳은 어떻게 되어야 할지 생각해 보세요."><o v="a">핵심 서버에만 모두</o><o v="b">직원 PC에만 모두</o><o v="c">모든 곳에 나뉘어, 수위가 함께 내려가도록</o></quiz></div>
+</section>
+
+<!-- 대결 -->
+<section class="level" id="duel">
+<h2>마지막 대결 — 읽히지 않는 담당 설계실</h2>
+<pic k="b4_6_design"/>
+<say who="doc" e="e08">마지막 라운드입니다. 담당의 규칙을 정하고, 성격이 다른 세 상대와 10,000일씩 겨룹니다. 어떤 상대가 올지는 미리 알 수 없습니다.</say>
+<div class="tb"><table>
+<tr><th>상대</th><th>무엇을 보나</th></tr>
+<tr><td>아무 데나 가는 상대</td><td>보지 않음. 다섯 곳을 고르게 찔러 봄</td></tr>
+<tr><td>재미 본 곳으로 가는 상대</td><td>어디서 많이 얻었는지만 기억</td></tr>
+<tr><td>습관을 읽는 상대</td><td>어제 우리가 지킨 두 곳과 자기가 간 곳까지 보고 오늘을 짐작</td></tr>
+</table></div>
+<div class="talk">
+<say who="robo" e="e16">핵심 서버는 늘 지키고, 나머지 하나는 <b>마지막으로 당한 곳</b>에 둡니다! 같은 데서 두 번은 안 당합니다!</say>
+<say who="x1" e="e09">우리는 80, 60, 60 비율로 날마다 새로 뽑을게.</say>
+</div>
+<div class="tool"><h3><span class="badge">도구 6</span>담당 설계실</h3>
+<p class="how">규칙을 고르고, 그 규칙 대신 계산한 비율로 섞는 날을 얼마나 둘지 정하세요.</p>
+<div class="ctrl" id="t6P"><button class="bt" data-v="react,0">USER팀 안</button><button class="bt dark" data-v="react,1">초파리와 features팀 안</button></div>
+<div class="ctrl"><div class="group" id="t6S"><span class="glabel">규칙</span><button class="bt" data-v="react" aria-pressed="true">핵심 + 마지막으로 당한 곳</button><button class="bt" data-v="fix" aria-pressed="false">핵심 + 파일 서버 고정</button><button class="bt" data-v="turn" aria-pressed="false">열 가지 짝을 차례로</button><button class="bt" data-v="equal" aria-pressed="false">고르게 뽑기</button></div></div>
+<div class="ctrl"><label class="group"><span class="glabel">계산한 비율로 섞는 날</span><input type="range" id="t6m" min="0" max="1" step="0.1" value="0"><span class="val" id="t6mV"></span></label><button class="bt primary" id="t6Go">세 상대와 겨루기</button></div>
+<div class="bars" id="t6B"></div>
+<div class="readout" id="t6O"></div>
+<p class="msg" id="t6M">두 팀의 설계안을 차례로 불러와 비교해 보세요.</p>
+<h4 style="margin-top:16px">설계 과제 3개</h4>
+<div class="mission" id="m1"><b>과제 1</b> 세 상대 모두에게 하루 손해가 2.2를 넘지 않는 담당을 만드세요. <span class="res"></span></div>
+<div class="mission" id="m2"><b>과제 2</b> '재미 본 곳으로 가는 상대'에게 1.2 이하로 막는 담당을 만들고, 다른 상대에게는 어떤지 살펴보세요. <span class="res"></span></div>
+<div class="mission" id="m3"><b>과제 3</b> 습관을 읽는 상대에게 5.5 넘게 빼앗기는 담당을 찾으세요. 겉보기에는 가장 부지런해 보이는 규칙입니다. <span class="res"></span></div>
+</div>
+<div class="tb"><table>
+<tr><th>설계안</th><th>아무 데나</th><th>재미 본 곳으로</th><th>습관을 읽음</th><th>가장 나쁜 경우</th></tr>
+<tr><td style="color:var(--user);font-weight:700">USER팀: 핵심 + 마지막으로 당한 곳</td><td>2.11</td><td><b>1.03</b></td><td>4.51</td><td><b style="color:#c2410c">4.51</b></td></tr>
+<tr><td style="font-weight:700">초파리와 features팀: 섞기</td><td>2.02</td><td>1.99</td><td>1.99</td><td><b>2.02</b></td></tr>
+<tr><td>핵심 + 파일 서버 고정</td><td>1.81</td><td>4.67</td><td>4.56</td><td>4.67</td></tr>
+<tr><td>열 가지 짝을 차례로</td><td>2.90</td><td>5.69</td><td>6.03</td><td>6.03</td></tr>
+</table></div>
+<p class="sub">상대 10명과 10,000일씩 겨룬 뒤쪽 절반의 하루 평균 손해입니다.</p>
+<round no="6" title="마지막으로 당한 곳을 지키는 담당, 좋은 담당일까?" win="b" id="r6">
+<cu who="robo" e="e16">당한 곳은 다시 안 당합니다! 학습하는 담당이에요!</cu>
+<cb who="x1" e="e09">네가 내일 어디 있을지 내가 정하게 되잖아.</cb>
+<verdict e="e10">X1의 말이 맞습니다. 그런데 이번 판정은 조심스럽게 읽어 주세요. USER팀 안은 재미 본 곳으로만 가는 상대에게 <b>1.03</b>으로, 섞는 담당(1.99)보다 훨씬 잘 막았습니다. 상대가 순진하다면 이긴 설계예요. 하지만 습관을 읽는 상대는 파일 서버를 친 다음 날 업무 서버로 가고, 그다음 날 다시 파일 서버로 가며 하루 <b>4.51</b>을 가져갔습니다. 섞는 담당은 누가 와도 <b>2.02</b>를 넘지 않았어요. 상대를 모를 때는 <b>가장 나쁜 경우</b>가 작은 쪽을 고릅니다.</verdict>
+</round>
+</section>
+
+<section class="level" id="check">
+<h2>AI 판단 코너 — "모의시험에서 손해를 절반으로"</h2>
+<div class="aicheck"><h4>이 시험 결과, 그대로 믿어도 될까?</h4>
+<p>AI에게 새 방어 담당의 시험 보고서를 맡겼더니 이렇게 썼다고 해 봅시다. <b>"모의 공격 10만 회를 시험한 결과 하루 손해가 1.03으로, 기존 방식(1.99)의 절반입니다. 충분히 검증되었으니 바로 교체하세요."</b></p>
+<say who="robo" e="e16">10만 번이나 시험했으면 확실하죠!</say>
+<say who="doc" e="e09">횟수는 충분합니다. 그런데 <b>누구와</b> 시험했는지가 없습니다. 위의 설계실 표에서 1.03이 어디에 있는지 찾아보세요. 세 상대 가운데 한 줄입니다.</say>
+<div class="tb"><table>
+<tr><th>물어볼 것</th><th>이 보고서의 답</th></tr>
+<tr><td>① 시험 상대는 어떻게 움직였나?</td><td>재미 본 곳으로만 가는 상대 한 종류</td></tr>
+<tr><td>② 그 상대가 우리 담당을 보고 배웠나?</td><td>어제 어디를 지켰는지는 보지 않음</td></tr>
+<tr><td>③ 가장 나쁜 상대에게는 얼마를 잃나?</td><td>적혀 있지 않음(다시 시험하니 4.51)</td></tr>
+</table></div>
+<say who="x3" e="e16">나랑도 해 보고 적었어야지.</say>
+<say who="doc" e="e10">상대가 있는 일에서는 평균 성적보다 <b>작정하고 덤빈 상대에게 얼마나 버티는가</b>를 먼저 묻습니다.</say>
+</div>
+</section>
+
+<section class="level" id="field">
+<h2>실제 연구에서는 — 공항에서 웹 서비스까지</h2>
+<say who="doc" e="e08">섞어 지키기는 책 속의 이야기가 아닙니다. 실제 공항에서 쓰인 일이 있습니다.</say>
+<div class="papers">
+<div class="paper"><h4>공항의 무작위 검문 (2008)</h4><p>로스앤젤레스 국제공항은 2007년 8월부터 ARMOR라는 프로그램으로 검문소와 탐지견의 자리를 정했습니다. 사람이 짠 시간표에는 습관이 생기기 쉬워서, 중요도에 따라 <b>비율을 달리한 우연</b>으로 정하게 한 것입니다.</p><p class="glabel">2·4·5단계 · 참고문헌 1</p></div>
+<div class="paper"><h4>먼저 밝히는 방어의 10년 (2018)</h4><p>신하 외 연구진은 지키는 쪽이 먼저 방침을 정하고 상대가 그것을 살핀 뒤 움직인다고 보는 <b>슈타켈베르크 보안 게임</b>이 공항, 야생동물 보호, 사이버 보안 등으로 퍼진 과정을 정리했습니다.</p><p class="glabel">4단계 · 참고문헌 2</p></div>
+<div class="paper"><h4>기록을 보고 답하면 모인다 (1951)</h4><p>로빈슨은 두 사람이 상대의 지난 기록 전체에 가장 좋은 답을 되풀이하면, 제로섬 게임에서는 그 비율이 <b>게임의 해로 모인다</b>는 것을 증명했습니다.</p><p class="glabel">3단계 · 참고문헌 3</p></div>
+<div class="paper"><h4>움직이는 표적과 강화학습 (2020)</h4><p>센굽타와 캄밤파티는 웹 서비스의 구성을 바꿔 가며 지키는 문제에 강화학습을 썼습니다. 상대가 어떤 부류인지 모르는 채로 겨루며, 먼저 정하는 쪽의 좋은 방침을 배우게 했습니다.</p><p class="glabel">3·4단계를 합친 모양 · 참고문헌 4</p></div>
+</div>
+<details class="more"><summary>더 알아보기 — 내시 균형과 먼저 밝히기는 어떻게 다른가</summary>
+<p>2단계처럼 한쪽이 잃은 만큼 다른 쪽이 얻는 게임에서는, 먼저 밝히든 동시에 고르든 지키는 비율과 손해가 같습니다. 그래서 들켜도 손해가 없었습니다. 4단계처럼 바라는 것이 서로 다르면 먼저 밝히는 쪽이 더 나은 결과를 얻을 수 있습니다.</p>
+<p>보안 게임에서는 조건이 맞으면 먼저 밝힐 때의 비율이 동시에 고를 때의 균형 비율이기도 하다는 연구가 있습니다(참고문헌 5). 4단계에서 두 경우의 비율이 모두 3분의 1 언저리였던 것과 통합니다. 상대가 살펴봤는지 아닌지 몰라도 같은 비율로 지키면 된다는 뜻이라 쓸모가 큽니다.</p></details>
+</section>
+
+<section class="level" id="sum">
+<h2>정리 — 상대가 있는 일에서 물을 것</h2>
+<div class="tb"><table>
+<tr><th>단계</th><th>알게 된 것</th><th>업무에 옮기면</th></tr>
+<tr><td>1 습관</td><td>규칙적인 방어는 시간표가 된다</td><td>점검 날짜에 우연을 넣는다</td></tr>
+<tr><td>2 섞기</td><td>상대가 어디로 가도 같아지는 비율이 있다</td><td>싼 품목도 0이 아닌 비율로 본다</td></tr>
+<tr><td>3 함께 배우기</td><td>상대가 배우면 학습은 끝나지 않는다</td><td>배치한 뒤에도 성적을 계속 본다</td></tr>
+<tr><td>4 먼저 알리기</td><td>비율은 알리고 차례는 감춘다</td><td>감사 비율을 공지한다</td></tr>
+<tr><td>5 힘 나누기</td><td>가장 아픈 손해의 수위를 낮춘다</td><td>고르게도, 한 곳만도 아니게 나눈다</td></tr>
+</table></div>
+<div class="final" style="margin-top:16px"><b style="color:var(--judge)">한 문장으로</b><p style="margin:.3em 0 0">상대가 배우는 세상에서 좋은 방어는 들키지 않는 방어가 아니라, <b>들켜도 무너지지 않는 방어</b>입니다.</p></div>
+<h3>모형의 한계</h3>
+<p class="sub">이 페이지의 문과 서버는 추상적인 모형이고, 값은 모두 가정입니다. 지키면 반드시 막고 비우면 반드시 빼앗긴다고 단순하게 보았습니다. 상대가 무엇을 얼마나 값지게 여기는지 안다고 가정했는데, 현실에서는 이것이 가장 알기 어렵습니다. 실제 보안 인력 배치의 근거로 쓰지 마세요.</p>
+<h3>이 모의실험에 쓴 값</h3>
+<div class="tb"><table>
+<tr><th>항목</th><th>값 (모두 가정)</th></tr>
+<tr><td>두 문 (1~3단계)</td><td>A 3, B 1. 상대의 이득 = 우리의 손해</td></tr>
+<tr><td>두 문 (4단계)</td><td>우리 손해 A 3, B 1. 상대의 이득 A 1, B 2</td></tr>
+<tr><td>다섯 곳</td><td>핵심 서버 10, 파일·업무 서버 5, 직원 PC 2. 하루에 두 곳</td></tr>
+<tr><td>배우는 상대</td><td>겪은 점수의 평균을 5~10%씩 고침. 열에 한 번은 아무 데나 가 봄</td></tr>
+<tr><td>3단계의 두 사람</td><td>10%씩 고침. 스무 번에 한 번은 아무 데나 골라 봄</td></tr>
+<tr><td>5단계의 배우는 담당</td><td>곱셈 가중치 방법, 학습 정도 0.005</td></tr>
+</table></div>
+<h3>참고문헌</h3>
+<ol class="reflist">
+<li>Pita, J. 외 (2008). Deployed ARMOR Protection: The Application of a Game Theoretic Model for Security at the Los Angeles International Airport. <i>AAMAS 2008</i>. 사용 시작 시기는 <a href="https://sigecom.hosting.acm.org/exchanges/volume_8/2/pita.pdf">SIGecom Exchanges 8(2)</a>에서 확인</li>
+<li>Sinha, A., Fang, F., An, B., Kiekintveld, C., &amp; Tambe, M. (2018). Stackelberg Security Games: Looking Beyond a Decade of Success. <i>IJCAI-18</i>, 5494–5501. <a href="https://doi.org/10.24963/ijcai.2018/775">doi:10.24963/ijcai.2018/775</a></li>
+<li>Robinson, J. (1951). An Iterative Method of Solving a Game. <i>Annals of Mathematics</i>, 54(2), 296–301. <a href="https://doi.org/10.2307/1969530">doi:10.2307/1969530</a></li>
+<li>Sengupta, S., &amp; Kambhampati, S. (2020). Multi-agent Reinforcement Learning in Bayesian Stackelberg Markov Games for Adaptive Moving Target Defense. <a href="https://arxiv.org/abs/2007.10457">arXiv:2007.10457</a></li>
+<li>Korzhyk, D., Yin, Z., Kiekintveld, C., Conitzer, V., &amp; Tambe, M. (2011). Stackelberg vs. Nash in Security Games: An Extended Investigation of Interchangeability, Equivalence, and Uniqueness. <a href="https://arxiv.org/abs/1401.3888">arXiv:1401.3888</a></li>
+</ol>
+</section>
+
+<section class="level" id="outro" style="border-bottom:0">
+<h2>연구실을 나서며</h2>
+<pic k="b4_7_outro"/>
+<say who="robo" e="e20">제가 어제 당한 곳만 쫓아다녔더니… X3가 저를 데리고 다닌 거였어요.</say>
+<say who="x3" e="e16">재밌었어. 그런데 주사위를 들고 온 담당은 정말 재미없더라.</say>
+<say who="fly" e="e16">재미없게 만드는 게 잘 지키는 거야.</say>
+<say who="asst" e="e01">75%, 80%, 60%! 방정식 하나로 다 나왔어요.</say>
+<say who="doc" e="e08">이제 문지기는 알아보고, 행동하고, 상대를 헤아립니다. 남은 질문은 하나예요. 이 문지기를 <b>정말 회사에 두어도 될까요?</b> 어디까지 맡기고, 언제 사람에게 물어보게 하고, 잘하는지는 어떻게 확인할까요? 5부에서 마지막 점검을 합니다.</say>
+<p>이어서 읽기: <a href="index.html">시리즈 차례</a> · <a href="03_response.html">3부 문지기에게 행동을 맡기다</a></p>
+</section>
+</main>
+<board/>
+<pagejs>
+var $=function(i){return document.getElementById(i);}, redraw=[];
+function msg(id,t,c){ $(id).className='msg '+(c||''); $(id).textContent=t; }
+function busy(b,fn){ b.disabled=true; setTimeout(function(){ fn(); b.disabled=false; },30); }
+function card(t,v,c){ return '<div class="'+(c||'')+'">'+t+'<b>'+v+'</b></div>'; }
+function bar(n,v,mx,c,t){ return '<div class="bar"><span>'+n+'</span><span class="track"><span class="fill" style="display:block;width:'+Math.max(0,Math.min(100,100*v/mx))+'%;background:'+c+'"></span></span><b>'+t+'</b></div>'; }
+function win(i,t){ $(i).classList.add('done'); $(i).querySelector('.res').innerHTML='<b style="color:var(--ok)">'+t+'</b>'; }
+var pc=function(v){return Math.round(v*100)+'%';};
+/* 도구 1 */
+var H1=[['늘 문 A를 지켰습니다',1,function(){return 0;}],['A와 B를 번갈아 지켰습니다',2,function(i){return i%2;}],['A, A, A, B를 되풀이했습니다',1.5,function(i){return i%4===3?1:0;}],['A를 75%로 섞어 지켰습니다. 규칙이 없습니다',.75,function(i,r){return r()<.75?0:1;}]],h1=0,l1,r1,sd1=11;
+function new1(){ l1=[]; r1=RL.rng(sd1++); up1(); msg('t1M','첫날입니다. 어느 문으로 가시겠어요?'); }
+function up1(){ var s=0,i,h=''; l1.forEach(function(z){s+=z.x;}); for(i=0;i<20;i++){ var z=l1[i]; h+=z?'<span class="'+(z.x?'ok':'no')+'">'+'AB'[z.g]+'<br>'+'AB'[z.a]+'</span>':'<span>'+(i+1)+'</span>'; } $('t1H').innerHTML=h; var n=l1.length,e=n>=20; $('t1O').innerHTML=card('지난 날',n+'일')+card('빼앗은 값',s)+card('하루 평균',n?(s/n).toFixed(2):'-'); $('t1A').disabled=$('t1Bb').disabled=e; if(e){ var H=H1[h1],m=s/20; msg('t1M','20일이 끝났습니다. 이 담당은 '+H[0]+'. 습관을 다 읽은 상대가 얻을 수 있는 값은 하루 평균 '+H[1]+'이고, 여러분은 '+m.toFixed(2)+'를 얻었어요.'+(h1===3?' 이 담당에게서는 누가 해도 평균 0.75쯤입니다. 더 나왔다면 운이 좋았던 거예요.':''),h1===3?'ok':m>=H[1]*.8?'bad':''); } return s; }
+function go1(a){ var g=H1[h1][2](l1.length,r1),x=a===g?0:GM.V2[a]; l1.push({g:g,a:a,x:x}); up1(); if(l1.length<20) msg('t1M',x?'담당은 문 '+'AB'[g]+'에 있었습니다. '+x+'을 빼앗았어요.':'담당이 그 문을 지키고 있었습니다.'+(l1.length>5?' 윗줄의 차례를 살펴보세요.':''),x?'bad':''); }
+$('t1A').onclick=function(){go1(0);}; $('t1Bb').onclick=function(){go1(1);}; $('t1R').onclick=new1; LAB.seg('t1S',function(v){h1=+v;new1();}); new1();
+/* 도구 2 */
+function up2(){ var p=+$('t2P').value,a=+$('t2A').value,b=+$('t2B').value,best=a/(a+b),la=a*(1-p),lb=b*p,m=Math.max(la,lb),L=a*b/(a+b),same=Math.abs(la-lb)<Math.max(a,b)*.012; $('t2PV').textContent=pc(p); $('t2AV').textContent=a; $('t2BV').textContent=b;
+  $('t2O').innerHTML=card('상대가 A로 오면',la.toFixed(2))+card('상대가 B로 오면',lb.toFixed(2))+card('상대의 선택',same?'망설임':la>lb?'문 A':'문 B')+card('하루 손해',m.toFixed(2),m<L*1.04?'good':m>L*1.6?'bad':'');
+  var P=new LAB.Plot($('t2C'),{x0:0,x1:1,y0:0,y1:Math.max(a,b)*1.05,ratio:.4,minH:220,maxH:310,gx:.25,xlab:'A를 지킬 가능성',ylab:'하루 손해'}); P.clear(); P.line([[0,a],[1,0]],'#2563eb',2.4); P.line([[0,0],[1,b]],'#f08a24',2.4); P.line([[0,a],[best,L],[1,b]],'#1d2230',4); P.vline(p,'#8b93a5',[5,4],''); P.dot(p,m,'#c2410c',7);
+  msg('t2M',same?'어느 문으로 가도 같습니다. 상대가 아무리 똑똑해도 하루 '+L.toFixed(2)+'보다 더 가져갈 수 없어요.':la>lb?'상대는 문 A로 갑니다. A를 조금 더 지켜 보세요.':'상대는 문 B로 갑니다. A를 너무 많이 지키고 있어요.',same?'ok':''); }
+['t2P','t2A','t2B'].forEach(function(i){$(i).oninput=up2;}); $('t2G').onclick=function(){ var a=+$('t2A').value,b=+$('t2B').value; $('t2P').value=(a/(a+b)).toFixed(2); up2(); }; up2(); redraw.push(up2);
+/* 도구 3 */
+var w3='q',sd3=19;
+function up3(){ var n=600,L=w3==='q'?GM.both(n,sd3):GM.fict(n),W=30,a=[],b=[],i,s=0,ga=0,aa=0,gs=0,as=0,run=1,mr=1; for(i=0;i<n;i++){ ga+=L[i].g===0; aa+=L[i].a===0; gs+=L[i].g===0; as+=L[i].a===0; s+=L[i].x; if(i>=W){ ga-=L[i-W].g===0; aa-=L[i-W].a===0; } if(i>=W-1){ a.push([i+1,ga/W]); b.push([i+1,aa/W]); } if(i){ run=L[i].g===L[i-1].g?run+1:1; mr=Math.max(mr,run); } }
+  var P=new LAB.Plot($('t3C'),{x0:1,x1:n,y0:0,y1:1,ratio:.36,minH:220,maxH:300,gx:100,gy:.25,yfmt:pc,xlab:'날짜',ylab:'최근 30일의 비율'}); P.clear(); P.hline(.75,'#9db9f2',[6,5],''); P.hline(.25,'#f5c48f',[6,5],''); P.line(b,'#f08a24',2.2); P.line(a,'#2563eb',2.6);
+  $('t3O').innerHTML=card('600일 동안 A를 지킨 비율',pc(gs/n))+card('600일 동안 A를 노린 비율',pc(as/n))+card('하루 평균 손해',(s/n).toFixed(2))+card('같은 문만 이어 지킨 날',mr+'일'); msg('t3M',w3==='q'?'최근 점수만 보면 잘 통하던 문에 오래 머물다가, 상대가 옮겨 오면 뒤늦게 바꿉니다. 오래 머문 동안은 읽히기 쉽습니다.':'기록 전체를 보면 합친 비율은 75%와 25%로 다가갑니다. 그래도 최근 30일만 떼어 보면 계속 출렁이고, 같은 문을 이어 지키는 날이 점점 길어집니다.'); }
+LAB.seg('t3S',function(v){ w3=v; $('t3N').disabled=v==='f'; up3(); }); $('t3N').onclick=function(){ sd3++; up3(); }; up3(); redraw.push(up3);
+/* 도구 4 */
+function up4(){ var p=+$('t4P').value,w=+$('t4W').value,e=+$('t4E').value,F=function(q){ var A=1-q,Bb=w*q,t=A>Bb+1e-12?0:1,L=[3*(1-q),q]; return {t:t,l:(1-e)*L[t]+e*L[1-t],A:A,B:Bb}; },c=1/(1+w),z=F(p),pa=[],pb=[],i; $('t4PV').textContent=pc(p); $('t4WV').textContent=w.toFixed(1); $('t4EV').textContent=pc(e); for(i=0;i<=200;i++){ var q=i/200; if(q<c) pa.push([q,F(q).l]); else pb.push([q,F(q).l]); } pa.push([c,(1-e)*3*(1-c)+e*c]);
+  $('t4O').innerHTML=card('상대의 이득 A / B',z.A.toFixed(2)+' / '+z.B.toFixed(2))+card('상대의 선택',z.t?'문 B':'문 A',z.t?'good':'bad')+card('우리 손해',z.l.toFixed(2),z.l<.6?'good':z.l>1.2?'bad':'')+card('벼랑의 자리',(100*c).toFixed(1)+'%');
+  var P=new LAB.Plot($('t4C'),{x0:0,x1:1,y0:0,y1:3.1,ratio:.38,minH:220,maxH:300,gx:.25,gy:1,xlab:'A를 지킨다고 알린 비율',ylab:'우리 손해'}); P.clear(); P.hline(.75,'#8b93a5',[5,4],'동시에 고를 때 0.75'); P.line(pa,'#c2410c',3); P.line(pb,'#15803d',3); P.vline(c,'#b9c0cf',[4,4],''); P.dot(p,z.l,z.t?'#15803d':'#c2410c',7);
+  msg('t4M',!z.t?'상대에게는 아직 A가 더 이득입니다. '+Math.ceil(100*c+.001)+'%를 넘기면 마음을 바꿉니다.':p<c+.04?'벼랑 바로 옆입니다. 손해는 작지만, 상대의 값을 조금만 잘못 짐작해도 떨어집니다. 상대가 보는 B의 값을 살짝 낮춰 보세요.':p<c+.15?'벼랑에서 조금 물러섰습니다. 짐작이 얼마간 틀려도 상대는 B로 갑니다.':'안전하지만 B를 비우는 날이 많아 손해가 조금씩 늘어납니다.',!z.t?'bad':'ok'); }
+['t4P','t4W','t4E'].forEach(function(i){$(i).oninput=up4;}); up4(); redraw.push(up4);
+/* 도구 5 */
+var c5=[.4,.4,.4,.4,.4];
+$('t5V').innerHTML=GM.N5.map(function(n,i){return '<span>'+n+' <small>('+GM.V5[i]+')</small></span><input type="range" min="0" max="1" step="0.05" id="c5'+i+'" aria-label="'+n+' 지킬 비율"><b id="c5v'+i+'"></b><span id="c5l'+i+'"></span>';}).join('');
+function up5(){ var s=c5.reduce(function(a,b){return a+b;},0),L=GM.V5.map(function(v,i){return v*(1-c5[i]);}),m=Math.max.apply(null,L),over=s>2.001; L.forEach(function(l,i){ $('c5'+i).value=c5[i]; $('c5v'+i).textContent=pc(c5[i]); $('c5l'+i).innerHTML=l>m-1e-9?'<b class="top">손해 '+l.toFixed(1)+'</b>':'손해 '+l.toFixed(1); }); $('t5O').innerHTML=card('쓴 힘',pc(s)+' / 200%',over?'bad':'')+card('가장 아픈 손해',m.toFixed(1),m<2.3&&!over?'good':m>4.5?'bad':'')+card('상대가 갈 곳',GM.N5[L.indexOf(m)]); msg('t5M',over?'힘을 너무 많이 썼습니다. 어딘가에서 '+pc(s-2)+'를 덜어 내세요.':m<2.05?'여기가 가장 낮은 수위입니다. 힘을 어떻게 옮겨도 2.0 아래로는 내려가지 않아요.':s<1.96?'아직 '+pc(2-s)+'의 힘이 남았습니다. 가장 아픈 곳에 더 쓰세요.':'빨간 곳이 상대가 올 곳입니다. 손해가 작은 곳에서 힘을 덜어 이쪽으로 옮겨 보세요.',over?'bad':m<2.05?'ok':''); }
+GM.N5.forEach(function(_,i){ $('c5'+i).oninput=function(){ c5[i]=+this.value; up5(); }; });
+$('t5P').querySelectorAll('.bt').forEach(function(b){ b.onclick=function(){ var v=b.getAttribute('data-v'); c5=v==='e'?[.4,.4,.4,.4,.4]:v==='t'?[1,1,0,0,0]:GM.cover(GM.V5,2).map(function(x){return Math.round(x*100)/100;}); up5(); }; }); up5();
+document.querySelectorAll('#lv5 [data-d]').forEach(function(b){ b.onclick=function(){ var d=+b.getAttribute('data-d'); busy(b,function(){ var o=[0,0,0,0,0],l=0,s; for(s=1;s<=20;s++){ var h=GM.hedge(d,s,.005); h.c.forEach(function(c,i){o[i]+=c/20;}); l+=h.loss.slice(d/2).reduce(function(x,y){return x+y;},0)/(d/2)/20; } $('t5B').innerHTML=GM.N5.map(function(n,i){return bar(n,o[i],1,i<3?'#2563eb':'#8b93a5',pc(o[i]));}).join(''); msg('t5X',d.toLocaleString()+'일 동안 지킨 비율의 평균입니다. 뒤쪽 절반의 하루 손해는 '+l.toFixed(2)+'예요. 계산한 답은 80%, 60%, 60%, 0%, 0%와 2.00입니다.','ok'); }); }; });
+/* 도구 6 */
+var k6='react'; LAB.bindRange('t6m',function(){},pc)();
+var seg6=LAB.seg('t6S',function(v){k6=v;});
+function set6(k,m){ k6=k; $('t6S').querySelectorAll('.bt').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===k);}); $('t6m').value=m; $('t6mV').textContent=pc(+m); }
+$('t6P').querySelectorAll('.bt').forEach(function(b){ b.onclick=function(){ var q=b.getAttribute('data-v').split(','); set6(q[0],q[1]); run6(); }; });
+function run6(){ msg('t6M','세 상대와 10,000일씩 겨루는 중…'); busy($('t6Go'),function(){ var m=+$('t6m').value,F=[{kind:'random'},{see:false},{}].map(function(o){ var s=0,i; for(i=1;i<=10;i++) s+=GM.play(GM.guard(k6,m),10000,i,o).loss/10; return s; }),w=Math.max.apply(null,F); $('t6B').innerHTML=['아무 데나 가는 상대','재미 본 곳으로 가는 상대','습관을 읽는 상대'].map(function(n,i){return bar(n,F[i],7,F[i]>3?'#c2410c':F[i]>2.3?'#f08a24':'#15803d',F[i].toFixed(2));}).join(''); $('t6O').innerHTML=card('가장 나쁜 경우',w.toFixed(2),w<=2.2?'good':w>4?'bad':'')+card('세 상대의 평균',(F[0]/3+F[1]/3+F[2]/3).toFixed(2));
+  var o1=w<=2.2,o2=F[1]<=1.2,o3=F[2]>5.5; if(o1) win('m1','통과했어요. 상대가 누구든 2 언저리에서 막습니다.'); if(o2) win('m2','통과했어요. 그런데 습관을 읽는 상대에게는 '+F[2].toFixed(2)+'를 잃습니다.'); if(o3) win('m3','통과했어요. 빠짐없이 도는 순서가 그대로 시간표가 되었네요.');
+  msg('t6M',o1?'누가 와도 비슷합니다. 재미는 없지만 무너지지 않는 담당이에요.':o3?'모든 곳을 부지런히 돌지만, 내일 어디를 지킬지 훤히 보입니다.':o2?'순진한 상대에게는 아주 강합니다. 습관을 읽는 상대의 막대를 보세요.':m>0?'섞는 날을 더 늘리면 가장 나쁜 경우가 어떻게 바뀌나요?':'세 막대 가운데 가장 긴 것이 이 담당의 약점입니다.',o1?'ok':(o2||o3)?'bad':''); }); }
+$('t6Go').onclick=run6;
+DG.part4();
+LAB.onResize(function(){ DG.redraw(); redraw.forEach(function(f){f();}); });
+</pagejs>

@@ -1,0 +1,1093 @@
+{
+ "version": "1.0",
+ "page": "04_opponent",
+ "nodes": [
+  {
+   "id": "lab:topic/reward",
+   "type": "Topic",
+   "label": {
+    "ko": "보상",
+    "en": "Reward"
+   },
+   "page": "04_opponent",
+   "anchor": "#big",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "행동 뒤에 받는 숫자. 플러스면 먹이, 마이너스면 페널티."
+   }
+  },
+  {
+   "id": "lab:concept/learning-opponent",
+   "type": "Concept",
+   "label": {
+    "ko": "배우는 상대",
+    "en": "Learning opponent"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "우리의 선택을 보고 자기 점수를 높이는 쪽으로 바꾸는 상대."
+   }
+  },
+  {
+   "id": "lab:concept/predictability",
+   "type": "Concept",
+   "label": {
+    "ko": "읽히는 습관",
+    "en": "Predictability"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "규칙적인 방어가 상대에게 시간표가 되는 일."
+   }
+  },
+  {
+   "id": "lab:concept/mixed-strategy",
+   "type": "Method",
+   "label": {
+    "ko": "섞는 전략",
+    "en": "Mixed strategy"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "정한 비율에 따라 우연히 고르는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/indifference",
+   "type": "Method",
+   "label": {
+    "ko": "어느 쪽이나 같게 만들기",
+    "en": "Indifference condition"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "상대가 어디로 가도 이득이 같아지는 비율을 찾는 계산."
+   }
+  },
+  {
+   "id": "lab:concept/nash-equilibrium",
+   "type": "Concept",
+   "label": {
+    "ko": "내시 균형",
+    "en": "Nash equilibrium"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "혼자 바꿔서는 나아지지 않는, 서로 최선의 답인 상태."
+   }
+  },
+  {
+   "id": "lab:concept/fictitious-play",
+   "type": "Method",
+   "label": {
+    "ko": "지난 기록 전체에 답하기",
+    "en": "Fictitious play"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "상대의 지난 비율에 가장 좋은 답을 되풀이하는 학습."
+   }
+  },
+  {
+   "id": "lab:concept/non-stationarity",
+   "type": "Concept",
+   "label": {
+    "ko": "함께 바뀌는 환경",
+    "en": "Non-stationarity"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "내가 배우는 동안 상대도 바뀌어 어제의 평균이 틀려지는 일."
+   }
+  },
+  {
+   "id": "lab:concept/stackelberg-commitment",
+   "type": "Method",
+   "label": {
+    "ko": "먼저 밝히기",
+    "en": "Stackelberg commitment"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "지키는 비율을 먼저 알려 상대의 선택을 이끄는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/resource-allocation",
+   "type": "Method",
+   "label": {
+    "ko": "손해 수위 맞추기",
+    "en": "Minimax resource allocation"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "가장 아픈 손해를 낮추도록 힘을 나누는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/worst-case",
+   "type": "Concept",
+   "label": {
+    "ko": "가장 나쁜 경우",
+    "en": "Worst case"
+   },
+   "page": "04_opponent",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "가능한 상대 가운데 가장 많이 잃는 경우의 손해."
+   }
+  },
+  {
+   "id": "lab:concept/incentive-design",
+   "type": "Concept",
+   "label": {
+    "ko": "인센티브 설계",
+    "en": "Incentive design"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "바라는 행동이 이득이 되도록 점수표를 짜는 일."
+   }
+  },
+  {
+   "id": "lab:limitation/unknown-payoffs",
+   "type": "Limitation",
+   "label": {
+    "ko": "상대의 값을 모른다",
+    "en": "Unknown opponent payoffs"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "상대가 무엇을 얼마나 값지게 여기는지 짐작해야 한다."
+   }
+  },
+  {
+   "id": "lab:limitation/test-opponent",
+   "type": "Limitation",
+   "label": {
+    "ko": "시험 상대가 쉬우면 성적이 부풀려진다",
+    "en": "Weak test opponents inflate results"
+   },
+   "page": "04_opponent",
+   "anchor": "#check",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "한 종류의 상대로만 시험한 성적은 다른 상대에게 통하지 않을 수 있다."
+   }
+  },
+  {
+   "id": "lab:limitation/endless-chase",
+   "type": "Limitation",
+   "label": {
+    "ko": "함께 배우면 날마다는 멈추지 않는다",
+    "en": "Joint learning keeps cycling"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "오랜 비율은 모여도 하루하루는 출렁인다."
+   }
+  },
+  {
+   "id": "lab:analogy/rock-only",
+   "type": "Analogy",
+   "label": {
+    "ko": "늘 주먹만 내는 친구 비유",
+    "en": "Always rock analogy"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "늘 같은 것을 내면 금세 진다."
+   }
+  },
+  {
+   "id": "lab:analogy/cake-cutting",
+   "type": "Analogy",
+   "label": {
+    "ko": "케이크 자르기 비유",
+    "en": "Cake cutting analogy"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "어느 쪽을 골라도 같게 자르면 손해 볼 일이 없다."
+   }
+  },
+  {
+   "id": "lab:analogy/speed-sign",
+   "type": "Analogy",
+   "label": {
+    "ko": "단속 안내판 비유",
+    "en": "Speed camera sign analogy"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "알리는 것 자체가 행동을 바꾼다."
+   }
+  },
+  {
+   "id": "lab:claim/armor-lax",
+   "type": "Claim",
+   "label": {
+    "ko": "공항에서 비율을 달리한 무작위 배치가 쓰였다",
+    "en": "ARMOR was deployed at LAX"
+   },
+   "page": "04_opponent",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "pita2008deployed",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/ssg-spread",
+   "type": "Claim",
+   "label": {
+    "ko": "슈타켈베르크 보안 게임이 여러 분야로 퍼졌다",
+    "en": "SSG spread across domains"
+   },
+   "page": "04_opponent",
+   "anchor": "#field",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "sinha2018stackelberg",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/fp-converges",
+   "type": "Claim",
+   "label": {
+    "ko": "제로섬에서는 지난 기록에 답하는 학습이 해로 모인다",
+    "en": "Fictitious play converges in zero-sum games"
+   },
+   "page": "04_opponent",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "robinson1951iterative",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/bssq",
+   "type": "Claim",
+   "label": {
+    "ko": "상대의 부류를 모르는 채 배우는 방어가 연구되었다",
+    "en": "Learning defence under attacker uncertainty"
+   },
+   "page": "04_opponent",
+   "anchor": "#field",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "source": [
+    {
+     "ref": "sengupta2020multi",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:question/deploy-question",
+   "type": "Question",
+   "label": {
+    "ko": "이 문지기를 정말 회사에 두어도 될까",
+    "en": "Is it ready to deploy"
+   },
+   "page": "04_opponent",
+   "anchor": "#outro",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl4-t1",
+   "type": "Simulation",
+   "label": {
+    "ko": "상대가 되어 보기",
+    "en": "상대가 되어 보기"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl4-t2",
+   "type": "Simulation",
+   "label": {
+    "ko": "섞는 비율 찾기",
+    "en": "섞는 비율 찾기"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl4-t3",
+   "type": "Simulation",
+   "label": {
+    "ko": "함께 배우는 담당과 상대",
+    "en": "함께 배우는 담당과 상대"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl4-t4",
+   "type": "Simulation",
+   "label": {
+    "ko": "먼저 알리는 담당",
+    "en": "먼저 알리는 담당"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl4-t5",
+   "type": "Simulation",
+   "label": {
+    "ko": "힘 나누기",
+    "en": "힘 나누기"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/rl4-t6",
+   "type": "Simulation",
+   "label": {
+    "ko": "담당 설계실",
+    "en": "담당 설계실"
+   },
+   "page": "04_opponent",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl4-q1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "1단계 확인 퀴즈",
+    "en": "1단계 확인 퀴즈"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl4-q2",
+   "type": "QuizItem",
+   "label": {
+    "ko": "2단계 확인 퀴즈",
+    "en": "2단계 확인 퀴즈"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl4-q3",
+   "type": "QuizItem",
+   "label": {
+    "ko": "3단계 확인 퀴즈",
+    "en": "3단계 확인 퀴즈"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl4-q4",
+   "type": "QuizItem",
+   "label": {
+    "ko": "4단계 확인 퀴즈",
+    "en": "4단계 확인 퀴즈"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:quiz/rl4-q5",
+   "type": "QuizItem",
+   "label": {
+    "ko": "5단계 확인 퀴즈",
+    "en": "5단계 확인 퀴즈"
+   },
+   "page": "04_opponent",
+   "anchor": "#lv5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/pita2008deployed",
+   "type": "Work",
+   "label": {
+    "ko": "Pita 외 (2008) AAMAS 2008",
+    "en": "Deployed ARMOR Protection: The Application of a Game Theoretic Model for Security at the Los Angeles International Airport"
+   },
+   "page": "04_opponent",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/sinha2018stackelberg",
+   "type": "Work",
+   "label": {
+    "ko": "Sinha 외 (2018) IJCAI-18",
+    "en": "Stackelberg Security Games: Looking Beyond a Decade of Success"
+   },
+   "page": "04_opponent",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/robinson1951iterative",
+   "type": "Work",
+   "label": {
+    "ko": "Robinson (1951) Annals of Mathematics",
+    "en": "An Iterative Method of Solving a Game"
+   },
+   "page": "04_opponent",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/sengupta2020multi",
+   "type": "Work",
+   "label": {
+    "ko": "Sengupta 외 (2020) arXiv:2007.10457",
+    "en": "Multi-agent Reinforcement Learning in Bayesian Stackelberg Markov Games for Adaptive Moving Target Defense"
+   },
+   "page": "04_opponent",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:work/korzhyk2011stackelberg",
+   "type": "Work",
+   "label": {
+    "ko": "Korzhyk 외 (2011) arXiv:1401.3888",
+    "en": "Stackelberg vs. Nash in Security Games: An Extended Investigation of Interchangeability, Equivalence, and Uniqueness"
+   },
+   "page": "04_opponent",
+   "anchor": "#export",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/predictability",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl4-t1",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/indifference",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl4-t2",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fictitious-play",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl4-t3",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/stackelberg-commitment",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl4-t4",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/resource-allocation",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl4-t5",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/worst-case",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rl4-t6",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl4-q1",
+   "p": "lab:assesses",
+   "o": "lab:concept/predictability",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl4-q2",
+   "p": "lab:assesses",
+   "o": "lab:concept/indifference",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl4-q3",
+   "p": "lab:assesses",
+   "o": "lab:concept/non-stationarity",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl4-q4",
+   "p": "lab:assesses",
+   "o": "lab:concept/stackelberg-commitment",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/rl4-q5",
+   "p": "lab:assesses",
+   "o": "lab:concept/resource-allocation",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/armor-lax",
+   "p": "lab:assertedIn",
+   "o": "lab:work/pita2008deployed",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/ssg-spread",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sinha2018stackelberg",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/fp-converges",
+   "p": "lab:assertedIn",
+   "o": "lab:work/robinson1951iterative",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/bssq",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sengupta2020multi",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/learning-opponent",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/predictability",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/predictability",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/mixed-strategy",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mixed-strategy",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/indifference",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/indifference",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/nash-equilibrium",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/learning-opponent",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/non-stationarity",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/non-stationarity",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/fictitious-play",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fictitious-play",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/endless-chase",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/nash-equilibrium",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/stackelberg-commitment",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/stackelberg-commitment",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/unknown-payoffs",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/stackelberg-commitment",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/incentive-design",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/indifference",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/resource-allocation",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/resource-allocation",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/worst-case",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/worst-case",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/test-opponent",
+   "anchor": "#check",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:topic/reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/learning-opponent",
+   "anchor": "#big",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/rock-only",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/predictability",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/cake-cutting",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/indifference",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/speed-sign",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/stackelberg-commitment",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/worst-case",
+   "p": "lab:raises",
+   "o": "lab:question/deploy-question",
+   "anchor": "#outro",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/armor-lax",
+   "p": "lab:supports",
+   "o": "lab:concept/mixed-strategy",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/ssg-spread",
+   "p": "lab:supports",
+   "o": "lab:concept/stackelberg-commitment",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/fp-converges",
+   "p": "lab:supports",
+   "o": "lab:concept/fictitious-play",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/bssq",
+   "p": "lab:supports",
+   "o": "lab:concept/learning-opponent",
+   "anchor": "#field",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/nash-equilibrium",
+   "p": "lab:assertedIn",
+   "o": "lab:work/korzhyk2011stackelberg",
+   "anchor": "#field",
+   "confidence": "high"
+  }
+ ]
+}
