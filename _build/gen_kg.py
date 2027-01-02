@@ -76,7 +76,7 @@ def page(slug, number, title, about, refs, items, edges, quizzes, sims, basis):
             'creator': [{'name': '안상선', 'role': 'author'}], 'contributor': [{'name': 'AI 보조 제작', 'role': 'assistant'}],
             'date': '2027-01-01', 'version': '1.0', 'language': ['ko'], 'license': '', 'url': 'https://adminmrobo.github.io/reinforcement_learning_incentive_lab/' + slug + '.html',
             'registry': 'KG_00_registry 0.2', 'learningResourceType': 'interactive explainer', 'seeAlso': '',
-            'suggestedCitation': f'안상선 (2027). {title}. 인센티브 강화학습 연구실 {number}, v1.2.'}
+            'suggestedCitation': f'안상선 (2027). {title}. 인센티브 강화학습 연구실 {number}, v1.3.'}
     d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
     for n_, o in (('kg.json', kg), ('refs.json', R), ('meta.json', meta)):
         json.dump(o, open(os.path.join(d, n_), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -221,7 +221,7 @@ page('03_response','3부','문지기에게 행동을 맡기다 — 오늘의 행
   (CL+'cage-actions','Claim','방어 연습장에서 복구 행동에는 감점이 붙는다','Restore is penalised in CAGE','#field',2,None,'rl','explained',['kiely2023autonomous']),
   (CL+'sparse-aligned','Claim','목표에 맞고 자주 받는 단순한 점수가 더 믿을 만했다','Goal-aligned sparse rewards were more reliable','#field',3,None,'rl','explained',['bates2026beyond']),
   (CL+'pomdp-belief','Claim','실마리만 보일 때의 결정을 다루는 틀이 정리되었다','Planning under partial observability','#field',3,None,'rl','explained',['kaelbling1998planning']),
-  (CL+'generalization-drop','Claim','배운 담당은 다른 연결망과 새 상대 앞에서 성적이 떨어졌다','Performance dropped off-distribution','#field',3,None,'rl','explained',['wolk2022beyond']),
+  (CL+'generalization-drop','Claim','배운 담당은 다른 연결망에서 모두, 새 상대 앞에서는 대부분 성적이 떨어졌다','Performance dropped off-distribution','#field',3,None,'rl','explained',['wolk2022beyond']),
   (Q+'adaptive-attacker','Question','상대가 우리를 보고 배운다면','What if the attacker learns','#outro',2,None)],
  [(C+'myopic-policy','contrastsWith',C+'mdp','#lv1'),(C+'state-transition','prerequisiteOf',C+'mdp','#lv1'),(C+'mdp','prerequisiteOf',C+'discount-factor','#lv2'),(C+'discount-factor','prerequisiteOf',T('q-learning'),'#lv2'),(T('q-learning'),'hasLimitation',L+'long-learning','#lv2'),(C+'mdp','prerequisiteOf',C+'value-iteration','#field'),(C+'value-iteration','contrastsWith',T('q-learning'),'#field'),
   (T('reward'),'prerequisiteOf',C+'hero-bonus','#lv3'),(C+'hero-bonus','broader',C+'reward-hacking','#lv3'),(C+'reward-hacking','prerequisiteOf',C+'incentive-design','#duel'),(C+'mdp','prerequisiteOf',C+'partial-observability','#lv4'),(C+'partial-observability','addressedBy',C+'history-state','#lv4'),(C+'mdp','prerequisiteOf',C+'network-state','#lv5'),(C+'network-state','hasLimitation',L+'table-explosion','#lv5'),(C+'network-state','hasLimitation',L+'fixed-attacker','#sum'),(C+'network-state','prerequisiteOf',C+'incentive-design','#duel'),

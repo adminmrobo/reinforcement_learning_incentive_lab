@@ -133,9 +133,9 @@ def head(meta):
 
 def footer(meta):
     return f'''<footer id="foot"><div class="wrap">
-<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-02 고침 · v1.2</p>
-<p>인용: 안상선 (2027). {meta['cite']}. 인센티브 강화학습 연구실, v1.2. {SITE}{meta['file']}</p>
-<p>모든 계산과 움직이는 도해는 이 페이지 안에서 직접 합니다(설명용 모형, 시드 고정). 표지와 장면 그림은 이미지 생성 AI(GPT)로 만든 상상화이며 실제 장소나 제품의 모습이 아닙니다. 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다. 숫자는 교육용 예시이며 실제 제품·서비스의 성능을 뜻하지 않습니다.</p>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-02 고침 · v1.3</p>
+<p>인용: 안상선 (2027). {meta['cite']}. 인센티브 강화학습 연구실, v1.3. {SITE}{meta['file']}</p>
+<p>모든 계산과 움직이는 도해는 이 페이지 안에서 직접 합니다(설명용 모형, 시드 고정). 표지와 장면 그림은 이미지 생성 AI(GPT)로 만든 상상화이며 실제 장소나 제품의 모습이 아닙니다. 외부 요청은 웹 글꼴뿐입니다. 예측과 과제 기록은 이 브라우저에만 저장하고 어디에도 보내지 않으며, 단추로 지울 수 있습니다. 숫자는 교육용 예시이며 실제 제품·서비스의 성능을 뜻하지 않습니다.</p>
 <p>캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> — 캐릭터 이름·설정·그림은 저작권자의 허락 없이 사용할 수 없습니다. · <a href="https://ahnboat.xyz/">ahnboat.xyz</a></p>
 </div></footer>
 '''

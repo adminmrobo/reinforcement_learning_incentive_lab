@@ -223,6 +223,25 @@ L.quiz = function(){
     });
   });
 };
+/* 기록 저장: 이 브라우저 안에만 두고 어디에도 보내지 않음. 처음 고르기 전에는 아무것도 저장하지 않음 */
+L.store=(function(){
+  var K='rl_incentive_lab_v1', off=false, page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
+  function isO(o){ return !!o&&typeof o==='object'&&!Array.isArray(o); }
+  function all(){ try{ var o=JSON.parse(localStorage.getItem(K)); return isO(o)?o:{}; }catch(e){ return {}; } }
+  function put(o){ try{ if(Object.keys(o).length) localStorage.setItem(K,JSON.stringify(o)); else localStorage.removeItem(K); return true; }catch(e){ return false; } }
+  return { page:page, get:function(p){ var v=all()[p||page]; return isO(v)?v:{}; }, set:function(v,p){ if(off) return false; var o=all(); o[p||page]=v; return put(o); },
+    clear:function(p){ off=true; var o=p?all():{}; if(p) delete o[p]; return put(o); } };
+})();
+L.askClear=function(b,p){ var on=false; b.addEventListener('click',function(){ if(!on){ on=true; b.textContent='한 번 더 누르면 지워집니다'; setTimeout(function(){ on=false; b.textContent=b.getAttribute('data-l'); },5000); return; } L.store.clear(p); location.reload(); }); };
+/* 바닥글 위의 기록 한 줄 */
+L.record=function(){
+  var f=document.querySelector('#foot .wrap'), rs=document.querySelectorAll('.round').length; if(!f||(!rs&&L.store.page!=='practice')) return;
+  var d=document.getElementById('rec'); if(!d){ d=document.createElement('div'); d.id='rec'; d.className='rec'; f.insertBefore(d,f.firstChild); }
+  var v=L.store.get(), n=+v.n||0, t=+v.done||0, txt=L.store.page==='practice'?(t?'지금까지 과제 <b>'+t+' / 15</b>를 통과했습니다.':''):(v.r?'라운드 '+rs+'개 가운데 '+Object.keys(v.r).length+'개를 열었고, 예측 <b>'+n+'번 가운데 '+(+v.hit||0)+'번</b> 맞혔습니다.':'');
+  if(!txt){ d.style.display='none'; return; } d.style.display='';
+  d.innerHTML='<b>이 편의 내 기록</b> '+txt+' 이 브라우저에만 저장되며, 다음에 열면 이어집니다.<br><button class="bt" type="button" data-l="이 편의 기록 지우기">이 편의 기록 지우기</button>';
+  L.askClear(d.querySelector('button'),L.store.page);
+};
 /* 라운드 판정과 점수판 */
 var SC={u:0,b:0,hit:0,n:0}; L.hooks={}; L.score=SC;
 L.rounds = function(){
@@ -231,7 +250,9 @@ L.rounds = function(){
   document.querySelectorAll('.round').forEach(function(r){
     var win=r.getAttribute('data-win'), done=false;
     r.querySelectorAll('.pick .bt').forEach(function(b){
-      b.addEventListener('click',function(){
+      b.addEventListener('click',function(){ pick(b,false); });
+    });
+    function pick(b,back){
         if(done) return; done=true;
         if (L.hooks[r.id]){ var h=L.hooks[r.id](); win=h.win; r.setAttribute('data-win',win); var vt=r.querySelector('.vtext'); if(vt) vt.innerHTML=h.html; }
         var wt=r.querySelector('.wtxt'); if(wt) wt.textContent='판정: '+{u:'주판봇 USER팀 1점',b:'초파리와 features팀 1점',d:'무승부 · 두 팀 0.5점씩'}[win];
@@ -240,11 +261,13 @@ L.rounds = function(){
         if (win==='u') SC.u+=1; else if (win==='b') SC.b+=1; else { SC.u+=0.5; SC.b+=0.5; }
         if (me!=='skip'){ SC.n++; if (me===win) SC.hit++; }
         var my=r.querySelector('.mine'); if(my) my.textContent = me==='skip' ? '' : (me===win ? '내 예측이 맞았어요.' : (win==='d'?'무승부예요. 두 팀 말이 반씩 맞았어요.':'내 예측과 판정이 달라요. 판정 이유를 읽어 보세요.'));
+        if(back&&my) my.textContent='지난번에 고른 답입니다. '+my.textContent;
+        if(!back){ var v=L.store.get(); if(!v.r||typeof v.r!=='object') v.r={}; v.r[r.id]=me; v.hit=SC.hit; v.n=SC.n; L.store.set(v); L.record(); }
         draw(); L.fillSprites(r);
-      });
-    });
+    }
+    var old=(L.store.get().r||{})[r.id]; if(/^(u|b|d|skip)$/.test(old||'')) pick(r.querySelector('.pick .bt[data-v="'+old+'"]'),true);
   });
-  draw();
+  draw(); L.record();
 };
 /* 용어 말풍선 */
 L.tips = function(){

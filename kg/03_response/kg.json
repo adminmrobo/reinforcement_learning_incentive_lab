@@ -521,7 +521,7 @@
    "id": "lab:claim/generalization-drop",
    "type": "Claim",
    "label": {
-    "ko": "배운 담당은 다른 연결망과 새 상대 앞에서 성적이 떨어졌다",
+    "ko": "배운 담당은 다른 연결망에서 모두, 새 상대 앞에서는 대부분 성적이 떨어졌다",
     "en": "Performance dropped off-distribution"
    },
    "page": "03_response",

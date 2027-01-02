@@ -3,7 +3,7 @@
 할 일을 하나하나 적어 주는 대신 **무엇에 점수를 줄지**를 정해 기계를 가르치는 강화학습 해설 시리즈입니다. 배달 로봇에서 시작해 이상 탐지와 해킹 방어 에이전트로 이어집니다.
 
 - **바로 보기 (GitHub Pages):** https://adminmrobo.github.io/reinforcement_learning_incentive_lab/
-- 글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 · v1.1 · [저자 소개](https://adminmrobo.github.io/who_am_i/who_am_i.html)
+- 글 · 안상선 ((주)M-Robo 대표) · 2027-01-02 · v1.3 · [저자 소개](https://adminmrobo.github.io/who_am_i/who_am_i.html)
 
 ## 차례
 
@@ -17,6 +17,7 @@
 | 4부 | [상대가 배우기 시작하면](04_opponent.html) | 가장 중요한 곳을 늘 지키는데 왜 빼앗길까? | 공개 |
 | 5부 | [방어 에이전트를 현장에 두려면](05_deployment.html) | 시험에서 사고가 없었다면 전부 맡겨도 될까? | 공개 |
 | 마지막 장 | [실전 연습장](practice.html) | 다섯 사업장을 직접 운영한다면? | 공개 |
+| 강의자용 | [강의자용 안내](guide.html) | 수업에서 어떻게 쓰고, 편마다 설정은 어떻게 다를까? | 공개 |
 
 차례 첫 화면에서는 연습을 0·5·15·50번 한 로봇 네 대가 같은 미로를 동시에 달립니다(`_build/maze.js`). 로봇 200대의 평균 걸음은 첫 배달 566, 여섯 번째 289, 열여섯 번째 38, 쉰한 번째 15입니다.
 
@@ -87,7 +88,7 @@ python3 test_pages.py <chrome 경로>  # 화면·숫자 점검
 
 - `rl.js` 배달 동네와 Q-러닝 엔진, `town.js` 동네 그림판. 페이지와 `experiments.js`가 같은 엔진을 씁니다.
 - `diagrams.js` 움직이는 도해, `magok.js` 마곡나루역 보도망과 운영 엔진, `magok_view.js` 픽셀 지도 그림판.
-- 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다.
+- 외부 요청은 웹 글꼴뿐입니다. 예측과 과제 기록은 그 브라우저의 저장소(키 `rl_incentive_lab_v1`)에만 두고 어디에도 보내지 않으며, 단추로 지울 수 있습니다.
 
 캐릭터 그림은 [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions)에서 가져왔으며, 저작권자의 허락 없이 사용할 수 없습니다.
 

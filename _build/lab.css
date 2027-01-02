@@ -60,6 +60,9 @@ header.hero .q{font-size:clamp(18px,2.3vw,22px);color:var(--judge);font-weight:5
 .say .name.doc{color:var(--c-doc)}.say .name.asst{color:var(--c-asst)}.say .name.robo{color:var(--c-robo)}.say .name.sia{color:var(--c-sia)}.say .name.moa{color:var(--c-moa)}.say .name.fly{color:var(--c-fly)}.say .name.x1,.say .name.x2,.say .name.x3{color:var(--c-x)}
 .say.r{flex-direction:row-reverse}.say.r > div{text-align:left}
 section.level{padding:84px 0;border-bottom:1px solid var(--rule)}
+.quick{font-size:15px;border:1px solid var(--rule2);border-left:4px solid var(--user);border-radius:10px;padding:9px 14px;margin:12px 0}.quick a{white-space:nowrap}
+.rec{font-size:14px;color:var(--muted);border:1px solid var(--rule2);border-radius:10px;padding:10px 14px;margin:0 0 14px;background:#fff}.rec .bt{margin:6px 0 0}.rec b{color:var(--text)}
+.pbar{display:flex;gap:0;height:22px;border-radius:7px;overflow:hidden;border:1px solid var(--rule2);margin:4px 0 12px}.pbar i{display:block;height:100%}
 .sub{color:var(--muted);margin:0 0 14px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .three > div{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--user);border-radius:12px;padding:16px 20px}

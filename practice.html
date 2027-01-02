@@ -88,6 +88,9 @@ header.hero .q{font-size:clamp(18px,2.3vw,22px);color:var(--judge);font-weight:5
 .say .name.doc{color:var(--c-doc)}.say .name.asst{color:var(--c-asst)}.say .name.robo{color:var(--c-robo)}.say .name.sia{color:var(--c-sia)}.say .name.moa{color:var(--c-moa)}.say .name.fly{color:var(--c-fly)}.say .name.x1,.say .name.x2,.say .name.x3{color:var(--c-x)}
 .say.r{flex-direction:row-reverse}.say.r > div{text-align:left}
 section.level{padding:84px 0;border-bottom:1px solid var(--rule)}
+.quick{font-size:15px;border:1px solid var(--rule2);border-left:4px solid var(--user);border-radius:10px;padding:9px 14px;margin:12px 0}.quick a{white-space:nowrap}
+.rec{font-size:14px;color:var(--muted);border:1px solid var(--rule2);border-radius:10px;padding:10px 14px;margin:0 0 14px;background:#fff}.rec .bt{margin:6px 0 0}.rec b{color:var(--text)}
+.pbar{display:flex;gap:0;height:22px;border-radius:7px;overflow:hidden;border:1px solid var(--rule2);margin:4px 0 12px}.pbar i{display:block;height:100%}
 .sub{color:var(--muted);margin:0 0 14px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .three > div{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--user);border-radius:12px;padding:16px 20px}
@@ -312,16 +315,16 @@ small{font-size:max(12px,.8333em)}
 <section class="level" id="done">
 <h2>다섯 사업장이 함께 묻는 것</h2>
 <div class="final"><p style="margin:0">배달점에서는 점수의 크기를, 문지기에서는 두 가지 잘못의 값을, 회사에서는 내일의 무게를, 다섯 곳에서는 힘의 비율을, 현장에서는 맡기는 정도를 정했습니다. 다섯 번 모두 <b>로봇이 아니라 로봇이 받는 값</b>을 정하는 일이었어요. 결과가 마음에 들지 않을 때 먼저 물어볼 것은 "로봇이 왜 이러지?"가 아니라 <b>"내가 무엇에 값을 매겼지?"</b>입니다.</p></div>
-<p class="sub" style="margin-top:14px">모든 숫자는 교육용 예시이며, 실제 경영이나 보안 배치의 권고가 아닙니다. 다섯 사업장 모두 현실을 크게 줄인 모형입니다. 기록은 이 화면을 닫으면 사라집니다.</p>
+<p class="sub" style="margin-top:14px">모든 숫자는 교육용 예시이며, 실제 경영이나 보안 배치의 권고가 아닙니다. 다섯 사업장 모두 현실을 크게 줄인 모형입니다. 통과한 과제는 이 브라우저에 저장되어 다음에 이어집니다. 조작판의 값은 저장하지 않습니다.</p>
 <p><a class="bt primary" style="display:inline-flex;text-decoration:none;align-items:center" href="index.html">시리즈 차례로</a></p>
 </section>
 <p class="sub" style="margin:28px 0">쉬어 가기: <a href="https://adminmrobo.github.io/ai_game_lab/maze/">미로 탈출 게임</a> — 다섯 개의 방을 직접 빠져나오고, 점수로 배우는 로봇과 같은 미로에서 겨룹니다.</p>
 </main>
 
 <footer id="foot"><div class="wrap">
-<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-02 고침 · v1.2</p>
-<p>인용: 안상선 (2027). 마지막 장 실전 연습장. 인센티브 강화학습 연구실, v1.2. https://adminmrobo.github.io/reinforcement_learning_incentive_lab/practice.html</p>
-<p>모든 계산과 움직이는 도해는 이 페이지 안에서 직접 합니다(설명용 모형, 시드 고정). 표지와 장면 그림은 이미지 생성 AI(GPT)로 만든 상상화이며 실제 장소나 제품의 모습이 아닙니다. 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다. 숫자는 교육용 예시이며 실제 제품·서비스의 성능을 뜻하지 않습니다.</p>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-02 고침 · v1.3</p>
+<p>인용: 안상선 (2027). 마지막 장 실전 연습장. 인센티브 강화학습 연구실, v1.3. https://adminmrobo.github.io/reinforcement_learning_incentive_lab/practice.html</p>
+<p>모든 계산과 움직이는 도해는 이 페이지 안에서 직접 합니다(설명용 모형, 시드 고정). 표지와 장면 그림은 이미지 생성 AI(GPT)로 만든 상상화이며 실제 장소나 제품의 모습이 아닙니다. 외부 요청은 웹 글꼴뿐입니다. 예측과 과제 기록은 이 브라우저에만 저장하고 어디에도 보내지 않으며, 단추로 지울 수 있습니다. 숫자는 교육용 예시이며 실제 제품·서비스의 성능을 뜻하지 않습니다.</p>
 <p>캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> — 캐릭터 이름·설정·그림은 저작권자의 허락 없이 사용할 수 없습니다. · <a href="https://ahnboat.xyz/">ahnboat.xyz</a></p>
 </div></footer>
 <div id="tip" role="tooltip"></div>
@@ -552,6 +555,25 @@ L.quiz = function(){
     });
   });
 };
+/* 기록 저장: 이 브라우저 안에만 두고 어디에도 보내지 않음. 처음 고르기 전에는 아무것도 저장하지 않음 */
+L.store=(function(){
+  var K='rl_incentive_lab_v1', off=false, page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
+  function isO(o){ return !!o&&typeof o==='object'&&!Array.isArray(o); }
+  function all(){ try{ var o=JSON.parse(localStorage.getItem(K)); return isO(o)?o:{}; }catch(e){ return {}; } }
+  function put(o){ try{ if(Object.keys(o).length) localStorage.setItem(K,JSON.stringify(o)); else localStorage.removeItem(K); return true; }catch(e){ return false; } }
+  return { page:page, get:function(p){ var v=all()[p||page]; return isO(v)?v:{}; }, set:function(v,p){ if(off) return false; var o=all(); o[p||page]=v; return put(o); },
+    clear:function(p){ off=true; var o=p?all():{}; if(p) delete o[p]; return put(o); } };
+})();
+L.askClear=function(b,p){ var on=false; b.addEventListener('click',function(){ if(!on){ on=true; b.textContent='한 번 더 누르면 지워집니다'; setTimeout(function(){ on=false; b.textContent=b.getAttribute('data-l'); },5000); return; } L.store.clear(p); location.reload(); }); };
+/* 바닥글 위의 기록 한 줄 */
+L.record=function(){
+  var f=document.querySelector('#foot .wrap'), rs=document.querySelectorAll('.round').length; if(!f||(!rs&&L.store.page!=='practice')) return;
+  var d=document.getElementById('rec'); if(!d){ d=document.createElement('div'); d.id='rec'; d.className='rec'; f.insertBefore(d,f.firstChild); }
+  var v=L.store.get(), n=+v.n||0, t=+v.done||0, txt=L.store.page==='practice'?(t?'지금까지 과제 <b>'+t+' / 15</b>를 통과했습니다.':''):(v.r?'라운드 '+rs+'개 가운데 '+Object.keys(v.r).length+'개를 열었고, 예측 <b>'+n+'번 가운데 '+(+v.hit||0)+'번</b> 맞혔습니다.':'');
+  if(!txt){ d.style.display='none'; return; } d.style.display='';
+  d.innerHTML='<b>이 편의 내 기록</b> '+txt+' 이 브라우저에만 저장되며, 다음에 열면 이어집니다.<br><button class="bt" type="button" data-l="이 편의 기록 지우기">이 편의 기록 지우기</button>';
+  L.askClear(d.querySelector('button'),L.store.page);
+};
 /* 라운드 판정과 점수판 */
 var SC={u:0,b:0,hit:0,n:0}; L.hooks={}; L.score=SC;
 L.rounds = function(){
@@ -560,7 +582,9 @@ L.rounds = function(){
   document.querySelectorAll('.round').forEach(function(r){
     var win=r.getAttribute('data-win'), done=false;
     r.querySelectorAll('.pick .bt').forEach(function(b){
-      b.addEventListener('click',function(){
+      b.addEventListener('click',function(){ pick(b,false); });
+    });
+    function pick(b,back){
         if(done) return; done=true;
         if (L.hooks[r.id]){ var h=L.hooks[r.id](); win=h.win; r.setAttribute('data-win',win); var vt=r.querySelector('.vtext'); if(vt) vt.innerHTML=h.html; }
         var wt=r.querySelector('.wtxt'); if(wt) wt.textContent='판정: '+{u:'주판봇 USER팀 1점',b:'초파리와 features팀 1점',d:'무승부 · 두 팀 0.5점씩'}[win];
@@ -569,11 +593,13 @@ L.rounds = function(){
         if (win==='u') SC.u+=1; else if (win==='b') SC.b+=1; else { SC.u+=0.5; SC.b+=0.5; }
         if (me!=='skip'){ SC.n++; if (me===win) SC.hit++; }
         var my=r.querySelector('.mine'); if(my) my.textContent = me==='skip' ? '' : (me===win ? '내 예측이 맞았어요.' : (win==='d'?'무승부예요. 두 팀 말이 반씩 맞았어요.':'내 예측과 판정이 달라요. 판정 이유를 읽어 보세요.'));
+        if(back&&my) my.textContent='지난번에 고른 답입니다. '+my.textContent;
+        if(!back){ var v=L.store.get(); if(!v.r||typeof v.r!=='object') v.r={}; v.r[r.id]=me; v.hit=SC.hit; v.n=SC.n; L.store.set(v); L.record(); }
         draw(); L.fillSprites(r);
-      });
-    });
+    }
+    var old=(L.store.get().r||{})[r.id]; if(/^(u|b|d|skip)$/.test(old||'')) pick(r.querySelector('.pick .bt[data-v="'+old+'"]'),true);
   });
-  draw();
+  draw(); L.record();
 };
 /* 용어 말풍선 */
 L.tips = function(){
@@ -909,11 +935,11 @@ var S=[
  B:'묻는 비율에 따른 가장 나쁜 해의 손해',b:function(s,q){ var mx=Math.max.apply(null,q.C.map(function(z){return z[1];}).concat([q.hum]))*1.08,P=plot('cB',{x0:0,x1:.52,y0:0,y1:mx,gx:.1,xfmt:pc,yfmt:function(v){return v>=10000?+(v/10000).toFixed(1)+'만':v>=1000?+(v/1000).toFixed(1)+'천':v;}}); P.hline(q.hum,B,[5,4],'모두 사람이'); P.line(q.C,K,3); P.dot(s.ask,q.w,U,7); },
  talk:function(s,q){ if(q.w>q.hum) return ['어떤 해에는 사람이 모두 하는 것보다 더 잃습니다.','가장 나쁜 해가 '+nf(q.w)+'예요!','평온한 해만 보면 훌륭합니다!','그 해가 올지 네가 정하는 게 아니야.']; if(s.ask>=.4) return ['안전하지만 사람의 품이 많이 듭니다. 꼼꼼히 볼 수 있는 한도도 넘었어요.','평온한 해에도 '+nf(q.L[0])+'이 들어요.','많이 물으면 많이 안전한 것 아닙니까?','다 읽고 누르는 거 맞아?']; if(q.w<q.hum*.5) return ['어느 해가 와도 사람이 모두 할 때의 절반 아래입니다.','가장 나쁜 해도 '+nf(q.w)+'예요.','이제 지켜보지 않아도 되겠습니다!','살피기를 꺼 보고 다시 말해.']; return ['사람이 모두 할 때보다는 낫습니다. 묻는 비율과 한도를 살펴보세요.','가장 나쁜 해가 '+nf(q.w)+'예요.','거의 다 왔습니다!','값이 비싼 곳일수록 더 물어봐야지.']; },
  q:[['손해가 10인 사무실에서 가장 나쁜 해를 10,500 아래로 막으세요.',function(s,q){return s.w===10&&q.w<10500;},'가벼운 장치 몇 개로 어느 해든 버팁니다.'],['손해가 10인 사무실에서 너무 많이 물어 평온한 해에도 20,000 넘게 드는 계획을 만드세요.',function(s,q){return s.w===10&&q.L[0]>20000;},'조심도 값이 듭니다.'],['손해가 70 이상인 곳에서 가장 나쁜 해를 사람이 모두 할 때의 절반 아래로 막으세요.',function(s,q){return s.w>=70&&q.w<q.hum*.5;},'비싼 곳에서는 묻는 선을 낮추는 것이 가장 크게 들었습니다.']]}
-],cur=0,ST=S.map(function(p){var o={};p.env.concat(p.mine).forEach(function(c){o[c[0]]=c[5];});return o;}),DONE=S.map(function(){return [0,0,0];}),touched=S.map(function(){return false;});
+],cur=0,ST=S.map(function(p){var o={};p.env.concat(p.mine).forEach(function(c){o[c[0]]=c[5];});return o;}),DONE=(function(){ var o=LAB.store.get().d; return S.map(function(p){ var a=o&&o[p.id]; return [0,1,2].map(function(i){return Array.isArray(a)&&a[i]===1?1:0;}); }); })(),touched=S.map(function(){return false;});
 function knob(c,e){ return '<label class="'+(e?'e':'')+'"><span>'+c[1]+'</span> <b id="v_'+c[0]+'"></b><input type="range" id="k_'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+ST[cur][c[0]]+'"></label>'; }
 function show(i){ cur=i; var p=S[i]; $('tabs').querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-pressed',k===i);}); $('sT').textContent=p.title; $('sS').textContent=p.sit; $('sE').innerHTML=p.env.map(function(c){return knob(c,1);}).join(''); $('sM').innerHTML=p.mine.map(function(c){return knob(c);}).join(''); $('gA').textContent=p.A; $('gB').textContent=p.B; $('sL').innerHTML='배운 곳 다시 보기: <a href="'+p.link[0]+'">'+p.link[1]+'</a>'; p.env.concat(p.mine).forEach(function(c){ $('k_'+c[0]).oninput=function(){ ST[cur][c[0]]=+this.value; touched[cur]=true; $('v_'+c[0]).textContent=c[6](+this.value); later(); }; }); draw(); }
-var tm=0; function later(){ clearTimeout(tm); tm=setTimeout(draw,60); }
-function draw(){ var p=S[cur],s=ST[cur],q=p.calc(s); p.env.concat(p.mine).forEach(function(c){$('v_'+c[0]).textContent=c[6](s[c[0]]);}); $('sO').innerHTML=p.out(s,q).map(function(z){return '<div class="'+(z[2]||'')+'">'+z[0]+'<b>'+z[1]+'</b></div>';}).join(''); p.a(s,q); p.b(s,q); var t=p.talk(s,q); ['wD','wA','wR','wF'].forEach(function(k,i){$(k).textContent=t[i];}); if(touched[cur]) p.q.forEach(function(m,i){ if(m[1](s,q)) DONE[cur][i]=1; }); $('sQ').innerHTML=p.q.map(function(m,i){return '<div class="mission'+(DONE[cur][i]?' done':'')+'"><b>과제 '+(i+1)+'</b> '+m[0]+(DONE[cur][i]?' <b style="color:var(--ok)">통과! '+m[2]+'</b>':'')+'</div>';}).join(''); var n=0; DONE.forEach(function(d){d.forEach(function(x){n+=x;});}); $('sC').textContent='· 모두 '+n+' / 15 통과'; }
+var had=0; DONE.forEach(function(d){d.forEach(function(x){had+=x;});}); var tm=0; function later(){ clearTimeout(tm); tm=setTimeout(draw,60); }
+function draw(){ var p=S[cur],s=ST[cur],q=p.calc(s); p.env.concat(p.mine).forEach(function(c){$('v_'+c[0]).textContent=c[6](s[c[0]]);}); $('sO').innerHTML=p.out(s,q).map(function(z){return '<div class="'+(z[2]||'')+'">'+z[0]+'<b>'+z[1]+'</b></div>';}).join(''); p.a(s,q); p.b(s,q); var t=p.talk(s,q); ['wD','wA','wR','wF'].forEach(function(k,i){$(k).textContent=t[i];}); if(touched[cur]) p.q.forEach(function(m,i){ if(m[1](s,q)) DONE[cur][i]=1; }); $('sQ').innerHTML=p.q.map(function(m,i){return '<div class="mission'+(DONE[cur][i]?' done':'')+'"><b>과제 '+(i+1)+'</b> '+m[0]+(DONE[cur][i]?' <b style="color:var(--ok)">통과! '+m[2]+'</b>':'')+'</div>';}).join(''); var n=0; DONE.forEach(function(d){d.forEach(function(x){n+=x;});}); $('sC').textContent='· 모두 '+n+' / 15 통과'; if(n>had){ had=n; var o={}; S.forEach(function(p,i){o[p.id]=DONE[i];}); LAB.store.set({d:o,done:n}); LAB.record(); } }
 $('tabs').innerHTML=S.map(function(p){return '<button class="bt" aria-pressed="false">'+p.name+'</button>';}).join('');
 $('tabs').querySelectorAll('button').forEach(function(b,i){ b.onclick=function(){ history.replaceState(null,'','#'+S[i].id); show(i); }; });
 $('sR').onclick=function(){ S[cur].env.concat(S[cur].mine).forEach(function(c){ST[cur][c[0]]=c[5];}); show(cur); };

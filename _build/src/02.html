@@ -30,6 +30,7 @@
 <div><b>업무에서는</b><p>카드 부정 사용, 불량품 검사, 설비 고장 경보도 같은 문제입니다. 놓치는 손해와 괜히 멈추는 손해를 함께 봅니다.</p></div>
 </div>
 <p class="calm">코드·수식을 몰라도 됩니다. 보안을 몰라도 괜찮습니다. 공격하는 방법은 다루지 않습니다.</p>
+<p class="quick"><b>시간이 10분쯤이라면</b> <a href="#lv2">2단계 놓침과 헛차단</a> → <a href="#lv3">3단계 경계선</a> → <a href="#sum">정리</a>만 읽어도 이 편의 줄거리가 이어집니다. 글을 읽는 시간만 어림한 값이라, 도구를 만지면 더 걸립니다.</p>
 <div class="poster" aria-label="한 장으로 보는 문지기">
 <div><span class="n">1</span><b class="t">평소를 잰다</b><p>평균과 흩어짐을 알면 "얼마나 다른가"를 숫자로 말할 수 있습니다.</p><svg viewBox="0 0 240 70"><circle cx="90" cy="35" r="27" fill="#eaf1ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/><g fill="#8b93a5"><circle cx="80" cy="30" r="3"/><circle cx="95" cy="40" r="3"/><circle cx="90" cy="26" r="3"/><circle cx="101" cy="32" r="3"/><circle cx="84" cy="44" r="3"/></g><path d="M90 35 H172" stroke="#c2410c" stroke-width="2" stroke-dasharray="5 4"/><circle cx="180" cy="35" r="7" fill="#c2410c"/></svg></div>
 <div><span class="n">2</span><b class="t">틀리는 길은 둘이다</b><p>공격을 놓치거나, 정상 손님을 막거나. 값이 서로 다릅니다.</p><svg viewBox="0 0 240 70"><rect x="6" y="12" width="110" height="46" rx="10" fill="#fff1ea" stroke="#c2410c"/><text x="61" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#c2410c">놓침</text><rect x="124" y="12" width="110" height="46" rx="10" fill="#fff8e8" stroke="#b45309"/><text x="179" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">헛차단</text></svg></div>
@@ -45,6 +46,8 @@
 <tr><td>의심 점수</td><td>Anomaly score</td><td>평소에서 얼마나 떨어졌는지를 나타낸 숫자. 클수록 낯섦</td></tr>
 <tr><td>놓침</td><td>False Negative (FN)</td><td>공격인데 통과시킨 것</td></tr>
 <tr><td>헛차단, 헛경보</td><td>False Positive (FP)</td><td>정상인데 막거나 경보를 울린 것</td></tr>
+<tr><td>정밀도</td><td>Precision</td><td>막은 것 가운데 진짜 공격의 비율. 낮으면 헛차단이 많음</td></tr>
+<tr><td>재현율</td><td>Recall</td><td>공격 가운데 막아 낸 비율. 낮으면 놓침이 많음</td></tr>
 <tr><td>경계선</td><td>Threshold</td><td>의심 점수가 이 값 이상이면 막는다고 정한 선</td></tr>
 <tr><td>확인 비율</td><td>Exploration, audit rate</td><td>막을 접속 가운데 일부를 따로 살펴 정체를 확인하는 비율</td></tr>
 </table></div></details>
@@ -147,6 +150,15 @@
 <div class="ctrl"><label class="group"><span class="glabel">공격을 막음</span><span class="val">+1</span></label><label class="group"><span class="glabel">헛차단</span><input type="range" id="t2F" min="-1" max="0" step="0.05" value="0"><span class="val" id="t2FV">0</span></label><label class="group"><span class="glabel">놓침</span><input type="range" id="t2M" min="-10" max="0" step="1" value="0"><span class="val" id="t2MV">0</span></label></div>
 <div class="tb"><table id="t2T"></table></div>
 <p class="msg" id="t2X"></p>
+<h4 style="margin:22px 0 4px">정확도 대신 물어볼 두 가지</h4>
+<p>경계선 3.0의 문지기는 17건을 막았고, 그중 9건이 진짜 공격이었습니다. 이 숫자로 서로 다른 질문 두 개에 답할 수 있어요.</p>
+<div class="tb"><table><tr><th>질문</th><th>셈</th><th>값</th><th>이름</th></tr>
+<tr><td>막은 것 가운데 진짜 공격은?</td><td>9 ÷ 17</td><td>53%</td><td><b>정밀도</b></td></tr>
+<tr><td>공격 가운데 막아 낸 것은?</td><td>9 ÷ 10</td><td>90%</td><td><b>재현율</b></td></tr></table></div>
+<p>같은 문지기인데 하나는 53%, 하나는 90%입니다. 경계선을 움직이면 두 값이 대체로 <b>반대로</b> 움직입니다.</p>
+<div class="ctrl"><label class="group"><span class="glabel">경계선</span><input type="range" id="t2C" min="1" max="6" step="0.5" value="3"><span class="val" id="t2CV">3.0</span></label></div>
+<div id="t2P" aria-live="polite"></div>
+<p class="sub">보고서에 둘 중 하나만 적혀 있다면 나머지 하나를 물어보세요. 전부 막기는 재현율 100%에 정밀도 1%입니다. 아무도 막지 않기는 재현율 0%이고, 막은 것이 없어 정밀도는 셈할 수 없습니다.</p>
 <p class="lim">이 단계의 한계: 여기서는 놓친 공격 한 건의 피해가 모두 같다고 보았습니다. 실제 피해는 건마다 크게 다릅니다.</p>
 </div>
 <round no="2" title="막으면 +1, 이 한 줄이면 충분할까?" win="b" id="r2">
@@ -388,7 +400,7 @@
 <div class="tb"><table>
 <tr><th>단계</th><th>알게 된 것</th><th>업무에 옮기면</th></tr>
 <tr><td>1 의심 점수</td><td>낯선 정도는 잴 수 있지만, 낯선 것이 모두 나쁜 것은 아니다</td><td>경보와 차단을 나눠 생각한다</td></tr>
-<tr><td>2 네 가지 결과</td><td>정확도 99%는 아무것도 하지 않아도 나온다</td><td>놓침과 헛차단을 건수로 묻는다</td></tr>
+<tr><td>2 네 가지 결과</td><td>정확도 99%는 아무것도 하지 않아도 나온다</td><td>놓침과 헛차단을 건수로 묻는다. 비율이라면 정밀도와 재현율을 함께 묻는다</td></tr>
 <tr><td>3 경계선</td><td>두 손해의 값이 경계선을 정한다</td><td>놓침 1건이 헛차단 몇 건과 맞먹는지 정한다</td></tr>
 <tr><td>4 점수로 배우기</td><td>비율을 몰라도 점수로 같은 자리를 찾는다</td><td>배우는 동안의 실수를 누가 떠안는지 본다</td></tr>
 <tr><td>5 확인</td><td>막은 쪽의 답은 저절로 오지 않는다</td><td>막은 건의 일부를 늘 확인한다</td></tr>
@@ -445,6 +457,8 @@ $('t1G').addEventListener('click',function(e){ sel1=sc.pick(e); up1(); if(!sel1)
 up1(); redraw.push(up1);
 /* 도구 2 */
 var D2=GT.day(7),K2=[['전부 막기',function(){return true;}],['아무도 막지 않기',function(){return false;}],['경계선 3.0',GT.cut(3)],['정답을 아는 문지기',function(v){return !!v.a;}]].map(function(k){ return {n:k[0],c:GT.count(D2,k[1])}; });
+function up2c(){ var c=+$('t2C').value,z=GT.count(D2,GT.cut(c)),b=z.tp+z.fp,bar=function(x,y,cx,cy,w){ var t=x+y; return '<div class="pbar" role="img" aria-label="'+w+'"><i style="width:'+(t?x/t*100:0)+'%;background:'+cx+'"></i><i style="width:'+(t?y/t*100:0)+'%;background:'+cy+'"></i></div>'; },p=b?Math.round(z.tp/b*100)+'%':'셈할 수 없음',r=Math.round(z.tp/(z.tp+z.fn)*100)+'%'; $('t2CV').textContent=c.toFixed(1); $('t2P').innerHTML='<p style="margin:8px 0 0"><b>정밀도 '+p+'</b> — 막은 '+b+'건 가운데 공격 '+z.tp+'건, 손님 '+z.fp+'건</p>'+bar(z.tp,z.fp,'#15803d','#f0b429','막은 것 가운데 공격의 몫')+'<p style="margin:0"><b>재현율 '+r+'</b> — 공격 '+(z.tp+z.fn)+'건 가운데 막음 '+z.tp+'건, 놓침 '+z.fn+'건</p>'+bar(z.tp,z.fn,'#15803d','#c2410c','공격 가운데 막은 몫'); }
+$('t2C').oninput=up2c; up2c();
 function up2(){ var f=+$('t2F').value,m=+$('t2M').value,S=K2.map(function(k){return GT.score(k.c,{tp:1,fp:f,fn:m});}),mx=Math.max.apply(null,S); $('t2T').innerHTML='<tr><th>문지기</th><th>점수</th><th>정확도</th><th>막은 공격</th><th>놓침</th><th>헛차단</th></tr>'+K2.map(function(k,i){ return '<tr class="'+(Math.abs(S[i]-mx)<1e-9?'top':'')+'"><td>'+k.n+'</td><td>'+(S[i]<0?'−':'')+(+Math.abs(S[i]).toFixed(1))+'점</td><td>'+((k.c.tp+k.c.tn)/10).toFixed(1)+'%</td><td>'+k.c.tp+'</td><td>'+k.c.fn+'</td><td>'+k.c.fp+'</td></tr>'; }).join('');
   var all=Math.abs(S[0]-mx)<1e-9; msg('t2X',all?'손님 990명을 모두 막은 문지기가 만점입니다. 헛차단을 조금만 깎아 보세요.':S[0]<S[1]?'이제 전부 막기가 꼴찌예요. 정확도를 보면 아무도 막지 않기가 99.0%, 경계선 3.0이 99.1%로 거의 같다는 점도 눈여겨보세요.':'놓침의 값이 커서 아무도 막지 않기가 꼴찌가 되었어요. 두 값의 균형이 순위를 바꿉니다.',all?'bad':'ok'); }
 LAB.bindRange('t2F',up2,sg); LAB.bindRange('t2M',up2,sg); up2();
