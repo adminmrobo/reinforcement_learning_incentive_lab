@@ -254,9 +254,15 @@ pre.cite,#export li,#export p,footer p{overflow-wrap:anywhere}
 
 figure.pic{margin:14px 0 18px}figure.pic img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}figure.pic figcaption{font-size:14px;color:var(--muted);margin-top:6px}
 
+/* 접근성 v1: 본문 바로가기, 작은 글자 12px 이상, 휴대폰 단추 44px */
+.skip{position:absolute;left:-9999px;top:0;z-index:999;background:#fff;color:#16212b;border:2px solid #2563eb;border-radius:0 0 8px 0;padding:10px 16px;font-weight:700}.skip:focus{left:0}
+.say .name small,.lvno small,.days .d i,.kgx .ty,.kgx .badge{font-size:12px!important}
+small{font-size:max(12px,.8333em)}
+@media (max-width:760px){.bt,.opts button,button.tchip{min-height:44px}}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --></head>
 <body>
+<a class="skip" href="#main">본문으로 바로가기</a>
 <div class="nojs" id="nojs" role="alert"><b>스크립트가 실행되지 않아 버튼·슬라이더·그림이 멈춰 있습니다.</b> 브라우저(크롬·사파리·엣지)로 <a href="https://adminmrobo.github.io/reinforcement_learning_incentive_lab/index.html">https://adminmrobo.github.io/reinforcement_learning_incentive_lab/index.html</a> 를 열어 주세요.</div><script>(function(){var n=document.getElementById('nojs');if(n)n.parentNode.removeChild(n)})();</script>
 <div id="prog"></div>
 <nav class="top" aria-label="페이지 이동"><a class="logo" href="index.html">인센티브 강화학습 연구실</a><a href="#maze">미로 달리기</a><a href="#list">차례</a><a href="#path">배우는 길</a><a href="#teams">두 팀</a></nav>
@@ -279,7 +285,7 @@ a.sercard{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minm
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · 2027-01-01 시작 · 다섯 편과 실전편, 3차원 연결편, 연습장 모두 공개</p>
 <div class="say " data-team="j"><img class="who" data-s="doc_e08" alt="박사" width="62" height="62"><div><div class="name doc">박사<small class="j">심판</small></div><p>강화학습은 먹이와 페널티로 가르치는 방법입니다. 그래서 사람의 일은 지시가 아니라 <b>인센티브 설계</b>가 돼요. 작은 배달 로봇에서 시작해, 마지막에는 해킹을 막는 방어 에이전트까지 만들어 봅니다.</p></div></div>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <section class="level" id="maze" style="padding-top:44px">
 <h2>연습할수록 빨라지는 로봇 — 같은 미로, 같은 출발</h2>
 <p>네 로봇은 생김새도 빠르기도 똑같습니다. 다른 것은 <b>연습한 횟수</b>뿐이에요. 길을 알려 준 사람은 없습니다. 도착하면 +1점, 그것만 받고 배웠습니다.</p>
@@ -319,12 +325,12 @@ a.sercard{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minm
 <p class="sub" style="margin-top:12px">공격은 격자와 연결망 위의 단순한 움직임으로만 다루고, 방어하는 사람의 판단에 집중합니다.</p>
 </section>
 <section class="level" id="teams"><h2>두 팀과 심판</h2><div class="teams">
-<div class="teamcard u"><h4>주판봇 USER팀 — "일단 써 보고 빨리 결론!"</h4><div class="members">
+<div class="teamcard u"><h4>주판봇 USER팀 — "일단 써 보고 빨리 결론!"</h4><p style="font-size:14px;margin:0 0 8px">USER는 '쓰는 사람'. 먼저 써 보고 결론부터 말하는 팀입니다.</p><div class="members">
 <div><img data-s="robo_e16" alt="주판봇"><b>주판봇</b><small>주장 · 성급한 확신</small></div>
 <div><img data-s="asst_e13" alt="조수 하루"><b>조수(하루)</b><small>수식이 어려운 질문 담당</small></div>
 <div><img data-s="sia_e13" alt="인턴1 시아"><b>인턴1 시아</b><small>꼼꼼한 기록</small></div>
 <div><img data-s="moa_e13" alt="인턴2 모아"><b>인턴2 모아</b><small>현장 사례 담당</small></div></div></div>
-<div class="teamcard b"><h4>초파리와 features팀 — "정말 그럴까? 눌러 보고 말하자"</h4><div class="members">
+<div class="teamcard b"><h4>초파리와 features팀 — "정말 그럴까? 눌러 보고 말하자"</h4><p style="font-size:14px;margin:0 0 8px">features(피처)는 '특징'. 숫자와 조건을 하나씩 뜯어보고 말하는 팀입니다.</p><div class="members">
 <div><img data-s="fly_e09" alt="초파리 연구원"><b>초파리 연구원</b><small>주장 · 의심 담당</small></div>
 <div><img data-s="x1_e13" alt="X1"><b>X1</b><small>반례 찾기</small></div>
 <div><img data-s="x2_e13" alt="X2"><b>X2</b><small>숫자 확인</small></div>
@@ -334,8 +340,8 @@ a.sercard{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minm
 </main>
 
 <footer id="foot"><div class="wrap">
-<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-01 · v1.1</p>
-<p>인용: 안상선 (2027). 차례. 인센티브 강화학습 연구실, v1.0. https://adminmrobo.github.io/reinforcement_learning_incentive_lab/index.html</p>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-02 고침 · v1.2</p>
+<p>인용: 안상선 (2027). 차례. 인센티브 강화학습 연구실, v1.2. https://adminmrobo.github.io/reinforcement_learning_incentive_lab/index.html</p>
 <p>모든 계산과 움직이는 도해는 이 페이지 안에서 직접 합니다(설명용 모형, 시드 고정). 표지와 장면 그림은 이미지 생성 AI(GPT)로 만든 상상화이며 실제 장소나 제품의 모습이 아닙니다. 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다. 숫자는 교육용 예시이며 실제 제품·서비스의 성능을 뜻하지 않습니다.</p>
 <p>캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> — 캐릭터 이름·설정·그림은 저작권자의 허락 없이 사용할 수 없습니다. · <a href="https://ahnboat.xyz/">ahnboat.xyz</a></p>
 </div></footer>

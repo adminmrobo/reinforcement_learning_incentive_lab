@@ -225,3 +225,8 @@ pre.cite,#export li,#export p,footer p{overflow-wrap:anywhere}
 @media (max-width:860px){.poster,.cmp{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.tline{grid-template-columns:1fr;gap:16px}.tline>div{border-top:0;border-left:4px solid var(--user);padding:0 0 0 16px}.tline>div:before{top:2px;left:-10px}}
 
 figure.pic{margin:14px 0 18px}figure.pic img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}figure.pic figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+/* 접근성 v1: 본문 바로가기, 작은 글자 12px 이상, 휴대폰 단추 44px */
+.skip{position:absolute;left:-9999px;top:0;z-index:999;background:#fff;color:#16212b;border:2px solid #2563eb;border-radius:0 0 8px 0;padding:10px 16px;font-weight:700}.skip:focus{left:0}
+.say .name small,.lvno small,.days .d i,.kgx .ty,.kgx .badge{font-size:12px!important}
+small{font-size:max(12px,.8333em)}
+@media (max-width:760px){.bt,.opts button,button.tchip{min-height:44px}}

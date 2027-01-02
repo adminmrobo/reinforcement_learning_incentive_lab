@@ -77,12 +77,12 @@ COVER = '''<div class="cover" aria-label="표지: 주판봇 USER팀과 초파리
 </div>'''
 
 TEAMS = '''<div class="teams">
-<div class="teamcard u"><h4>주판봇 USER팀 — "일단 써 보고 빨리 결론!"</h4><div class="members">
+<div class="teamcard u"><h4>주판봇 USER팀 — "일단 써 보고 빨리 결론!"</h4><p style="font-size:14px;margin:0 0 8px">USER는 '쓰는 사람'. 먼저 써 보고 결론부터 말하는 팀입니다.</p><div class="members">
 <div><img data-s="robo_e16" alt="주판봇"><b>주판봇</b><small>주장 · 성급한 확신</small></div>
 <div><img data-s="asst_e13" alt="조수 하루"><b>조수(하루)</b><small>수식이 어려운 질문 담당</small></div>
 <div><img data-s="sia_e13" alt="인턴1 시아"><b>인턴1 시아</b><small>꼼꼼한 기록</small></div>
 <div><img data-s="moa_e13" alt="인턴2 모아"><b>인턴2 모아</b><small>현장 사례 담당</small></div></div></div>
-<div class="teamcard b"><h4>초파리와 features팀 — "정말 그럴까? 눌러 보고 말하자"</h4><div class="members">
+<div class="teamcard b"><h4>초파리와 features팀 — "정말 그럴까? 눌러 보고 말하자"</h4><p style="font-size:14px;margin:0 0 8px">features(피처)는 '특징'. 숫자와 조건을 하나씩 뜯어보고 말하는 팀입니다.</p><div class="members">
 <div><img data-s="fly_e09" alt="초파리 연구원"><b>초파리 연구원</b><small>주장 · 의심 담당</small></div>
 <div><img data-s="x1_e13" alt="X1"><b>X1</b><small>반례 찾기</small></div>
 <div><img data-s="x2_e13" alt="X2"><b>X2</b><small>숫자 확인</small></div>
@@ -126,14 +126,15 @@ def head(meta):
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 바로가기</a>
 <div class="nojs" id="nojs" role="alert"><b>스크립트가 실행되지 않아 버튼·슬라이더·그림이 멈춰 있습니다.</b> 브라우저(크롬·사파리·엣지)로 <a href="{url}">{url}</a> 를 열어 주세요.</div><script>(function(){{var n=document.getElementById('nojs');if(n)n.parentNode.removeChild(n)}})();</script>
 <div id="prog"></div>
 '''
 
 def footer(meta):
     return f'''<footer id="foot"><div class="wrap">
-<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-01 · v1.1</p>
-<p>인용: 안상선 (2027). {meta['cite']}. 인센티브 강화학습 연구실, v1.0. {SITE}{meta['file']}</p>
+<p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표 · 2027-01-02 고침 · v1.2</p>
+<p>인용: 안상선 (2027). {meta['cite']}. 인센티브 강화학습 연구실, v1.2. {SITE}{meta['file']}</p>
 <p>모든 계산과 움직이는 도해는 이 페이지 안에서 직접 합니다(설명용 모형, 시드 고정). 표지와 장면 그림은 이미지 생성 AI(GPT)로 만든 상상화이며 실제 장소나 제품의 모습이 아닙니다. 외부 요청은 웹 글꼴뿐이고 브라우저 저장소를 쓰지 않습니다. 숫자는 교육용 예시이며 실제 제품·서비스의 성능을 뜻하지 않습니다.</p>
 <p>캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> — 캐릭터 이름·설정·그림은 저작권자의 허락 없이 사용할 수 없습니다. · <a href="https://ahnboat.xyz/">ahnboat.xyz</a></p>
 </div></footer>
